@@ -44,6 +44,11 @@ Weggehaald uit Dawn: slideshow, collage, video, multirow, collapsible content (v
 | 4 | lavendel-zacht | rekenhulp, meldingen |
 | 5 | lavendel | alleen grote tekst (antraciet op lavendel is 3,6:1) |
 
+### Kleuren van de geurfamilies
+
+De families hebben elk een eigen zacht kleurvlak: Ochtend `#E6E0F3` (lavendel-zacht), Tuin `#EFE3E1` (zacht roze), Bos `#DFE2D3` (salie) en Haard `#EAE0CF` (zand).
+Roze en salie vallen bewust buiten het merkpalet; ze worden alleen gebruikt als vlak achter antraciet tekst. Aan te passen in Thema-instellingen > lyse studio.
+
 ### Eigen secties (allemaal aan te passen in de editor)
 
 - **lyse: hero**: rustige opening met knop naar de quiz.
