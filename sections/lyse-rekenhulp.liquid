@@ -1,0 +1,84 @@
+{% comment %}
+  lyse studio: abonnement-rekenhulp. Wassen per week en dosering -> hoe lang een fles meegaat.
+  Inhoud van de fles en standaard-ml per was staan in Thema-instellingen > lyse studio.
+{% endcomment %}
+{%- liquid
+  assign fles = settings.fles_ml | default: 250
+  assign ml = settings.ml_per_was | default: 15
+  assign standaard_wassen = section.settings.standaard_wassen
+  assign per_week = ml | times: standaard_wassen
+  assign weken = fles | divided_by: per_week | at_least: 1
+-%}
+<div class="color-{{ section.settings.color_scheme }} gradient">
+  <div id="lyse-rekenhulp" class="page-width lyse-reken">
+    <div class="lyse-reken__tekst">
+      {%- if section.settings.label != blank -%}<p class="lyse-label">{{ section.settings.label }}</p>{%- endif -%}
+      <h2 class="lyse-kop-1">{{ section.settings.kop }}</h2>
+      {%- if section.settings.tekst != blank -%}<div class="rte">{{ section.settings.tekst }}</div>{%- endif -%}
+    </div>
+
+    <lyse-rekenhulp class="lyse-reken__kader" data-fles="{{ fles }}">
+      <div class="lyse-reken__veld">
+        <label class="lyse-label" for="Wassen-{{ section.id }}">Wassen per week</label>
+        <div class="lyse-reken__schuif">
+          <input
+            type="range"
+            id="Wassen-{{ section.id }}"
+            name="wassen"
+            min="1"
+            max="14"
+            step="1"
+            value="{{ standaard_wassen }}"
+          >
+          <output for="Wassen-{{ section.id }}" class="lyse-kop-2" data-wassen>{{ standaard_wassen }}</output>
+        </div>
+      </div>
+
+      <fieldset class="lyse-reken__veld">
+        <legend class="lyse-label">Dosering</legend>
+        <div class="lyse-reken__pillen">
+          {%- assign opties = '10,15,20' | split: ',' -%}
+          {%- assign namen = 'Zacht,Gemiddeld,Ruim' | split: ',' -%}
+          {%- assign ml_tekst = ml | append: '' -%}
+          {%- unless opties contains ml_tekst -%}{%- assign ml_tekst = '15' -%}{%- endunless -%}
+          {%- for optie in opties -%}
+            <label class="lyse-keuzepil">
+              <input type="radio" name="ml-{{ section.id }}" value="{{ optie }}"{% if optie == ml_tekst %} checked{% endif %}>
+              <span>{{ namen[forloop.index0] }} · {{ optie }} ml</span>
+            </label>
+          {%- endfor -%}
+        </div>
+      </fieldset>
+
+      <p class="lyse-reken__uitkomst" aria-live="polite">
+        Je fles van {{ fles }} ml is na ongeveer
+        <strong class="lyse-reken__weken" data-weken>{{ weken }}</strong>
+        <span data-weken-woord>{% if weken == 1 %}week{% else %}weken{% endif %}</span> leeg.
+      </p>
+
+      {%- if section.settings.link != blank -%}
+        <a href="{{ section.settings.link }}" class="button">{{ section.settings.knop_label }}</a>
+      {%- endif -%}
+    </lyse-rekenhulp>
+  </div>
+</div>
+
+<script src="{{ 'lyse-rekenhulp.js' | asset_url }}" defer="defer"></script>
+
+{% schema %}
+{
+  "name": "lyse: rekenhulp",
+  "tag": "section",
+  "class": "section lyse-sectie",
+  "settings": [
+    { "type": "text", "id": "label", "label": "Label", "default": "Abonnement" },
+    { "type": "text", "id": "kop", "label": "Kop", "default": "Nooit meer een lege fles" },
+    { "type": "richtext", "id": "tekst", "label": "Tekst", "default": "<p>Reken uit hoe lang een fles bij jou meegaat. Met een abonnement bezorgen we op tijd een nieuwe, en zeg je op wanneer je wilt.</p>" },
+    { "type": "range", "id": "standaard_wassen", "label": "Standaard wassen per week", "min": 1, "max": 14, "step": 1, "default": 4 },
+    { "type": "text", "id": "knop_label", "label": "Knop", "default": "Kies je geur" },
+    { "type": "url", "id": "link", "label": "Link knop", "info": "Bijv. naar de collectie wasparfum. Laat leeg op de productpagina." },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Kleurschema", "default": "scheme-4" }
+  ],
+  "presets": [{ "name": "lyse: rekenhulp" }]
+}
+{% endschema %}

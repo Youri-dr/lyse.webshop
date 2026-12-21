@@ -1,0 +1,112 @@
+{% comment %}
+  lyse studio: geurfamilies.
+  Elk blok toont één familie uit Thema-instellingen > lyse studio: kleurvlak, naam, sfeer
+  en de producten met de tag familie:<tag>.
+{% endcomment %}
+{%- liquid
+  assign bron = section.settings.collectie
+  if bron == blank
+    assign bron = collections['all']
+  endif
+-%}
+<div class="color-{{ section.settings.color_scheme }} gradient">
+  <div class="page-width">
+    <div class="lyse-sectiekop">
+      {%- if section.settings.label != blank -%}<p class="lyse-label">{{ section.settings.label }}</p>{%- endif -%}
+      {%- if section.settings.kop != blank -%}<h2 class="lyse-kop-1">{{ section.settings.kop }}</h2>{%- endif -%}
+      {%- if section.settings.intro != blank -%}<div class="rte">{{ section.settings.intro }}</div>{%- endif -%}
+    </div>
+
+    <ul class="lyse-families" role="list">
+      {%- for block in section.blocks -%}
+        {%- liquid
+          assign i = block.settings.familie
+          assign key = 'familie_' | append: i
+          assign key_naam = key | append: '_naam'
+          assign key_tag = key | append: '_tag'
+          assign key_kleur = key | append: '_kleur'
+          assign key_sfeer = key | append: '_sfeer'
+          assign naam = settings[key_naam]
+          assign tag = settings[key_tag] | downcase | strip
+          assign kleur = settings[key_kleur]
+          assign sfeer = settings[key_sfeer]
+          assign familie_tag = 'familie:' | append: tag
+          assign link = block.settings.link | default: ''
+        -%}
+        <li class="lyse-familie" style="--familie-kleur: {{ kleur }};" {{ block.shopify_attributes }}>
+          {%- if block.settings.icoon != 'geen' -%}
+            <span class="lyse-familie__icoon">{% render 'lyse-icoon', naam: block.settings.icoon %}</span>
+          {%- endif -%}
+          <h3 class="lyse-kop-2">{{ naam }}</h3>
+          <p class="lyse-familie__sfeer">{{ sfeer }}</p>
+
+          {%- capture geuren -%}
+            {%- for product in bron.products limit: 50 -%}
+              {%- assign tags_klein = product.tags | join: '|' | downcase | split: '|' -%}
+              {%- if tags_klein contains familie_tag -%}
+                <li><a href="{{ product.url }}" class="link">{{ product.title }}</a></li>
+              {%- endif -%}
+            {%- endfor -%}
+          {%- endcapture -%}
+          {%- if geuren != blank -%}
+            <ul class="lyse-familie__geuren" role="list">{{ geuren }}</ul>
+          {%- endif -%}
+
+          {%- if link != blank -%}
+            <a href="{{ link }}" class="lyse-familie__meer link">Bekijk {{ naam | downcase }}</a>
+          {%- endif -%}
+        </li>
+      {%- endfor -%}
+    </ul>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "lyse: geurfamilies",
+  "tag": "section",
+  "class": "section lyse-sectie",
+  "max_blocks": 4,
+  "settings": [
+    { "type": "text", "id": "label", "label": "Label", "default": "Geurfamilies" },
+    { "type": "text", "id": "kop", "label": "Kop", "default": "Vier momenten, vier families" },
+    { "type": "richtext", "id": "intro", "label": "Intro", "default": "<p>Elke geur hoort bij een moment van de dag. Later vind je dezelfde families terug in geurstokjes en interieurspray.</p>" },
+    { "type": "collection", "id": "collectie", "label": "Producten om te tonen", "info": "Leeg = alle producten." },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Kleurschema", "default": "scheme-1" }
+  ],
+  "blocks": [
+    {
+      "type": "familie",
+      "name": "Familie",
+      "settings": [
+        {
+          "type": "select",
+          "id": "familie",
+          "label": "Familie",
+          "info": "Naam, kleur en sfeer pas je aan in Thema-instellingen > lyse studio.",
+          "options": [
+            { "value": "1", "label": "Familie 1" },
+            { "value": "2", "label": "Familie 2" },
+            { "value": "3", "label": "Familie 3" },
+            { "value": "4", "label": "Familie 4" }
+          ],
+          "default": "1"
+        },
+        { "type": "select", "id": "icoon", "label": "Icoon", "options": [{"value":"geen","label":"Geen"},{"value":"zon","label":"Zon"},{"value":"bloem","label":"Bloem"},{"value":"blad","label":"Blad"},{"value":"vuur","label":"Vuur"}], "default": "geen" },
+        { "type": "url", "id": "link", "label": "Link (optioneel)", "info": "Bijv. een collectie met alle geuren uit deze familie." }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "lyse: geurfamilies",
+      "blocks": [
+        { "type": "familie", "settings": { "familie": "1", "icoon": "zon" } },
+        { "type": "familie", "settings": { "familie": "2", "icoon": "bloem" } },
+        { "type": "familie", "settings": { "familie": "3", "icoon": "blad" } },
+        { "type": "familie", "settings": { "familie": "4", "icoon": "vuur" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

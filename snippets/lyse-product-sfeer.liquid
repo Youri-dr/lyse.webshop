@@ -1,0 +1,25 @@
+{% comment %}
+  Productblok: de geur als sfeer (metaveld custom.sfeer) en de geurfamilie als label.
+  Parameters: block, product
+{% endcomment %}
+{%- liquid
+  assign sfeer = product.metafields.custom.sfeer.value | default: block.settings.fallback
+  capture familie
+    render 'lyse-familie', product: product
+  endcapture
+  capture familie_kleur
+    render 'lyse-familie', product: product, veld: 'kleur'
+  endcapture
+  assign familie = familie | strip
+  assign familie_kleur = familie_kleur | strip
+-%}
+<div class="lyse-sfeer" {{ block.shopify_attributes }}>
+  {%- if block.settings.toon_familie and familie != blank -%}
+    <p class="lyse-pil"{% if familie_kleur != blank %} style="--pil-kleur: {{ familie_kleur }};"{% endif %}>
+      {{ familie }}
+    </p>
+  {%- endif -%}
+  {%- if sfeer != blank -%}
+    <p class="lyse-sfeer__tekst">{{ sfeer }}</p>
+  {%- endif -%}
+</div>

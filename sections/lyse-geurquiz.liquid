@@ -1,0 +1,198 @@
+{% comment %}
+  lyse studio: geurquiz.
+  Elke vraag is een blok met tot 4 antwoorden. Elk antwoord hoort bij een producttag (bijv. familie:ochtend).
+  De quiz telt per product hoeveel gekozen tags het heeft (eerdere vragen wegen zwaarder)
+  en toont de best passende producten. Producten komen uit de gekozen collectie (max. 50).
+{% endcomment %}
+{%- liquid
+  assign bron = section.settings.collectie
+  if bron == blank
+    assign bron = collections['all']
+  endif
+  assign aantal_vragen = section.blocks.size
+-%}
+
+<div class="color-{{ section.settings.color_scheme }} gradient">
+  <div id="geurquiz" class="page-width lyse-quiz">
+    <div class="lyse-sectiekop lyse-sectiekop--midden">
+      {%- if section.settings.label != blank -%}<p class="lyse-label">{{ section.settings.label }}</p>{%- endif -%}
+      {%- if section.settings.kop != blank -%}<h2 class="lyse-kop-1">{{ section.settings.kop }}</h2>{%- endif -%}
+      {%- if section.settings.intro != blank -%}<div class="rte">{{ section.settings.intro }}</div>{%- endif -%}
+    </div>
+
+    <lyse-geurquiz
+      class="lyse-quiz__kader"
+      data-aantal="{{ section.settings.aantal_resultaten }}"
+    >
+      {%- for block in section.blocks -%}
+        <fieldset
+          class="lyse-quiz__vraag"
+          data-stap="{{ forloop.index0 }}"
+          data-gewicht="{{ aantal_vragen | minus: forloop.index0 }}"
+          {% unless forloop.first %}hidden{% endunless %}
+          {{ block.shopify_attributes }}
+        >
+          <legend class="lyse-quiz__legend">
+            <span class="lyse-label">Vraag {{ forloop.index }} van {{ aantal_vragen }}</span>
+            <span class="lyse-kop-2">{{ block.settings.vraag }}</span>
+          </legend>
+          <div class="lyse-quiz__antwoorden">
+            {%- for i in (1..4) -%}
+              {%- liquid
+                assign key_label = 'optie_' | append: i | append: '_label'
+                assign key_uitleg = 'optie_' | append: i | append: '_uitleg'
+                assign key_tag = 'optie_' | append: i | append: '_tag'
+                assign key_icoon = 'optie_' | append: i | append: '_icoon'
+              -%}
+              {%- if block.settings[key_label] != blank -%}
+                <button
+                  type="button"
+                  class="lyse-quiz__antwoord"
+                  data-tag="{{ block.settings[key_tag] | downcase | strip | escape }}"
+                >
+                  {%- if block.settings[key_icoon] != 'geen' -%}
+                    {% render 'lyse-icoon', naam: block.settings[key_icoon] %}
+                  {%- endif -%}
+                  <span class="lyse-quiz__antwoord-label">{{ block.settings[key_label] }}</span>
+                  {%- if block.settings[key_uitleg] != blank -%}
+                    <span class="lyse-quiz__antwoord-uitleg">{{ block.settings[key_uitleg] }}</span>
+                  {%- endif -%}
+                </button>
+              {%- endif -%}
+            {%- endfor -%}
+          </div>
+          {%- unless forloop.first -%}
+            <button type="button" class="lyse-tekstknop lyse-quiz__terug">Vorige vraag</button>
+          {%- endunless -%}
+        </fieldset>
+      {%- endfor -%}
+
+      <div class="lyse-quiz__uitslag" hidden tabindex="-1">
+        <p class="lyse-label">Jouw geuren</p>
+        <h3 class="lyse-kop-2">{{ section.settings.uitslag_kop }}</h3>
+        <p class="lyse-quiz__geen" hidden>
+          We vonden geen geur die precies past. Deze zijn een goed begin.
+        </p>
+
+        <ul class="lyse-quiz__producten" role="list">
+          {%- for product in bron.products limit: 50 -%}
+            {%- liquid
+              assign tags_klein = product.tags | join: '|' | downcase
+            -%}
+            <li class="lyse-quiz__product" data-tags="|{{ tags_klein | escape }}|" hidden>
+              {% render 'lyse-productkaart', product: product %}
+            </li>
+          {%- else -%}
+            <li class="lyse-klein">Voeg producten toe aan de collectie om advies te kunnen geven.</li>
+          {%- endfor -%}
+        </ul>
+
+        <div class="lyse-knoppen">
+          {%- if section.settings.proefset != blank -%}
+            <a href="{{ section.settings.proefset.url }}" class="button button--secondary">
+              Twijfel je nog? Probeer de proefset
+            </a>
+          {%- endif -%}
+          <button type="button" class="lyse-tekstknop lyse-quiz__opnieuw">Opnieuw beginnen</button>
+        </div>
+      </div>
+    </lyse-geurquiz>
+  </div>
+</div>
+
+<script src="{{ 'lyse-geurquiz.js' | asset_url }}" defer="defer"></script>
+
+{% schema %}
+{
+  "name": "lyse: geurquiz",
+  "tag": "section",
+  "class": "section lyse-sectie",
+  "max_blocks": 4,
+  "settings": [
+    { "type": "text", "id": "label", "label": "Label", "default": "Geurquiz" },
+    { "type": "text", "id": "kop", "label": "Kop", "default": "Welke geur past bij jou?" },
+    { "type": "richtext", "id": "intro", "label": "Intro", "default": "<p>Online kun je niet ruiken. Drie korte vragen, en we raden je twee of drie geuren aan.</p>" },
+    {
+      "type": "collection",
+      "id": "collectie",
+      "label": "Producten om uit te kiezen",
+      "info": "Leeg = alle producten. Geef producten tags zoals familie:ochtend, intensiteit:licht en gebruik:linnen."
+    },
+    {
+      "type": "range",
+      "id": "aantal_resultaten",
+      "label": "Aantal adviezen",
+      "min": 2,
+      "max": 3,
+      "step": 1,
+      "default": 3
+    },
+    { "type": "text", "id": "uitslag_kop", "label": "Kop boven de uitslag", "default": "Deze geuren passen bij je" },
+    { "type": "product", "id": "proefset", "label": "Proefset (optioneel)", "info": "Wordt onder de uitslag als alternatief getoond." },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Kleurschema", "default": "scheme-2" }
+  ],
+  "blocks": [
+    {
+      "type": "vraag",
+      "name": "Vraag",
+      "settings": [
+        { "type": "text", "id": "vraag", "label": "Vraag", "default": "Waar word je blij van?" },
+        { "type": "header", "content": "Antwoord 1" },
+        { "type": "text", "id": "optie_1_label", "label": "Antwoord" },
+        { "type": "text", "id": "optie_1_uitleg", "label": "Toelichting" },
+        { "type": "text", "id": "optie_1_tag", "label": "Producttag", "info": "Bijv. familie:ochtend. Leeg = telt niet mee." },
+        { "type": "select", "id": "optie_1_icoon", "label": "Icoon", "options": [{"value":"geen","label":"Geen"},{"value":"zon","label":"Zon"},{"value":"bloem","label":"Bloem"},{"value":"blad","label":"Blad"},{"value":"vuur","label":"Vuur"},{"value":"druppel","label":"Druppel"},{"value":"lakens","label":"Lakens"},{"value":"wasmachine","label":"Wasmachine"},{"value":"hart","label":"Hart"}], "default": "geen" },
+        { "type": "header", "content": "Antwoord 2" },
+        { "type": "text", "id": "optie_2_label", "label": "Antwoord" },
+        { "type": "text", "id": "optie_2_uitleg", "label": "Toelichting" },
+        { "type": "text", "id": "optie_2_tag", "label": "Producttag" },
+        { "type": "select", "id": "optie_2_icoon", "label": "Icoon", "options": [{"value":"geen","label":"Geen"},{"value":"zon","label":"Zon"},{"value":"bloem","label":"Bloem"},{"value":"blad","label":"Blad"},{"value":"vuur","label":"Vuur"},{"value":"druppel","label":"Druppel"},{"value":"lakens","label":"Lakens"},{"value":"wasmachine","label":"Wasmachine"},{"value":"hart","label":"Hart"}], "default": "geen" },
+        { "type": "header", "content": "Antwoord 3" },
+        { "type": "text", "id": "optie_3_label", "label": "Antwoord" },
+        { "type": "text", "id": "optie_3_uitleg", "label": "Toelichting" },
+        { "type": "text", "id": "optie_3_tag", "label": "Producttag" },
+        { "type": "select", "id": "optie_3_icoon", "label": "Icoon", "options": [{"value":"geen","label":"Geen"},{"value":"zon","label":"Zon"},{"value":"bloem","label":"Bloem"},{"value":"blad","label":"Blad"},{"value":"vuur","label":"Vuur"},{"value":"druppel","label":"Druppel"},{"value":"lakens","label":"Lakens"},{"value":"wasmachine","label":"Wasmachine"},{"value":"hart","label":"Hart"}], "default": "geen" },
+        { "type": "header", "content": "Antwoord 4" },
+        { "type": "text", "id": "optie_4_label", "label": "Antwoord" },
+        { "type": "text", "id": "optie_4_uitleg", "label": "Toelichting" },
+        { "type": "text", "id": "optie_4_tag", "label": "Producttag" },
+        { "type": "select", "id": "optie_4_icoon", "label": "Icoon", "options": [{"value":"geen","label":"Geen"},{"value":"zon","label":"Zon"},{"value":"bloem","label":"Bloem"},{"value":"blad","label":"Blad"},{"value":"vuur","label":"Vuur"},{"value":"druppel","label":"Druppel"},{"value":"lakens","label":"Lakens"},{"value":"wasmachine","label":"Wasmachine"},{"value":"hart","label":"Hart"}], "default": "geen" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "lyse: geurquiz",
+      "blocks": [
+        {
+          "type": "vraag",
+          "settings": {
+            "vraag": "Fris, bloemig, groen of warm?",
+            "optie_1_label": "Fris", "optie_1_uitleg": "Ramen open, verse lakens", "optie_1_tag": "familie:ochtend", "optie_1_icoon": "zon",
+            "optie_2_label": "Bloemig", "optie_2_uitleg": "Een bos bloemen op tafel", "optie_2_tag": "familie:tuin", "optie_2_icoon": "bloem",
+            "optie_3_label": "Groen", "optie_3_uitleg": "Een wandeling na de regen", "optie_3_tag": "familie:bos", "optie_3_icoon": "blad",
+            "optie_4_label": "Warm", "optie_4_uitleg": "Een wollen deken in de avond", "optie_4_tag": "familie:haard", "optie_4_icoon": "vuur"
+          }
+        },
+        {
+          "type": "vraag",
+          "settings": {
+            "vraag": "Hoe aanwezig mag je geur zijn?",
+            "optie_1_label": "Zacht", "optie_1_uitleg": "Je ruikt het als je je gezicht in je trui drukt", "optie_1_tag": "intensiteit:licht", "optie_1_icoon": "druppel",
+            "optie_2_label": "Duidelijk", "optie_2_uitleg": "Je ruikt het als je de kast opendoet", "optie_2_tag": "intensiteit:uitgesproken", "optie_2_icoon": "hart"
+          }
+        },
+        {
+          "type": "vraag",
+          "settings": {
+            "vraag": "Waar was je het meest voor?",
+            "optie_1_label": "Beddengoed en handdoeken", "optie_1_tag": "gebruik:linnen", "optie_1_icoon": "lakens",
+            "optie_2_label": "Kleding", "optie_2_tag": "gebruik:kleding", "optie_2_icoon": "wasmachine",
+            "optie_3_label": "Alles door elkaar", "optie_3_tag": "", "optie_3_icoon": "geen"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

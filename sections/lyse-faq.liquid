@@ -1,0 +1,76 @@
+{% comment %}
+  lyse studio: veelgestelde vragen. Uitklapbaar met <details>, plus FAQPage-structuurdata voor Google.
+{% endcomment %}
+<div class="color-{{ section.settings.color_scheme }} gradient">
+  <div class="page-width lyse-faq">
+    <div class="lyse-sectiekop">
+      {%- if section.settings.label != blank -%}<p class="lyse-label">{{ section.settings.label }}</p>{%- endif -%}
+      {%- if section.settings.kop != blank -%}<h2 class="lyse-kop-1">{{ section.settings.kop }}</h2>{%- endif -%}
+    </div>
+    <div class="lyse-faq__lijst">
+      {%- for block in section.blocks -%}
+        <details class="lyse-faq__item" {{ block.shopify_attributes }}>
+          <summary class="lyse-faq__vraag">
+            <span>{{ block.settings.vraag }}</span>
+            <svg class="lyse-faq__plus" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path class="lyse-faq__plus-v" d="M12 5v14"/></svg>
+          </summary>
+          <div class="lyse-faq__antwoord rte">{{ block.settings.antwoord }}</div>
+        </details>
+      {%- endfor -%}
+    </div>
+  </div>
+</div>
+
+{%- if section.settings.structuurdata and section.blocks.size > 0 -%}
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {%- for block in section.blocks -%}
+          {
+            "@type": "Question",
+            "name": {{ block.settings.vraag | json }},
+            "acceptedAnswer": { "@type": "Answer", "text": {{ block.settings.antwoord | json }} }
+          }{% unless forloop.last %},{% endunless %}
+        {%- endfor -%}
+      ]
+    }
+  </script>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "lyse: veelgestelde vragen",
+  "tag": "section",
+  "class": "section lyse-sectie",
+  "settings": [
+    { "type": "text", "id": "label", "label": "Label", "default": "Vragen" },
+    { "type": "text", "id": "kop", "label": "Kop", "default": "Veelgestelde vragen" },
+    { "type": "checkbox", "id": "structuurdata", "label": "Toon vragen aan Google (FAQ-structuurdata)", "info": "Gebruik deze sectie hiervoor maar één keer per pagina.", "default": true },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Kleurschema", "default": "scheme-1" }
+  ],
+  "blocks": [
+    {
+      "type": "vraag",
+      "name": "Vraag",
+      "settings": [
+        { "type": "text", "id": "vraag", "label": "Vraag", "default": "Hoe gebruik ik wasparfum?" },
+        { "type": "richtext", "id": "antwoord", "label": "Antwoord", "default": "<p>Doe 10 tot 20 ml in het bakje voor de wasverzachter en was zoals je gewend bent.</p>" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "lyse: veelgestelde vragen",
+      "blocks": [
+        { "type": "vraag", "settings": { "vraag": "Hoe gebruik ik wasparfum?", "antwoord": "<p>Doe 10 tot 20 ml in het bakje voor de wasverzachter en was zoals je gewend bent, met je eigen wasmiddel.</p>" } },
+        { "type": "vraag", "settings": { "vraag": "Kan ik wasparfum samen met wasverzachter gebruiken?", "antwoord": "<p>Ja, dat kan. Veel mensen laten de wasverzachter weg, omdat wasparfum de geur al geeft. Probeer wat jij fijn vindt.</p>" } },
+        { "type": "vraag", "settings": { "vraag": "Hoe lang blijft mijn was ruiken?", "antwoord": "<p>Meestal een paar dagen, ook in de kast. Hoe lang precies hangt af van de geur, de dosering en de stof.</p>" } },
+        { "type": "vraag", "settings": { "vraag": "Is wasparfum geschikt bij een gevoelige huid?", "antwoord": "<p>Dat verschilt per persoon. Bekijk op de productpagina de ingrediënten en allergenen. Twijfel je, begin dan met de proefset en een kleine was.</p>" } },
+        { "type": "vraag", "settings": { "vraag": "Hoe werkt het abonnement?", "antwoord": "<p>Je kiest zelf hoe vaak je een nieuwe fles krijgt. Pauzeren of opzeggen kan wanneer je wilt, via je account.</p>" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

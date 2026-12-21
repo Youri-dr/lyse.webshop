@@ -1,0 +1,42 @@
+{% comment %}
+  lyse studio: eenvoudige productkaart. Zand vlak, foto, naam (kop-2), sfeer, prijs (body).
+  Parameters:
+  - product
+  - sizes: optioneel, standaard voor 2 kolommen mobiel / 3 desktop
+{% endcomment %}
+{%- liquid
+  assign sizes = sizes | default: '(min-width: 990px) 360px, (min-width: 750px) 33vw, 50vw'
+  capture familie
+    render 'lyse-familie', product: product
+  endcapture
+  assign familie = familie | strip
+  assign sfeer = product.metafields.custom.sfeer.value
+-%}
+<article class="lyse-kaart">
+  <a href="{{ product.url }}" class="lyse-kaart__link">
+    <div class="lyse-kaart__beeld">
+      {%- if product.featured_media -%}
+        {{
+          product.featured_media
+          | image_url: width: 900
+          | image_tag:
+            widths: '240, 360, 480, 720, 900',
+            sizes: sizes,
+            loading: 'lazy',
+            alt: product.featured_media.alt | default: product.title
+        }}
+      {%- else -%}
+        {{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}
+      {%- endif -%}
+    </div>
+    <div class="lyse-kaart__info">
+      {%- if familie != blank -%}<p class="lyse-label">{{ familie }}</p>{%- endif -%}
+      <h3 class="lyse-kaart__naam">{{ product.title }}</h3>
+      {%- if sfeer != blank -%}<p class="lyse-kaart__sfeer">{{ sfeer }}</p>{%- endif -%}
+      <p class="lyse-kaart__prijs">
+        {%- if product.price_varies -%}vanaf {% endif -%}
+        {{ product.price_min | money }}
+      </p>
+    </div>
+  </a>
+</article>

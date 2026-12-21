@@ -1,0 +1,223 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "title": {
+          "type": "title"
+        },
+        "sfeer": {
+          "type": "lyse_sfeer",
+          "settings": {
+            "fallback": "",
+            "toon_familie": true
+          }
+        },
+        "price": {
+          "type": "price"
+        },
+        "variant_picker": {
+          "type": "variant_picker",
+          "settings": {
+            "picker_type": "button",
+            "swatch_shape": "none"
+          }
+        },
+        "aankoop": {
+          "type": "lyse_aankoop",
+          "settings": {
+            "label_eenmalig": "Eenmalig",
+            "label_abonnement": "Abonnement",
+            "uitleg_abonnement": "Automatisch opnieuw bezorgd. Altijd op te zeggen."
+          }
+        },
+        "quantity_selector": {
+          "type": "quantity_selector"
+        },
+        "buy_buttons": {
+          "type": "buy_buttons",
+          "settings": {
+            "show_dynamic_checkout": false,
+            "show_gift_card_recipient": false
+          }
+        },
+        "description": {
+          "type": "description"
+        }
+      },
+      "block_order": [
+        "title",
+        "sfeer",
+        "price",
+        "variant_picker",
+        "aankoop",
+        "quantity_selector",
+        "buy_buttons",
+        "description"
+      ],
+      "settings": {
+        "enable_sticky_info": true,
+        "color_scheme": "scheme-1",
+        "media_position": "left",
+        "gallery_layout": "thumbnail_slider",
+        "media_size": "large",
+        "constrain_to_viewport": true,
+        "media_fit": "cover",
+        "image_zoom": "lightbox",
+        "mobile_thumbnails": "hide",
+        "hide_variants": true,
+        "enable_video_looping": false,
+        "padding_top": 24,
+        "padding_bottom": 40
+      }
+    },
+    "gebruik": {
+      "type": "lyse-gebruik",
+      "settings": {
+        "label": "Zo werkt het",
+        "kop": "Hoe gebruik je het?",
+        "color_scheme": "scheme-2"
+      },
+      "blocks": {
+        "stap-1": {
+          "type": "stap",
+          "settings": {
+            "icoon": "dop",
+            "titel": "Doseer",
+            "tekst": "Doe 10 tot 20 ml in het bakje voor de wasverzachter. Meer was of meer geur: neem wat meer."
+          }
+        },
+        "stap-2": {
+          "type": "stap",
+          "settings": {
+            "icoon": "wasmachine",
+            "titel": "Was zoals altijd",
+            "tekst": "Met je eigen wasmiddel en je gewone programma. Wasparfum komt erbij, niet in de plaats."
+          }
+        },
+        "stap-3": {
+          "type": "stap",
+          "settings": {
+            "icoon": "lakens",
+            "titel": "Ruik het dagen",
+            "tekst": "Je was ruikt er nog dagen naar. Ook als hij al even in de kast ligt."
+          }
+        }
+      },
+      "block_order": [
+        "stap-1",
+        "stap-2",
+        "stap-3"
+      ]
+    },
+    "reviews": {
+      "type": "apps",
+      "settings": {
+        "include_margins": true
+      }
+    },
+    "faq": {
+      "type": "lyse-faq",
+      "settings": {
+        "label": "Vragen",
+        "kop": "Veelgestelde vragen",
+        "structuurdata": true,
+        "color_scheme": "scheme-1"
+      },
+      "blocks": {
+        "vraag-1": {
+          "type": "vraag",
+          "settings": {
+            "vraag": "Hoe gebruik ik wasparfum?",
+            "antwoord": "<p>Doe 10 tot 20 ml in het bakje voor de wasverzachter en was zoals je gewend bent, met je eigen wasmiddel.</p>"
+          }
+        },
+        "vraag-2": {
+          "type": "vraag",
+          "settings": {
+            "vraag": "Kan ik wasparfum samen met wasverzachter gebruiken?",
+            "antwoord": "<p>Ja, dat kan. Veel mensen laten de wasverzachter weg, omdat wasparfum de geur al geeft. Probeer wat jij fijn vindt.</p>"
+          }
+        },
+        "vraag-3": {
+          "type": "vraag",
+          "settings": {
+            "vraag": "Hoe lang blijft mijn was ruiken?",
+            "antwoord": "<p>Meestal een paar dagen, ook in de kast. Hoe lang precies hangt af van de geur, de dosering en de stof.</p>"
+          }
+        },
+        "vraag-4": {
+          "type": "vraag",
+          "settings": {
+            "vraag": "Is wasparfum geschikt bij een gevoelige huid?",
+            "antwoord": "<p>Dat verschilt per persoon. Bekijk op de productpagina de ingrediënten en allergenen. Twijfel je, begin dan met de proefset en een kleine was.</p>"
+          }
+        },
+        "vraag-5": {
+          "type": "vraag",
+          "settings": {
+            "vraag": "Hoe werkt het abonnement?",
+            "antwoord": "<p>Je kiest zelf hoe vaak je een nieuwe fles krijgt. Pauzeren of opzeggen kan wanneer je wilt, via je account.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "vraag-1",
+        "vraag-2",
+        "vraag-3",
+        "vraag-4",
+        "vraag-5"
+      ]
+    },
+    "rekenhulp": {
+      "type": "lyse-rekenhulp",
+      "settings": {
+        "label": "Abonnement",
+        "kop": "Hoe lang doe je met een fles?",
+        "tekst": "<p>Kies hierboven voor een abonnement en we bezorgen op tijd een nieuwe fles.</p>",
+        "standaard_wassen": 4,
+        "knop_label": "Kies je geur",
+        "link": "",
+        "color_scheme": "scheme-4"
+      }
+    },
+    "proefset": {
+      "type": "lyse-proefset",
+      "settings": {
+        "label": "Nog twijfels?",
+        "kop": "Probeer eerst de proefset",
+        "tekst": "<p>Vier kleine flesjes, één uit elke geurfamilie. Zo ruik je thuis welke geur bij je past.</p>",
+        "korting_tekst": "Bij je proefset krijg je een kortingscode voor je eerste grote fles.",
+        "direct_in_winkelmand": false,
+        "color_scheme": "scheme-2"
+      }
+    },
+    "related-products": {
+      "type": "related-products",
+      "settings": {
+        "heading": "Misschien ook iets voor jou",
+        "heading_size": "h2",
+        "products_to_show": 3,
+        "columns_desktop": 3,
+        "color_scheme": "scheme-1",
+        "image_ratio": "square",
+        "image_shape": "default",
+        "show_secondary_image": false,
+        "show_vendor": false,
+        "show_rating": false,
+        "columns_mobile": "2",
+        "padding_top": 36,
+        "padding_bottom": 28
+      }
+    }
+  },
+  "order": [
+    "main",
+    "gebruik",
+    "reviews",
+    "faq",
+    "rekenhulp",
+    "proefset",
+    "related-products"
+  ]
+}

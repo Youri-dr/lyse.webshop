@@ -1,0 +1,75 @@
+{% comment %}
+  Productblok: keuze tussen eenmalig en abonnement.
+  Werkt met elke app die Shopify-verkoopplannen gebruikt (zoals Shopify Subscriptions).
+  Het gekozen plan gaat als 'selling_plan' mee in het productformulier.
+
+  Parameters: block, product, product_form_id, section_id
+{% endcomment %}
+{%- if product.selling_plan_groups.size > 0 -%}
+  {%- liquid
+    assign group = product.selling_plan_groups.first
+    assign gekozen_plan = product.selected_selling_plan
+    assign veld_id = 'LyseAankoop-' | append: section_id
+  -%}
+  <lyse-aankoopkeuze class="lyse-aankoop" data-form="{{ product_form_id }}" {{ block.shopify_attributes }}>
+    <fieldset class="lyse-aankoop__opties">
+      <legend class="visually-hidden">Eenmalig of abonnement</legend>
+
+      {%- unless product.requires_selling_plan -%}
+        <label class="lyse-aankoop__optie">
+          <input
+            type="radio"
+            name="{{ veld_id }}"
+            value=""
+            {% if gekozen_plan == nil %}checked{% endif %}
+          >
+          <span class="lyse-aankoop__label">{{ block.settings.label_eenmalig }}</span>
+        </label>
+      {%- endunless -%}
+
+      <label class="lyse-aankoop__optie">
+        <input
+          type="radio"
+          name="{{ veld_id }}"
+          value="abonnement"
+          {% if gekozen_plan != nil or product.requires_selling_plan %}checked{% endif %}
+        >
+        <span class="lyse-aankoop__label">
+          {{ block.settings.label_abonnement }}
+          {%- assign aanpassing = group.selling_plans.first.price_adjustments.first -%}
+          {%- if aanpassing.value_type == 'percentage' and aanpassing.value > 0 -%}
+            <span class="lyse-pil lyse-pil--klein">{{ aanpassing.value }}% voordeel</span>
+          {%- endif -%}
+        </span>
+        <span class="lyse-aankoop__uitleg">{{ block.settings.uitleg_abonnement }}</span>
+      </label>
+    </fieldset>
+
+    <div class="lyse-aankoop__plannen"{% if gekozen_plan == nil and product.requires_selling_plan == false %} hidden{% endif %}>
+      <label class="lyse-label" for="{{ veld_id }}-plan">Bezorgen</label>
+      <div class="select">
+        <select
+          id="{{ veld_id }}-plan"
+          class="select__select"
+          name="selling_plan"
+          form="{{ product_form_id }}"
+          {% if gekozen_plan == nil and product.requires_selling_plan == false %}disabled{% endif %}
+        >
+          {%- for plan in group.selling_plans -%}
+            <option value="{{ plan.id }}" {% if plan.id == gekozen_plan.id %}selected{% endif %}>
+              {{ plan.name }}
+            </option>
+          {%- endfor -%}
+        </select>
+        {{ 'icon-caret.svg' | inline_asset_content }}
+      </div>
+      {%- if section_id -%}
+        <p class="lyse-aankoop__tip">
+          Twijfel je hoe vaak? <a href="#lyse-rekenhulp" class="link">Reken het uit</a>.
+        </p>
+      {%- endif -%}
+    </div>
+  </lyse-aankoopkeuze>
+
+  <script src="{{ 'lyse-aankoopkeuze.js' | asset_url }}" defer="defer"></script>
+{%- endif -%}
