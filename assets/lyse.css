@@ -1079,3 +1079,34 @@ body.lyse-koopbalk-open { padding-bottom: 7.2rem; }
 
 .lyse-videos__pijl:hover { background: var(--lavendel-zacht); color: var(--antraciet); }
 .lyse-videos__pijl:focus-visible { outline: 2px solid var(--lavendel-diep); outline-offset: 2px; }
+
+/* ---------- Productpagina: 'gekozen door' boven de naam ---------- */
+.lyse-bewijs {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ruimte-2);
+  margin: 0 0 var(--ruimte-2);
+  padding: 0.6rem 1.2rem;
+  background: var(--lavendel-zacht);
+  color: var(--antraciet);
+  border-radius: var(--radius-pil);
+  font-size: 1.4rem;
+  line-height: 1.4;
+  text-decoration: none;
+}
+
+.lyse-bewijs:hover .lyse-bewijs__tekst { text-decoration: underline; text-underline-offset: 0.2em; }
+.lyse-bewijs:focus-visible { outline: 2px solid var(--lavendel-diep); outline-offset: 2px; }
+
+.lyse-bewijs__sterren {
+  position: relative;
+  display: inline-block;
+  color: var(--lavendel-diep);
+  line-height: 0;
+}
+
+.lyse-bewijs__laag { display: inline-flex; gap: 2px; white-space: nowrap; }
+.lyse-bewijs__laag--vol { position: absolute; inset: 0 auto 0 0; overflow: hidden; }
+
+html { scroll-padding-top: 8rem; }
