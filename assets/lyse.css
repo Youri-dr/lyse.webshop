@@ -926,3 +926,8 @@ body.lyse-koopbalk-open { padding-bottom: 7.2rem; }
 @media (prefers-reduced-motion: reduce) {
   .lyse-koopbalk { animation: none; }
 }
+
+/* Snelle afrekenknoppen (Shop Pay e.d.) onder de koopknop: zelfde hoogte en hoeken */
+.shopify-payment-button { margin-top: var(--ruimte-2); }
+.shopify-payment-button__button { min-height: 5.6rem; border-radius: var(--radius-m) !important; overflow: hidden; }
+.shopify-payment-button__more-options { font-size: 1.3rem; color: var(--inkt-zacht); }
