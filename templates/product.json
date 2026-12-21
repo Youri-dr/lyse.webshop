@@ -9,7 +9,6 @@
         "sfeer": {
           "type": "lyse_sfeer",
           "settings": {
-            "fallback": "",
             "toon_familie": true
           }
         },
@@ -177,7 +176,6 @@
         "tekst": "<p>Kies hierboven voor een abonnement en we bezorgen op tijd een nieuwe fles.</p>",
         "standaard_wassen": 4,
         "knop_label": "Kies je geur",
-        "link": "",
         "color_scheme": "scheme-4"
       }
     },
