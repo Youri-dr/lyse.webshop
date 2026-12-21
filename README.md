@@ -60,7 +60,12 @@ Roze en salie vallen bewust buiten het merkpalet; ze worden alleen gebruikt als 
 - **lyse: veelgestelde vragen**: uitklapbaar, met FAQ-structuurdata voor Google.
 - **lyse: rekenhulp**: wassen per week naar aantal weken per fles. Staat voorlopig uit (verborgen in de editor).
 
-Op de productpagina zijn er twee extra blokken: **geur als sfeer** en **eenmalig of abonnement**.
+Op de productpagina staan deze extra blokken:
+- **geur als sfeer**: familielabel en sfeerzin (`custom.sfeer`).
+- **aankoopkeuze**: eenmalig of abonnement (verschijnt met Shopify Subscriptions).
+- **vertrouwen**: direct onder de koopknop het gratis proefflesje, tot drie beloftes, de proefset als tweede keuze en de betaalmethodes.
+- **details**: uitklapbaar *Zo gebruik je het*, *Ingrediënten en veiligheid* (metaveld `custom.ingredienten`, meerdere regels tekst) en *Verzending en retour*.
+- **koopbalk onderin**: prijs en knop zodra de koopknop uit beeld is gescrold.
 In de winkelmand kiest de klant een familie voor het **gratis proefflesje** (komt als notitie *Proefflesje* bij de bestelling).
 
 ## Zo richt je de winkel in

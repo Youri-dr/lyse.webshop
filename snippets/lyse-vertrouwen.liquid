@@ -1,0 +1,52 @@
+{% comment %}
+  Productblok: vertrouwen direct onder de koopknop.
+  - het gratis proefflesje (aanbod bij de knop)
+  - tot drie korte beloftes met lijnicoon
+  - een tweede, zachtere CTA naar de proefset
+  - de betaalmethodes die in de winkel aan staan
+  Parameters: block, product
+{% endcomment %}
+<div class="lyse-vertrouwen" {{ block.shopify_attributes }}>
+  <ul class="lyse-vertrouwen__lijst" role="list">
+    {%- if settings.proefflesje_tonen and block.settings.toon_proefflesje -%}
+      <li>
+        {% render 'lyse-icoon', naam: 'flesje' %}
+        <span>{{ settings.proefflesje_tekst }}</span>
+      </li>
+    {%- endif -%}
+    {%- for i in (1..3) -%}
+      {%- liquid
+        assign key_tekst = 'belofte_' | append: i
+        assign key_icoon = 'belofte_' | append: i | append: '_icoon'
+      -%}
+      {%- if block.settings[key_tekst] != blank -%}
+        <li>
+          {% render 'lyse-icoon', naam: block.settings[key_icoon] %}
+          <span>{{ block.settings[key_tekst] }}</span>
+        </li>
+      {%- endif -%}
+    {%- endfor -%}
+  </ul>
+
+  {%- assign proefset = block.settings.proefset -%}
+  {%- if proefset != blank and proefset.id != product.id -%}
+    <a href="{{ proefset.url }}" class="lyse-vertrouwen__proefset">
+      <span>
+        <span class="lyse-vertrouwen__proefset-kop">{{ block.settings.proefset_kop }}</span>
+        <span class="lyse-klein">{{ block.settings.proefset_tekst }} · {{ proefset.price | money }}</span>
+      </span>
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </a>
+  {%- endif -%}
+
+  {%- if block.settings.toon_betaalmethodes and shop.enabled_payment_types.size > 0 -%}
+    <div class="lyse-vertrouwen__betalen">
+      <span class="visually-hidden">Betaalmethodes</span>
+      <ul class="list-payment" role="list">
+        {%- for type in shop.enabled_payment_types -%}
+          <li class="list-payment__item">{{ type | payment_type_svg_tag: class: 'icon icon--full-color' }}</li>
+        {%- endfor -%}
+      </ul>
+    </div>
+  {%- endif -%}
+</div>

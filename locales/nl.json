@@ -40,9 +40,9 @@
       "reset": "Zoekterm wissen"
     },
     "cart": {
-      "view": "Winkelwagen bekijken ({{ count }})",
-      "item_added": "Artikel toegevoegd aan winkelwagen",
-      "view_empty_cart": "Winkelwagen bekijken"
+      "view": "Winkelmand bekijken ({{ count }})",
+      "item_added": "Artikel toegevoegd aan winkelmand",
+      "view_empty_cart": "Winkelmand bekijken"
     },
     "share": {
       "copy_to_clipboard": "Link kopiëren",
@@ -106,7 +106,7 @@
   },
   "products": {
     "product": {
-      "add_to_cart": "Aan winkelwagen toevoegen",
+      "add_to_cart": "In winkelmand",
       "description": "Beschrijving",
       "on_sale": "Aanbieding",
       "quantity": {
@@ -117,11 +117,11 @@
         "minimum_of": "Minimum van {{ quantity }}",
         "maximum_of": "Maximum van {{ quantity }}",
         "multiples_of": "Stappen van {{ quantity }}",
-        "in_cart_html": "<span class=\"quantity-cart\">{{ quantity }}</span> in winkelwagen",
+        "in_cart_html": "<span class=\"quantity-cart\">{{ quantity }}</span> in winkelmand",
         "note": "Hoeveelheidsregels bekijken",
         "min_of": "Min. {{ quantity }}",
         "max_of": "Max. {{ quantity }}",
-        "in_cart_aria_label": "Aantal ({{ quantity }} in winkelwagen)"
+        "in_cart_aria_label": "Aantal ({{ quantity }} in winkelmand)"
       },
       "price": {
         "from_price_html": "Vanaf {{ price }}",
@@ -251,7 +251,7 @@
       "pages": "Pagina's"
     },
     "cart": {
-      "cart": "Winkelwagen"
+      "cart": "Winkelmand"
     },
     "contact": {
       "form": {
@@ -280,16 +280,16 @@
       }
     },
     "cart": {
-      "title": "Je winkelwagen",
-      "caption": "Artikelen in winkelwagen",
+      "title": "Je winkelmand",
+      "caption": "Artikelen in winkelmand",
       "remove_title": "{{ title }} verwijderen",
       "note": "Speciale instructies voor bestelling",
       "checkout": "Afrekenen",
-      "empty": "Je winkelwagen is leeg",
+      "empty": "Je winkelmand is leeg",
       "product_disclosure": "Productvermelding",
       "product_disclosures": "Productvermeldingen",
-      "cart_error": "Er is een fout opgetreden bij het bijwerken van je winkelwagen. Probeer het opnieuw.",
-      "cart_quantity_error_html": "Je kunt maar {{ quantity }} van dit artikel toevoegen aan je winkelwagen.",
+      "cart_error": "Er is een fout opgetreden bij het bijwerken van je winkelmand. Probeer het opnieuw.",
+      "cart_quantity_error_html": "Je kunt maar {{ quantity }} van dit artikel toevoegen aan je winkelmand.",
       "headings": {
         "product": "Product",
         "price": "Prijs",
@@ -357,7 +357,7 @@
     },
     "quick_order_list": {
       "product_total": "Productsubtotaal",
-      "view_cart": "Winkelwagen bekijken",
+      "view_cart": "Winkelmand bekijken",
       "each": "{{ money }}/st",
       "product": "Product",
       "variant": "Variant",
@@ -372,10 +372,10 @@
       },
       "product_variants": "Productvarianten",
       "total_items": "Totaal aantal artikelen",
-      "remove_all_items_confirmation": "Alle {{ quantity }} artikelen uit je winkelwagen verwijderen?",
+      "remove_all_items_confirmation": "Alle {{ quantity }} artikelen uit je winkelmand verwijderen?",
       "remove_all": "Alles verwijderen",
       "cancel": "Annuleren",
-      "remove_all_single_item_confirmation": "1 artikel uit je winkelwagen verwijderen?",
+      "remove_all_single_item_confirmation": "1 artikel uit je winkelmand verwijderen?",
       "min_error": "Voor dit artikel geldt een minimum van {{ min }}.",
       "max_error": "Voor dit artikel geldt een maximum van {{ max }}.",
       "step_error": "Je kunt dit artikel alleen toevoegen in stappen van {{ step }}"

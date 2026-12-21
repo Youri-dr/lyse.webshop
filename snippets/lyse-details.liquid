@@ -1,0 +1,42 @@
+{% comment %}
+  Productblok: uitklapbare details naast de koopknop.
+  Een onderdeel verschijnt alleen als er tekst is.
+  - Zo gebruik je het: tekst uit dit blok
+  - Ingrediënten en veiligheid: metaveld custom.ingredienten (per product)
+  - Verzending en retour: tekst uit dit blok
+  Parameters: block, product
+{% endcomment %}
+{%- liquid
+  assign ingredienten = product.metafields.custom.ingredienten.value
+-%}
+<div class="lyse-details" {{ block.shopify_attributes }}>
+  {%- if block.settings.gebruik != blank -%}
+    <details class="lyse-faq__item">
+      <summary class="lyse-faq__vraag lyse-details__kop">
+        <span>{% render 'lyse-icoon', naam: 'dop' %} Zo gebruik je het</span>
+        <svg class="lyse-faq__plus" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path class="lyse-faq__plus-v" d="M12 5v14"/></svg>
+      </summary>
+      <div class="lyse-faq__antwoord rte">{{ block.settings.gebruik }}</div>
+    </details>
+  {%- endif -%}
+
+  {%- if ingredienten != blank -%}
+    <details class="lyse-faq__item">
+      <summary class="lyse-faq__vraag lyse-details__kop">
+        <span>{% render 'lyse-icoon', naam: 'blad' %} Ingrediënten en veiligheid</span>
+        <svg class="lyse-faq__plus" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path class="lyse-faq__plus-v" d="M12 5v14"/></svg>
+      </summary>
+      <div class="lyse-faq__antwoord rte">{{ ingredienten | newline_to_br }}</div>
+    </details>
+  {%- endif -%}
+
+  {%- if block.settings.verzending != blank -%}
+    <details class="lyse-faq__item">
+      <summary class="lyse-faq__vraag lyse-details__kop">
+        <span>{% render 'lyse-icoon', naam: 'pakket' %} Verzending en retour</span>
+        <svg class="lyse-faq__plus" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path class="lyse-faq__plus-v" d="M12 5v14"/></svg>
+      </summary>
+      <div class="lyse-faq__antwoord rte">{{ block.settings.verzending }}</div>
+    </details>
+  {%- endif -%}
+</div>

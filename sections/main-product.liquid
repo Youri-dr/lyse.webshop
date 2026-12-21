@@ -687,6 +687,12 @@
                   {% render 'icon-with-text', block: block %}
                 {%- when 'lyse_sfeer' -%}
                   {% render 'lyse-product-sfeer', block: block, product: product %}
+                {%- when 'lyse_vertrouwen' -%}
+                  {% render 'lyse-vertrouwen', block: block, product: product %}
+                {%- when 'lyse_details' -%}
+                  {% render 'lyse-details', block: block, product: product %}
+                {%- when 'lyse_koopbalk' -%}
+                  {% render 'lyse-koopbalk', block: block, product: product, section_id: section.id %}
                 {%- when 'lyse_aankoop' -%}
                   {% render 'lyse-aankoopkeuze', block: block, product: product, product_form_id: product_form_id, section_id: section.id %}
               {%- endcase -%}
@@ -787,7 +793,7 @@
     },
     {
       "type": "lyse_aankoop",
-      "name": "lyse: eenmalig of abonnement",
+      "name": "lyse: aankoopkeuze",
       "limit": 1,
       "settings": [
         {
@@ -811,6 +817,225 @@
           "id": "uitleg_abonnement",
           "label": "Uitleg abonnement",
           "default": "Automatisch opnieuw bezorgd. Altijd op te zeggen."
+        }
+      ]
+    },
+    {
+      "type": "lyse_vertrouwen",
+      "name": "lyse: vertrouwen",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "paragraph",
+          "content": "Zet dit blok direct onder de koopknop. Vermeld alleen beloftes die echt kloppen."
+        },
+        {
+          "type": "checkbox",
+          "id": "toon_proefflesje",
+          "label": "Toon het gratis proefflesje",
+          "default": true,
+          "info": "Tekst pas je aan in Thema-instellingen > lyse studio."
+        },
+        {
+          "type": "header",
+          "content": "Beloftes"
+        },
+        {
+          "type": "text",
+          "id": "belofte_1",
+          "label": "Belofte 1",
+          "default": "Zelf ingepakt en verstuurd vanuit Nederland"
+        },
+        {
+          "type": "select",
+          "id": "belofte_1_icoon",
+          "label": "Icoon 1",
+          "options": [
+            {
+              "value": "pakket",
+              "label": "Pakket"
+            },
+            {
+              "value": "lakens",
+              "label": "Lakens"
+            },
+            {
+              "value": "hart",
+              "label": "Hart"
+            },
+            {
+              "value": "kalender",
+              "label": "Kalender"
+            },
+            {
+              "value": "druppel",
+              "label": "Druppel"
+            },
+            {
+              "value": "zon",
+              "label": "Zon"
+            },
+            {
+              "value": "flesje",
+              "label": "Flesje"
+            }
+          ],
+          "default": "pakket"
+        },
+        {
+          "type": "text",
+          "id": "belofte_2",
+          "label": "Belofte 2",
+          "default": "Je was ruikt er dagen naar"
+        },
+        {
+          "type": "select",
+          "id": "belofte_2_icoon",
+          "label": "Icoon 2",
+          "options": [
+            {
+              "value": "pakket",
+              "label": "Pakket"
+            },
+            {
+              "value": "lakens",
+              "label": "Lakens"
+            },
+            {
+              "value": "hart",
+              "label": "Hart"
+            },
+            {
+              "value": "kalender",
+              "label": "Kalender"
+            },
+            {
+              "value": "druppel",
+              "label": "Druppel"
+            },
+            {
+              "value": "zon",
+              "label": "Zon"
+            },
+            {
+              "value": "flesje",
+              "label": "Flesje"
+            }
+          ],
+          "default": "lakens"
+        },
+        {
+          "type": "text",
+          "id": "belofte_3",
+          "label": "Belofte 3",
+          "info": "Bijv. je verzendtijd of 'Gratis verzending vanaf €...'. Leeg = niet tonen."
+        },
+        {
+          "type": "select",
+          "id": "belofte_3_icoon",
+          "label": "Icoon 3",
+          "options": [
+            {
+              "value": "pakket",
+              "label": "Pakket"
+            },
+            {
+              "value": "lakens",
+              "label": "Lakens"
+            },
+            {
+              "value": "hart",
+              "label": "Hart"
+            },
+            {
+              "value": "kalender",
+              "label": "Kalender"
+            },
+            {
+              "value": "druppel",
+              "label": "Druppel"
+            },
+            {
+              "value": "zon",
+              "label": "Zon"
+            },
+            {
+              "value": "flesje",
+              "label": "Flesje"
+            }
+          ],
+          "default": "kalender"
+        },
+        {
+          "type": "header",
+          "content": "Proefset als tweede keuze"
+        },
+        {
+          "type": "product",
+          "id": "proefset",
+          "label": "Proefset"
+        },
+        {
+          "type": "text",
+          "id": "proefset_kop",
+          "label": "Kop",
+          "default": "Twijfel je over de geur?"
+        },
+        {
+          "type": "text",
+          "id": "proefset_tekst",
+          "label": "Tekst",
+          "default": "Begin met de proefset"
+        },
+        {
+          "type": "header",
+          "content": "Betalen"
+        },
+        {
+          "type": "checkbox",
+          "id": "toon_betaalmethodes",
+          "label": "Toon betaalmethodes",
+          "default": true
+        }
+      ]
+    },
+    {
+      "type": "lyse_details",
+      "name": "lyse: details",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "paragraph",
+          "content": "Ingrediënten komen uit het productmetaveld custom.ingredienten (tekst met meerdere regels). Lege onderdelen worden niet getoond."
+        },
+        {
+          "type": "richtext",
+          "id": "gebruik",
+          "label": "Zo gebruik je het",
+          "default": "<p>Doe 10 tot 20 ml in het bakje voor de wasverzachter en was zoals je gewend bent, met je eigen wasmiddel. Schud de fles even voor gebruik.</p>"
+        },
+        {
+          "type": "richtext",
+          "id": "verzending",
+          "label": "Verzending en retour",
+          "info": "Bijv. verzendtijd, kosten en een link naar je retourbeleid."
+        }
+      ]
+    },
+    {
+      "type": "lyse_koopbalk",
+      "name": "lyse: koopbalk onderin",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "paragraph",
+          "content": "Een balk met prijs en knop die onderin verschijnt zodra de koopknop uit beeld is."
+        },
+        {
+          "type": "color_scheme",
+          "id": "color_scheme",
+          "label": "Kleurschema",
+          "default": "scheme-1"
         }
       ]
     },
