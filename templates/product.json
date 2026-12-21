@@ -108,7 +108,7 @@
       "settings": {
         "enable_sticky_info": true,
         "color_scheme": "scheme-1",
-        "media_size": "large",
+        "media_size": "medium",
         "constrain_to_viewport": true,
         "media_fit": "cover",
         "gallery_layout": "thumbnail_slider",
@@ -121,9 +121,33 @@
         "padding_bottom": 40
       }
     },
-    "videos": {
-      "type": "lyse-video-carrousel",
+    "gebruik": {
+      "type": "lyse-gebruik",
       "blocks": {
+        "stap-1": {
+          "type": "stap",
+          "settings": {
+            "icoon": "dop",
+            "titel": "Doseer",
+            "tekst": "Doe 10 tot 20 ml in het bakje voor de wasverzachter. Meer was of meer geur: neem wat meer."
+          }
+        },
+        "stap-2": {
+          "type": "stap",
+          "settings": {
+            "icoon": "wasmachine",
+            "titel": "Was zoals altijd",
+            "tekst": "Met je eigen wasmiddel en je gewone programma. Wasparfum komt erbij, niet in de plaats."
+          }
+        },
+        "stap-3": {
+          "type": "stap",
+          "settings": {
+            "icoon": "lakens",
+            "titel": "Ruik het dagen",
+            "tekst": "Je was ruikt er nog dagen naar. Ook als hij al even in de kast ligt."
+          }
+        },
         "video-1": {
           "type": "video",
           "settings": {
@@ -153,45 +177,7 @@
         "video-1",
         "video-2",
         "video-3",
-        "video-4"
-      ],
-      "settings": {
-        "label": "In gebruik",
-        "kop": "Zo gebruiken anderen het",
-        "tekst": "",
-        "verhouding": "9 / 16",
-        "color_scheme": "scheme-1"
-      }
-    },
-    "gebruik": {
-      "type": "lyse-gebruik",
-      "blocks": {
-        "stap-1": {
-          "type": "stap",
-          "settings": {
-            "icoon": "dop",
-            "titel": "Doseer",
-            "tekst": "Doe 10 tot 20 ml in het bakje voor de wasverzachter. Meer was of meer geur: neem wat meer."
-          }
-        },
-        "stap-2": {
-          "type": "stap",
-          "settings": {
-            "icoon": "wasmachine",
-            "titel": "Was zoals altijd",
-            "tekst": "Met je eigen wasmiddel en je gewone programma. Wasparfum komt erbij, niet in de plaats."
-          }
-        },
-        "stap-3": {
-          "type": "stap",
-          "settings": {
-            "icoon": "lakens",
-            "titel": "Ruik het dagen",
-            "tekst": "Je was ruikt er nog dagen naar. Ook als hij al even in de kast ligt."
-          }
-        }
-      },
-      "block_order": [
+        "video-4",
         "stap-1",
         "stap-2",
         "stap-3"
@@ -199,7 +185,8 @@
       "settings": {
         "label": "Zo werkt het",
         "kop": "Hoe gebruik je het?",
-        "color_scheme": "scheme-3"
+        "color_scheme": "scheme-1",
+        "verhouding": "9 / 16"
       }
     },
     "testimonials": {
@@ -247,7 +234,7 @@
       "settings": {
         "label": "Ervaringen",
         "kop": "Wat anderen ruiken",
-        "color_scheme": "scheme-1"
+        "color_scheme": "scheme-3"
       }
     },
     "reviews": {
@@ -355,7 +342,6 @@
   },
   "order": [
     "main",
-    "videos",
     "gebruik",
     "testimonials",
     "reviews",

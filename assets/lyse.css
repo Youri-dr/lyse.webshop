@@ -981,7 +981,10 @@ body.lyse-koopbalk-open { padding-bottom: 7.2rem; }
 
 .lyse-quote__sterren { margin: 0; display: flex; gap: 2px; color: var(--lavendel-diep); }
 
-.lyse-quote__tekst { margin: 0; padding: 0; border: 0; flex: 1; }
+/* Kaart is altijd licht: ook op een donkere band antraciet tekst */
+.lyse-quote { --color-foreground: 47, 47, 50; }
+.lyse-quote .lyse-klein { color: var(--inkt-zacht); }
+.lyse-quote__tekst { margin: 0; padding: 0; border: 0; flex: 1; color: var(--antraciet); }
 .lyse-quote__tekst p {
   margin: 0;
   font-size: 1.8rem;
@@ -1110,3 +1113,72 @@ body.lyse-koopbalk-open { padding-bottom: 7.2rem; }
 .lyse-bewijs__laag--vol { position: absolute; inset: 0 auto 0 0; overflow: hidden; }
 
 html { scroll-padding-top: 8rem; }
+
+/* ---------- Productpagina: geen foto → rustig vlak, zodat er twee kolommen blijven ---------- */
+.lyse-geenfoto {
+  aspect-ratio: 1 / 1;
+  border-radius: var(--radius-l);
+  background: var(--zand);
+  color: var(--lavendel);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.lyse-geenfoto .lyse-icoon { width: 9.6rem; height: 9.6rem; }
+
+/* ---------- Zo werkt het: stappen-inhoud ---------- */
+.lyse-stap__inhoud {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--ruimte-2);
+}
+.lyse-stap__inhoud .lyse-kop-2 { margin: 0; }
+
+/* ---------- Zo werkt het + video's ---------- */
+.lyse-gebruik--video { display: grid; gap: var(--ruimte-5); }
+.lyse-gebruik--video .lyse-gebruik__kop { margin-bottom: 0; }
+
+/* Mobiel: video-rij loopt door tot de schermrand */
+.lyse-gebruik__videos .lyse-videos__rij {
+  margin-inline: -1.5rem;
+}
+
+.lyse-stappen--lijst { grid-template-columns: 1fr !important; gap: var(--ruimte-4); }
+.lyse-stappen--lijst .lyse-stap {
+  flex-direction: row;
+  align-items: flex-start;
+  text-align: left;
+  gap: var(--ruimte-3);
+}
+.lyse-stappen--lijst .lyse-stap__icoon { flex-shrink: 0; margin-bottom: 0; }
+.lyse-stappen--lijst .lyse-stap__inhoud { align-items: flex-start; gap: var(--ruimte-1); }
+
+@media screen and (min-width: 750px) {
+  .lyse-gebruik__videos .lyse-videos__rij {
+    margin-inline: -5rem;
+    padding-inline: 5rem;
+    scroll-padding-inline: 5rem;
+  }
+}
+
+@media screen and (min-width: 990px) {
+  .lyse-gebruik--video {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    grid-template-areas: "videos kop" "videos stappen";
+    grid-template-rows: auto 1fr;
+    column-gap: var(--ruimte-6);
+    row-gap: var(--ruimte-4);
+    align-items: start;
+  }
+  .lyse-gebruik__kop { grid-area: kop; }
+  .lyse-gebruik__videos { grid-area: videos; min-width: 0; }
+  .lyse-gebruik--video .lyse-stappen { grid-area: stappen; }
+  .lyse-gebruik__videos .lyse-videos__rij {
+    margin-inline: 0;
+    padding-inline: 0;
+    scroll-padding-inline: 0;
+    grid-auto-columns: calc((100% - 2 * var(--ruimte-3)) / 2.4);
+  }
+  .lyse-gebruik__videos .lyse-videos__pijlen { justify-content: flex-start; }
+}
