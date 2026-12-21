@@ -1,0 +1,23 @@
+{% comment %}
+  Productblok: koopbalk die onderin verschijnt zodra de koopknop uit beeld is gescrold.
+  De knop in de balk gebruikt het gewone productformulier (dus ook de gekozen variant en het abonnement).
+  Parameters: block, product, section_id
+{% endcomment %}
+<lyse-koopbalk
+  class="lyse-koopbalk color-{{ block.settings.color_scheme }}"
+  data-knop="ProductSubmitButton-{{ section_id }}"
+  data-prijs="price-{{ section_id }}"
+  hidden
+  {{ block.shopify_attributes }}
+>
+  <div class="page-width lyse-koopbalk__binnen">
+    <div class="lyse-koopbalk__info">
+      <p class="lyse-koopbalk__naam">{{ product.title }}</p>
+      <p class="lyse-koopbalk__prijs" data-koopbalk-prijs>{{ product.selected_or_first_available_variant.price | money }}</p>
+    </div>
+    <button type="button" class="button lyse-koopbalk__knop">
+      {{- 'products.product.add_to_cart' | t -}}
+    </button>
+  </div>
+</lyse-koopbalk>
+<script src="{{ 'lyse-koopbalk.js' | asset_url }}" defer="defer"></script>

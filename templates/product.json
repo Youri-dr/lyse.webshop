@@ -30,18 +30,42 @@
             "uitleg_abonnement": "Automatisch opnieuw bezorgd. Altijd op te zeggen."
           }
         },
-        "quantity_selector": {
-          "type": "quantity_selector"
-        },
         "buy_buttons": {
           "type": "buy_buttons",
           "settings": {
-            "show_dynamic_checkout": false,
+            "show_dynamic_checkout": true,
             "show_gift_card_recipient": false
           }
         },
         "description": {
           "type": "description"
+        },
+        "vertrouwen": {
+          "type": "lyse_vertrouwen",
+          "settings": {
+            "toon_proefflesje": true,
+            "belofte_1": "Zelf ingepakt en verstuurd vanuit Nederland",
+            "belofte_1_icoon": "pakket",
+            "belofte_2": "Je was ruikt er dagen naar",
+            "belofte_2_icoon": "lakens",
+            "belofte_3_icoon": "kalender",
+            "proefset": "test-proefset",
+            "proefset_kop": "Twijfel je over de geur?",
+            "proefset_tekst": "Begin met de proefset",
+            "toon_betaalmethodes": true
+          }
+        },
+        "details": {
+          "type": "lyse_details",
+          "settings": {
+            "gebruik": "<p>Doe 10 tot 20 ml in het bakje voor de wasverzachter en was zoals je gewend bent, met je eigen wasmiddel. Schud de fles even voor gebruik.</p>"
+          }
+        },
+        "koopbalk": {
+          "type": "lyse_koopbalk",
+          "settings": {
+            "color_scheme": "scheme-1"
+          }
         }
       },
       "block_order": [
@@ -50,9 +74,11 @@
         "price",
         "variant_picker",
         "aankoop",
-        "quantity_selector",
         "buy_buttons",
-        "description"
+        "vertrouwen",
+        "description",
+        "details",
+        "koopbalk"
       ],
       "settings": {
         "enable_sticky_info": true,
@@ -187,8 +213,9 @@
         "kop": "Probeer eerst de proefset",
         "tekst": "<p>Vier kleine flesjes, één uit elke geurfamilie. Zo ruik je thuis welke geur bij je past.</p>",
         "korting_tekst": "Bij je proefset krijg je een kortingscode voor je eerste grote fles.",
-        "direct_in_winkelmand": false,
-        "color_scheme": "scheme-2"
+        "direct_in_winkelmand": true,
+        "color_scheme": "scheme-2",
+        "product": "test-proefset"
       }
     },
     "related-products": {
