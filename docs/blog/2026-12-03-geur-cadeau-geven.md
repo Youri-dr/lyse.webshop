@@ -2,7 +2,7 @@
 titel: Een geur cadeau geven voor Sinterklaas of kerst
 datum: 2026-12-03
 handle: geur-cadeau-geven
-tags: [actueel, cadeau, geurfamilies]
+tags: [Seizoen]
 seo_titel: Wasparfum als cadeau, zo kies je een geur voor een ander | lyse studio
 seo_omschrijving: Een geur kiezen voor iemand anders is lastig. Zo kom je in drie vragen bij een geur die past, voor in de schoen of onder de boom.
 samenvatting: Een geur kiezen voor een ander is lastig. Drie vragen helpen je op weg, voor in de schoen of onder de boom.

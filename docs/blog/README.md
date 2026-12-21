@@ -28,7 +28,7 @@ Elk bestand begint met een kop met gegevens (titel, datum, handle, tags, SEO-tit
 4. **Uittreksel:** de `samenvatting`.
 5. **Afbeelding:** een eigen foto in de stijl van het `beeld`-idee. Vul de alt-tekst in.
 6. **Zoekmachinevermelding bewerken:** `seo_titel`, `seo_omschrijving` en als URL de `handle`.
-7. **Tags:** de `tags`.
+7. **Tags:** de `tags`. Shopify zet tags op alfabetische volgorde. De eerste daarvan verschijnt als onderwerp op de kaart en boven het artikel. Houd het bij een paar vaste onderwerpen (Seizoen, Gebruik, Actueel, Over lyse), dan blijft het filter op de blogpagina overzichtelijk.
 8. **Zichtbaarheid:** kies *Zichtbaar* en stel de datum in op de `datum` uit het bestand. Controleer na het opslaan of de juiste datum op de blogpagina staat.
 
 ## Eerdere concepten (zonder datum)

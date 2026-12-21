@@ -2,7 +2,7 @@
 titel: Rond Black Friday, hoeveel wasparfum heb je eigenlijk nodig?
 datum: 2026-11-25
 handle: hoeveel-wasparfum-heb-je-nodig
-tags: [actueel, gebruik, bewust]
+tags: [Gebruik, Actueel]
 seo_titel: Hoeveel wasparfum heb je nodig? Zo reken je het uit | lyse studio
 seo_omschrijving: Voorraad inslaan met korting is verleidelijk. Reken eerst uit hoeveel wasparfum je echt gebruikt, en hoe lang een fles meegaat.
 samenvatting: Rond Black Friday is voorraad inslaan verleidelijk. Een eenvoudige rekensom laat zien hoeveel wasparfum je echt nodig hebt.

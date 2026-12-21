@@ -1,5 +1,8 @@
-{{ 'component-article-card.css' | asset_url | stylesheet_tag }}
-{{ 'component-card.css' | asset_url | stylesheet_tag }}
+{% comment %}
+  lyse studio: blogoverzicht.
+  Kop met intro, filter op onderwerp (tags), het nieuwste artikel groot, daarna kaarten.
+  Het eerste artikel op pagina 1 is uitgelicht; op volgende pagina's alleen kaarten.
+{% endcomment %}
 {{ 'section-main-blog.css' | asset_url | stylesheet_tag }}
 
 {%- style -%}
@@ -16,37 +19,80 @@
   }
 {%- endstyle -%}
 
-{%- paginate blog.articles by 6 -%}
-  <div class="main-blog page-width section-{{ section.id }}-padding">
-    <h1 class="title--primary{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--fade-in{% endif %}">
-      {{ blog.title | escape }}
-    </h1>
+{%- paginate blog.articles by 7 -%}
+  <div class="color-{{ section.settings.color_scheme }} gradient">
+    <div class="page-width lyse-blog section-{{ section.id }}-padding">
+      <header class="lyse-sectiekop lyse-blog__kop">
+        {%- if section.settings.label != blank -%}<p class="lyse-label">{{ section.settings.label }}</p>{%- endif -%}
+        <h1 class="lyse-kop-1">
+          {%- if current_tags -%}
+            {{ current_tags | first | escape }}
+          {%- else -%}
+            {{ blog.title | escape }}
+          {%- endif -%}
+        </h1>
+        {%- if section.settings.intro != blank and current_tags == blank -%}
+          <div class="rte">{{ section.settings.intro }}</div>
+        {%- endif -%}
+      </header>
 
-    <div class="blog-articles {% if section.settings.layout == 'collage' %}blog-articles--collage{% endif %}">
-      {%- for article in blog.articles -%}
-        <div
-          class="blog-articles__article article{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
-          {% if settings.animations_reveal_on_scroll %}
-            data-cascade
-            style="--animation-order: {{ forloop.index }};"
-          {% endif %}
-        >
-          {%- render 'article-card',
-            article: article,
-            media_height: section.settings.image_height,
-            media_aspect_ratio: article.image.aspect_ratio,
-            show_image: section.settings.show_image,
-            show_date: section.settings.show_date,
-            show_author: section.settings.show_author,
-            show_excerpt: true
-          -%}
-        </div>
-      {%- endfor -%}
+      {%- if section.settings.toon_onderwerpen and blog.all_tags.size > 0 -%}
+        <nav class="lyse-blog__onderwerpen" aria-label="Onderwerpen">
+          <ul class="lyse-filters" role="list">
+            <li>
+              <a href="{{ blog.url }}" class="lyse-filter"{% unless current_tags %} aria-current="page"{% endunless %}>Alles</a>
+            </li>
+            {%- for tag in blog.all_tags -%}
+              <li>
+                <a
+                  href="{{ blog.url }}/tagged/{{ tag | handle }}"
+                  class="lyse-filter"
+                  {% if current_tags contains tag %}
+                    aria-current="page"
+                  {% endif %}
+                >
+                  {{- tag | escape -}}
+                </a>
+              </li>
+            {%- endfor -%}
+          </ul>
+        </nav>
+      {%- endif -%}
+
+      {%- if blog.articles.size == 0 -%}
+        <p class="lyse-blog__leeg">Hier verschijnen binnenkort de eerste artikelen.</p>
+      {%- endif -%}
+
+      {%- assign uitgelicht = false -%}
+      {%- if paginate.current_page == 1 and current_tags == blank -%}
+        {%- assign uitgelicht = true -%}
+      {%- endif -%}
+
+      {%- if uitgelicht -%}
+        {%- assign start = 1 -%}
+        {%- for article in blog.articles limit: 1 -%}
+          <div class="lyse-blog__uitgelicht">
+            {% render 'lyse-artikelkaart', article: article, groot: true, toon_datum: section.settings.show_date, lazy: false %}
+          </div>
+        {%- endfor -%}
+      {%- else -%}
+        {%- assign start = 0 -%}
+      {%- endif -%}
+
+      {%- if blog.articles.size > start -%}
+        <ul class="lyse-blog__raster" role="list">
+          {%- for article in blog.articles offset: start -%}
+            <li>
+              {% render 'lyse-artikelkaart', article: article, toon_datum: section.settings.show_date %}
+            </li>
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
+
+      {%- if paginate.pages > 1 -%}
+        {%- render 'pagination', paginate: paginate -%}
+      {%- endif -%}
     </div>
-
-    {%- if paginate.pages > 1 -%}
-      {%- render 'pagination', paginate: paginate -%}
-    {%- endif -%}
   </div>
 {%- endpaginate -%}
 
@@ -56,51 +102,19 @@
   "tag": "section",
   "class": "section",
   "settings": [
+    { "type": "text", "id": "label", "label": "Label boven de titel", "default": "Vraagbaak" },
     {
-      "type": "select",
-      "id": "layout",
-      "options": [
-        {
-          "value": "grid",
-          "label": "t:sections.main-blog.settings.layout.options__1.label"
-        },
-        {
-          "value": "collage",
-          "label": "t:sections.main-blog.settings.layout.options__2.label"
-        }
-      ],
-      "default": "collage",
-      "label": "t:sections.main-blog.settings.layout.label"
+      "type": "richtext",
+      "id": "intro",
+      "label": "Intro",
+      "default": "<p>Antwoorden op vragen over wasparfum, geur en een frisse was. Kort en eerlijk.</p>"
     },
     {
       "type": "checkbox",
-      "id": "show_image",
-      "default": true,
-      "label": "t:sections.main-blog.settings.show_image.label"
-    },
-    {
-      "type": "select",
-      "id": "image_height",
-      "options": [
-        {
-          "value": "adapt",
-          "label": "t:sections.main-blog.settings.image_height.options__1.label"
-        },
-        {
-          "value": "small",
-          "label": "t:sections.main-blog.settings.image_height.options__2.label"
-        },
-        {
-          "value": "medium",
-          "label": "t:sections.main-blog.settings.image_height.options__3.label"
-        },
-        {
-          "value": "large",
-          "label": "t:sections.main-blog.settings.image_height.options__4.label"
-        }
-      ],
-      "default": "medium",
-      "label": "t:sections.main-blog.settings.image_height.label"
+      "id": "toon_onderwerpen",
+      "label": "Filter op onderwerp tonen",
+      "info": "Onderwerpen zijn de tags van je blogartikelen.",
+      "default": true
     },
     {
       "type": "checkbox",
@@ -108,12 +122,7 @@
       "default": true,
       "label": "t:sections.main-blog.settings.show_date.label"
     },
-    {
-      "type": "checkbox",
-      "id": "show_author",
-      "default": false,
-      "label": "t:sections.main-blog.settings.show_author.label"
-    },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Kleurschema", "default": "scheme-1" },
     {
       "type": "header",
       "content": "t:sections.all.padding.section_padding_heading"

@@ -2,7 +2,7 @@
 titel: Microplastics in geurparels en wasmiddel, wat verandert er?
 datum: 2026-11-18
 handle: microplastics-geurparels-wasmiddel
-tags: [actueel, ingredienten, duurzaam]
+tags: [Actueel]
 seo_titel: Microplastics in geurparels en wasmiddel | lyse studio
 seo_omschrijving: De EU verbiedt stap voor stap toegevoegde microplastics, ook in was- en geurproducten. Wat betekent dat voor je was?
 samenvatting: Europa bouwt toegevoegde microplastics stap voor stap af, ook in wasproducten en geurcapsules. Wat dat betekent, en waar je zelf op kunt letten.

@@ -2,7 +2,7 @@
 titel: Was binnen drogen in de herfst, zonder muffe geur
 datum: 2026-11-04
 handle: was-binnen-drogen-herfst
-tags: [seizoen, verzorging, wasparfum]
+tags: [Seizoen, Gebruik]
 seo_titel: Was binnen drogen zonder muffe geur | lyse studio
 seo_omschrijving: De was hangt weer binnen. Zo droogt hij sneller en blijft hij fris ruiken, ook in een kleine ruimte.
 samenvatting: De dagen worden korter en de was hangt weer binnen. Een paar kleine gewoontes maken het verschil tussen fris en muf.

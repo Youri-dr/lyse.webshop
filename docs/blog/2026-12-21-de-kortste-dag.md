@@ -2,7 +2,7 @@
 titel: De kortste dag, en waarom we lyse heten
 datum: 2026-12-21
 handle: de-kortste-dag
-tags: [merk, seizoen, rust]
+tags: [Seizoen, Over lyse]
 seo_titel: De kortste dag, en waarom we lyse heten | lyse studio
 seo_omschrijving: Vandaag is het de kortste dag van het jaar. Vanaf morgen wordt het weer lichter. Over licht, schone lakens en de naam lyse.
 samenvatting: Vandaag is het de kortste dag van het jaar. Vanaf morgen wordt het weer een beetje lichter. Over licht, schone lakens en onze naam.
