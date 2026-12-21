@@ -1,0 +1,82 @@
+{% comment %}
+  lyse studio: rustige opening van de homepage.
+  Tekst en beeld naast elkaar (desktop) of onder elkaar (mobiel, tekst eerst).
+{% endcomment %}
+<div class="lyse-hero color-{{ section.settings.color_scheme }} gradient">
+  <div class="page-width lyse-hero__binnen lyse-hero--beeld-{{ section.settings.beeld_positie }}">
+    <div class="lyse-hero__tekst">
+      {%- if section.settings.label != blank -%}
+        <p class="lyse-label">{{ section.settings.label }}</p>
+      {%- endif -%}
+      {%- if section.settings.kop != blank -%}
+        <h1 class="lyse-display">{{ section.settings.kop }}</h1>
+      {%- endif -%}
+      {%- if section.settings.tekst != blank -%}
+        <div class="lyse-hero__intro rte">{{ section.settings.tekst }}</div>
+      {%- endif -%}
+      <div class="lyse-knoppen">
+        {%- if section.settings.knop_1_label != blank -%}
+          <a href="{{ section.settings.knop_1_link | default: '#geurquiz' }}" class="button">
+            {{- section.settings.knop_1_label -}}
+          </a>
+        {%- endif -%}
+        {%- if section.settings.knop_2_label != blank -%}
+          <a href="{{ section.settings.knop_2_link | default: routes.all_products_collection_url }}" class="button button--secondary">
+            {{- section.settings.knop_2_label -}}
+          </a>
+        {%- endif -%}
+      </div>
+    </div>
+
+    <div class="lyse-hero__beeld">
+      {%- if section.settings.afbeelding != blank -%}
+        {{
+          section.settings.afbeelding
+          | image_url: width: 1800
+          | image_tag:
+            widths: '375, 550, 750, 1000, 1200, 1500, 1800',
+            sizes: '(min-width: 990px) 50vw, 100vw',
+            loading: 'eager',
+            fetchpriority: 'high',
+            alt: section.settings.afbeelding.alt
+        }}
+      {%- else -%}
+        <div class="lyse-hero__placeholder">
+          {% render 'lyse-logo', variant: 'beeldmerk' %}
+          <p class="lyse-klein">Kies een foto in ochtendlicht: linnen, hout, een vleugje lavendel.</p>
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "lyse: hero",
+  "tag": "section",
+  "class": "section lyse-sectie",
+  "settings": [
+    { "type": "text", "id": "label", "label": "Label boven de kop", "default": "Wasparfum" },
+    { "type": "textarea", "id": "kop", "label": "Kop", "default": "Je was, als een zondagochtend" },
+    { "type": "richtext", "id": "tekst", "label": "Tekst", "default": "<p>Een paar druppels in het bakje van de wasverzachter. Je lakens, handdoeken en truien ruiken er dagen naar.</p>" },
+    { "type": "image_picker", "id": "afbeelding", "label": "Afbeelding", "info": "Natuurlijk ochtendlicht, linnen, hout. Minstens 1800 px breed." },
+    {
+      "type": "select",
+      "id": "beeld_positie",
+      "label": "Afbeelding op desktop",
+      "options": [
+        { "value": "rechts", "label": "Rechts" },
+        { "value": "links", "label": "Links" }
+      ],
+      "default": "rechts"
+    },
+    { "type": "header", "content": "Knoppen" },
+    { "type": "text", "id": "knop_1_label", "label": "Knop 1", "default": "Kies je geur" },
+    { "type": "url", "id": "knop_1_link", "label": "Link knop 1", "info": "Leeg = naar de geurquiz op deze pagina." },
+    { "type": "text", "id": "knop_2_label", "label": "Knop 2", "default": "Ontdek de proefset" },
+    { "type": "url", "id": "knop_2_link", "label": "Link knop 2" },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Kleurschema", "default": "scheme-1" }
+  ],
+  "presets": [{ "name": "lyse: hero" }]
+}
+{% endschema %}

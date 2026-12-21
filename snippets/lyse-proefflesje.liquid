@@ -1,0 +1,28 @@
+{% comment %}
+  lyse studio: keuze voor het gratis proefflesje in de winkelmand.
+  Slaat de keuze op als winkelmand-attribuut 'Proefflesje' (zichtbaar bij de bestelling in Shopify).
+  Parameters: id (uniek per plek)
+{% endcomment %}
+{%- if settings.proefflesje_tonen and cart.item_count > 0 -%}
+  {%- assign huidig = cart.attributes['Proefflesje'] -%}
+  <lyse-proefflesje class="lyse-proefflesje">
+    <p class="lyse-proefflesje__tekst">
+      {% render 'lyse-icoon', naam: 'flesje' %}
+      <span>{{ settings.proefflesje_tekst }}</span>
+    </p>
+    <label class="lyse-label" for="Proefflesje-{{ id }}">Welke familie wil je proberen?</label>
+    <div class="select">
+      <select id="Proefflesje-{{ id }}" class="select__select" name="attributes[Proefflesje]">
+        <option value="Verras me"{% if huidig == blank or huidig == 'Verras me' %} selected{% endif %}>Verras me</option>
+        {%- for i in (1..4) -%}
+          {%- assign key = 'familie_' | append: i | append: '_naam' -%}
+          {%- if settings[key] != blank -%}
+            <option value="{{ settings[key] | escape }}"{% if huidig == settings[key] %} selected{% endif %}>{{ settings[key] }}</option>
+          {%- endif -%}
+        {%- endfor -%}
+      </select>
+      {{ 'icon-caret.svg' | inline_asset_content }}
+    </div>
+  </lyse-proefflesje>
+  <script src="{{ 'lyse-proefflesje.js' | asset_url }}" defer="defer"></script>
+{%- endif -%}

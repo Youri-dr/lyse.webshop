@@ -1,0 +1,36 @@
+{% comment %}
+  lyse studio: logo als inline SVG + tekst (geen afbeelding nodig).
+
+  Parameters:
+  - variant: 'primair' (beeldmerk links van woordmerk, standaard), 'gestapeld' (beeldmerk boven) of 'beeldmerk' (alleen de zon)
+  - kleur: 'auto' (volgt het kleurschema, standaard), 'lavendel', 'antraciet' of 'ivoor'. Geldt voor het beeldmerk.
+  - class: extra class (optioneel)
+
+  Gebruik:
+  {% render 'lyse-logo', variant: 'primair' %}
+{% endcomment %}
+{%- liquid
+  assign variant = variant | default: 'primair'
+  assign kleur = kleur | default: 'lavendel'
+  case kleur
+    when 'antraciet'
+      assign zon = 'var(--antraciet)'
+    when 'ivoor'
+      assign zon = 'var(--ivoor)'
+    else
+      assign zon = 'var(--lavendel)'
+  endcase
+-%}
+<span class="lyse-logo lyse-logo--{{ variant }} {{ class }}">
+  <svg class="lyse-logo__zon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+    <path d="M18.6 38 A14 14 0 1 1 45.4 38 Z" fill="{{ zon }}"/>
+    <rect x="10" y="42" width="44" height="3" rx="1.5" fill="{{ zon }}"/>
+  </svg>
+  {%- unless variant == 'beeldmerk' -%}
+    <span class="lyse-logo__woord" aria-hidden="true">
+      <span class="lyse-logo__lyse">lyse</span>
+      <span class="lyse-logo__studio">studio</span>
+    </span>
+  {%- endunless -%}
+  <span class="visually-hidden">{{ shop.name }}</span>
+</span>

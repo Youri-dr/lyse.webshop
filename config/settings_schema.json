@@ -1,11 +1,169 @@
 [
   {
     "name": "theme_info",
-    "theme_name": "Dawn",
+    "theme_name": "lyse studio",
     "theme_version": "16.2.0",
     "theme_author": "Shopify",
     "theme_documentation_url": "https://help.shopify.com/manual/online-store/themes",
     "theme_support_url": "https://support.shopify.com/"
+  },
+  {
+    "name": "lyse studio",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "De geurfamilies zijn de rode draad van de winkel: de geurquiz, het blok geurfamilies, de labels op productpagina's en de keuze voor het gratis proefflesje gebruiken deze lijst. Koppel een product aan een familie met de producttag familie:<tag>, bijvoorbeeld familie:ochtend."
+      },
+      {
+        "type": "header",
+        "content": "Familie 1"
+      },
+      {
+        "type": "text",
+        "id": "familie_1_naam",
+        "label": "Naam",
+        "default": "Ochtend"
+      },
+      {
+        "type": "text",
+        "id": "familie_1_tag",
+        "label": "Tag (zonder 'familie:')",
+        "default": "ochtend",
+        "info": "Kleine letters, zonder spaties."
+      },
+      {
+        "type": "color",
+        "id": "familie_1_kleur",
+        "label": "Kleurvlak",
+        "default": "#E6E0F3"
+      },
+      {
+        "type": "textarea",
+        "id": "familie_1_sfeer",
+        "label": "Sfeer",
+        "default": "Ramen open, verse lakens, het eerste licht. Fris en schoon."
+      },
+      {
+        "type": "header",
+        "content": "Familie 2"
+      },
+      {
+        "type": "text",
+        "id": "familie_2_naam",
+        "label": "Naam",
+        "default": "Tuin"
+      },
+      {
+        "type": "text",
+        "id": "familie_2_tag",
+        "label": "Tag (zonder 'familie:')",
+        "default": "tuin",
+        "info": "Kleine letters, zonder spaties."
+      },
+      {
+        "type": "color",
+        "id": "familie_2_kleur",
+        "label": "Kleurvlak",
+        "default": "#EFE3E1"
+      },
+      {
+        "type": "textarea",
+        "id": "familie_2_sfeer",
+        "label": "Sfeer",
+        "default": "Een bos bloemen op tafel, zon door het gordijn. Zacht en bloemig."
+      },
+      {
+        "type": "header",
+        "content": "Familie 3"
+      },
+      {
+        "type": "text",
+        "id": "familie_3_naam",
+        "label": "Naam",
+        "default": "Bos"
+      },
+      {
+        "type": "text",
+        "id": "familie_3_tag",
+        "label": "Tag (zonder 'familie:')",
+        "default": "bos",
+        "info": "Kleine letters, zonder spaties."
+      },
+      {
+        "type": "color",
+        "id": "familie_3_kleur",
+        "label": "Kleurvlak",
+        "default": "#DFE2D3"
+      },
+      {
+        "type": "textarea",
+        "id": "familie_3_sfeer",
+        "label": "Sfeer",
+        "default": "Een wandeling na de regen, mos en dennennaalden. Groen en kruidig."
+      },
+      {
+        "type": "header",
+        "content": "Familie 4"
+      },
+      {
+        "type": "text",
+        "id": "familie_4_naam",
+        "label": "Naam",
+        "default": "Haard"
+      },
+      {
+        "type": "text",
+        "id": "familie_4_tag",
+        "label": "Tag (zonder 'familie:')",
+        "default": "haard",
+        "info": "Kleine letters, zonder spaties."
+      },
+      {
+        "type": "color",
+        "id": "familie_4_kleur",
+        "label": "Kleurvlak",
+        "default": "#EAE0CF"
+      },
+      {
+        "type": "textarea",
+        "id": "familie_4_sfeer",
+        "label": "Sfeer",
+        "default": "Een wollen deken, een kop thee, de avond valt. Warm en houtig."
+      },
+      {
+        "type": "header",
+        "content": "Gratis proefflesje"
+      },
+      {
+        "type": "checkbox",
+        "id": "proefflesje_tonen",
+        "label": "Laat klanten in de winkelmand een geurfamilie kiezen voor hun gratis proefflesje",
+        "default": true
+      },
+      {
+        "type": "text",
+        "id": "proefflesje_tekst",
+        "label": "Tekst",
+        "default": "Bij elke bestelling krijg je een gratis proefflesje van een andere geur."
+      },
+      {
+        "type": "header",
+        "content": "Rekenhulp"
+      },
+      {
+        "type": "number",
+        "id": "fles_ml",
+        "label": "Inhoud grote fles (ml)",
+        "default": 250
+      },
+      {
+        "type": "number",
+        "id": "ml_per_was",
+        "label": "Gemiddeld aantal ml per was",
+        "default": 15,
+        "info": "Advies is 10 tot 20 ml per wasbeurt."
+      }
+    ]
   },
   {
     "name": "t:settings_schema.logo.name",

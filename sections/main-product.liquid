@@ -685,6 +685,10 @@
                   </product-recommendations>
                 {%- when 'icon-with-text' -%}
                   {% render 'icon-with-text', block: block %}
+                {%- when 'lyse_sfeer' -%}
+                  {% render 'lyse-product-sfeer', block: block, product: product %}
+                {%- when 'lyse_aankoop' -%}
+                  {% render 'lyse-aankoopkeuze', block: block, product: product, product_form_id: product_form_id, section_id: section.id %}
               {%- endcase -%}
             {%- endfor -%}
             <a href="{{ product.url }}" class="link product__view-details animate-arrow">
@@ -758,6 +762,58 @@
   "blocks": [
     {
       "type": "@app"
+    },
+    {
+      "type": "lyse_sfeer",
+      "name": "lyse: geur als sfeer",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "paragraph",
+          "content": "Toont de sfeerzin uit het metaveld custom.sfeer (bijv. 'Zondagochtend met verse lakens') en de geurfamilie uit de producttag 'familie:...'."
+        },
+        {
+          "type": "text",
+          "id": "fallback",
+          "label": "Tekst als het metaveld leeg is",
+          "default": ""
+        },
+        {
+          "type": "checkbox",
+          "id": "toon_familie",
+          "label": "Toon geurfamilie als label",
+          "default": true
+        }
+      ]
+    },
+    {
+      "type": "lyse_aankoop",
+      "name": "lyse: eenmalig of abonnement",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "paragraph",
+          "content": "Verschijnt alleen als het product een verkoopplan heeft (bijv. via de app Shopify Subscriptions)."
+        },
+        {
+          "type": "text",
+          "id": "label_eenmalig",
+          "label": "Label eenmalig",
+          "default": "Eenmalig"
+        },
+        {
+          "type": "text",
+          "id": "label_abonnement",
+          "label": "Label abonnement",
+          "default": "Abonnement"
+        },
+        {
+          "type": "text",
+          "id": "uitleg_abonnement",
+          "label": "Uitleg abonnement",
+          "default": "Automatisch opnieuw bezorgd. Altijd op te zeggen."
+        }
+      ]
     },
     {
       "type": "text",

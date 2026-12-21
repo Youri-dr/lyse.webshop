@@ -1,0 +1,100 @@
+{
+  "sections": {
+    "intro": {
+      "type": "rich-text",
+      "settings": {
+        "desktop_content_position": "center",
+        "content_alignment": "center",
+        "color_scheme": "scheme-1",
+        "full_width": false,
+        "padding_top": 64,
+        "padding_bottom": 40
+      },
+      "blocks": {
+        "label": {
+          "type": "caption",
+          "settings": {
+            "caption": "Over lyse studio",
+            "text_style": "caption-with-letter-spacing",
+            "text_size": "small"
+          }
+        },
+        "kop": {
+          "type": "heading",
+          "settings": {
+            "heading": "Het moment waarop het licht wordt",
+            "heading_size": "h1"
+          }
+        },
+        "tekst": {
+          "type": "text",
+          "settings": {
+            "text": "<p><em>Lyse</em> is Noors voor licht, helder, opklaren. Dat moment willen we in huis halen: rust, frisheid, een schoon begin.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "label",
+        "kop",
+        "tekst"
+      ]
+    },
+    "main": {
+      "type": "main-page",
+      "settings": {
+        "padding_top": 0,
+        "padding_bottom": 40
+      }
+    },
+    "geurfamilies": {
+      "type": "lyse-geurfamilies",
+      "settings": {
+        "label": "Geurfamilies",
+        "kop": "Vier momenten, vier families",
+        "intro": "",
+        "color_scheme": "scheme-2"
+      },
+      "blocks": {
+        "familie-1": {
+          "type": "familie",
+          "settings": {
+            "familie": "1",
+            "icoon": "zon"
+          }
+        },
+        "familie-2": {
+          "type": "familie",
+          "settings": {
+            "familie": "2",
+            "icoon": "bloem"
+          }
+        },
+        "familie-3": {
+          "type": "familie",
+          "settings": {
+            "familie": "3",
+            "icoon": "blad"
+          }
+        },
+        "familie-4": {
+          "type": "familie",
+          "settings": {
+            "familie": "4",
+            "icoon": "vuur"
+          }
+        }
+      },
+      "block_order": [
+        "familie-1",
+        "familie-2",
+        "familie-3",
+        "familie-4"
+      ]
+    }
+  },
+  "order": [
+    "intro",
+    "main",
+    "geurfamilies"
+  ]
+}

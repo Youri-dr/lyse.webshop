@@ -1,0 +1,56 @@
+{% comment %}
+  lyse studio: hoe gebruik je het. Stappen met lijniconen.
+{% endcomment %}
+<div class="color-{{ section.settings.color_scheme }} gradient">
+  <div class="page-width">
+    <div class="lyse-sectiekop lyse-sectiekop--midden">
+      {%- if section.settings.label != blank -%}<p class="lyse-label">{{ section.settings.label }}</p>{%- endif -%}
+      {%- if section.settings.kop != blank -%}<h2 class="lyse-kop-1">{{ section.settings.kop }}</h2>{%- endif -%}
+    </div>
+    <ol class="lyse-stappen" role="list">
+      {%- for block in section.blocks -%}
+        <li class="lyse-stap" {{ block.shopify_attributes }}>
+          <span class="lyse-stap__icoon">{% render 'lyse-icoon', naam: block.settings.icoon %}</span>
+          <span class="lyse-label">Stap {{ forloop.index }}</span>
+          <h3 class="lyse-kop-2">{{ block.settings.titel }}</h3>
+          <p class="lyse-stap__tekst">{{ block.settings.tekst }}</p>
+        </li>
+      {%- endfor -%}
+    </ol>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "lyse: hoe gebruik je het",
+  "tag": "section",
+  "class": "section lyse-sectie",
+  "max_blocks": 4,
+  "settings": [
+    { "type": "text", "id": "label", "label": "Label", "default": "Zo werkt het" },
+    { "type": "text", "id": "kop", "label": "Kop", "default": "Hoe gebruik je wasparfum?" },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Kleurschema", "default": "scheme-1" }
+  ],
+  "blocks": [
+    {
+      "type": "stap",
+      "name": "Stap",
+      "settings": [
+        { "type": "select", "id": "icoon", "label": "Icoon", "options": [{"value":"dop","label":"Doseerdop"},{"value":"wasmachine","label":"Wasmachine"},{"value":"lakens","label":"Lakens"},{"value":"zon","label":"Zon"},{"value":"druppel","label":"Druppel"},{"value":"flesje","label":"Flesje"},{"value":"kalender","label":"Kalender"},{"value":"pakket","label":"Pakket"}], "default": "dop" },
+        { "type": "text", "id": "titel", "label": "Titel", "default": "Doseer" },
+        { "type": "textarea", "id": "tekst", "label": "Tekst" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "lyse: hoe gebruik je het",
+      "blocks": [
+        { "type": "stap", "settings": { "icoon": "dop", "titel": "Doseer", "tekst": "Doe 10 tot 20 ml in het bakje voor de wasverzachter. Meer was of meer geur: neem wat meer." } },
+        { "type": "stap", "settings": { "icoon": "wasmachine", "titel": "Was zoals altijd", "tekst": "Met je eigen wasmiddel en je gewone programma. Wasparfum komt erbij, niet in de plaats." } },
+        { "type": "stap", "settings": { "icoon": "lakens", "titel": "Ruik het dagen", "tekst": "Je was ruikt er nog dagen naar. Ook als hij al even in de kast ligt." } }
+      ]
+    }
+  ]
+}
+{% endschema %}

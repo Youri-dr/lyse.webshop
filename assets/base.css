@@ -1,3 +1,17 @@
+/* ==========================================================================
+   lyse studio: merkwaarden
+   Eén plek voor alle kleuren, hoeken, ruimtes en het lettertype.
+   Gebruik overal deze variabelen in plaats van losse kleurcodes.
+   ========================================================================== */
+:root {
+  --ivoor: #F4EEE3; --zand: #EAE0CF; --antraciet: #2F2F32;
+  --inkt-zacht: #5E5249; --taupe: #9E8D7F; --taupe-licht: #B9AA9C; --lijn: #D8CDBB;
+  --lavendel: #8C7BC4; --lavendel-diep: #5E4FA2; --lavendel-zacht: #E6E0F3;
+  --radius-s: 4px; --radius-m: 6px; --radius-l: 12px; --radius-pil: 999px;
+  --ruimte-1: 4px; --ruimte-2: 8px; --ruimte-3: 16px; --ruimte-4: 24px; --ruimte-5: 40px; --ruimte-6: 64px;
+  --font-sans: "Jost", system-ui, sans-serif;
+}
+
 product-component,
 collection-component {
   display: block;

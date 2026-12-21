@@ -1,75 +1,256 @@
 {
   "sections": {
-    "image_banner": {
-      "type": "image-banner",
+    "hero": {
+      "type": "lyse-hero",
+      "settings": {
+        "label": "Wasparfum",
+        "kop": "Je was, als een zondagochtend",
+        "tekst": "<p>Een scheutje in het bakje van de wasverzachter. Je lakens, handdoeken en truien ruiken er dagen naar.</p>",
+        "beeld_positie": "rechts",
+        "knop_1_label": "Kies je geur",
+        "knop_1_link": "",
+        "knop_2_label": "Ontdek de proefset",
+        "knop_2_link": "",
+        "color_scheme": "scheme-1"
+      }
+    },
+    "geurquiz": {
+      "type": "lyse-geurquiz",
+      "settings": {
+        "label": "Geurquiz",
+        "kop": "Welke geur past bij jou?",
+        "intro": "<p>Online kun je niet ruiken. Drie korte vragen, en we raden je een paar geuren aan.</p>",
+        "aantal_resultaten": 3,
+        "uitslag_kop": "Deze geuren passen bij je",
+        "color_scheme": "scheme-2"
+      },
       "blocks": {
-        "heading": {
-          "type": "heading",
+        "vraag-1": {
+          "type": "vraag",
           "settings": {
-            "heading": "Browse our latest products",
-            "heading_size": "h0"
+            "vraag": "Fris, bloemig, groen of warm?",
+            "optie_1_label": "Fris",
+            "optie_1_uitleg": "Ramen open, verse lakens",
+            "optie_1_tag": "familie:ochtend",
+            "optie_1_icoon": "zon",
+            "optie_2_label": "Bloemig",
+            "optie_2_uitleg": "Een bos bloemen op tafel",
+            "optie_2_tag": "familie:tuin",
+            "optie_2_icoon": "bloem",
+            "optie_3_label": "Groen",
+            "optie_3_uitleg": "Een wandeling na de regen",
+            "optie_3_tag": "familie:bos",
+            "optie_3_icoon": "blad",
+            "optie_4_label": "Warm",
+            "optie_4_uitleg": "Een wollen deken in de avond",
+            "optie_4_tag": "familie:haard",
+            "optie_4_icoon": "vuur"
           }
         },
-        "button": {
-          "type": "buttons",
+        "vraag-2": {
+          "type": "vraag",
           "settings": {
-            "button_label_1": "Shop all",
-            "button_link_1": "shopify://collections/all",
-            "button_style_secondary_1": true,
-            "button_label_2": "",
-            "button_link_2": "",
-            "button_style_secondary_2": false
+            "vraag": "Hoe aanwezig mag je geur zijn?",
+            "optie_1_label": "Zacht",
+            "optie_1_uitleg": "Je ruikt het als je je gezicht in je trui drukt",
+            "optie_1_tag": "intensiteit:licht",
+            "optie_1_icoon": "druppel",
+            "optie_2_label": "Duidelijk",
+            "optie_2_uitleg": "Je ruikt het als je de kast opendoet",
+            "optie_2_tag": "intensiteit:uitgesproken",
+            "optie_2_icoon": "hart"
+          }
+        },
+        "vraag-3": {
+          "type": "vraag",
+          "settings": {
+            "vraag": "Waar was je het meest voor?",
+            "optie_1_label": "Beddengoed en handdoeken",
+            "optie_1_tag": "gebruik:linnen",
+            "optie_1_icoon": "lakens",
+            "optie_2_label": "Kleding",
+            "optie_2_tag": "gebruik:kleding",
+            "optie_2_icoon": "wasmachine",
+            "optie_3_label": "Alles door elkaar",
+            "optie_3_tag": "",
+            "optie_3_icoon": "geen"
           }
         }
       },
       "block_order": [
-        "heading",
-        "button"
-      ],
+        "vraag-1",
+        "vraag-2",
+        "vraag-3"
+      ]
+    },
+    "geurfamilies": {
+      "type": "lyse-geurfamilies",
       "settings": {
-        "image_overlay_opacity": 40,
-        "image_height": "large",
-        "desktop_content_position": "bottom-center",
-        "show_text_box": false,
-        "image_behavior": "none",
-        "desktop_content_alignment": "center",
-        "color_scheme": "scheme-3",
-        "mobile_content_alignment": "center",
-        "stack_images_on_mobile": false,
-        "show_text_below": false
+        "label": "Geurfamilies",
+        "kop": "Vier momenten, vier families",
+        "intro": "<p>Elke geur hoort bij een moment van de dag. Later vind je dezelfde families terug in geurstokjes en interieurspray.</p>",
+        "color_scheme": "scheme-1"
+      },
+      "blocks": {
+        "familie-1": {
+          "type": "familie",
+          "settings": {
+            "familie": "1",
+            "icoon": "zon"
+          }
+        },
+        "familie-2": {
+          "type": "familie",
+          "settings": {
+            "familie": "2",
+            "icoon": "bloem"
+          }
+        },
+        "familie-3": {
+          "type": "familie",
+          "settings": {
+            "familie": "3",
+            "icoon": "blad"
+          }
+        },
+        "familie-4": {
+          "type": "familie",
+          "settings": {
+            "familie": "4",
+            "icoon": "vuur"
+          }
+        }
+      },
+      "block_order": [
+        "familie-1",
+        "familie-2",
+        "familie-3",
+        "familie-4"
+      ]
+    },
+    "proefset": {
+      "type": "lyse-proefset",
+      "settings": {
+        "label": "Proefset",
+        "kop": "Eerst ruiken, dan kiezen",
+        "tekst": "<p>Vier kleine flesjes, één uit elke geurfamilie. Genoeg voor een paar wassen per geur, zodat je thuis rustig kunt kiezen.</p>",
+        "korting_tekst": "Bij je proefset krijg je een kortingscode voor je eerste grote fles.",
+        "direct_in_winkelmand": true,
+        "color_scheme": "scheme-2"
       }
     },
-    "featured_collection": {
-      "type": "featured-collection",
+    "gebruik": {
+      "type": "lyse-gebruik",
       "settings": {
-        "title": "Featured products",
-        "heading_size": "h2",
-        "description": "",
-        "show_description": false,
-        "description_style": "body",
-        "collection": "all",
-        "products_to_show": 8,
-        "columns_desktop": 4,
-        "color_scheme": "scheme-1",
-        "full_width": false,
-        "show_view_all": true,
-        "view_all_style": "solid",
-        "enable_desktop_slider": false,
-        "swipe_on_mobile": false,
-        "image_ratio": "adapt",
-        "image_shape": "default",
-        "show_secondary_image": true,
-        "show_vendor": false,
-        "show_rating": false,
-        "quick_add": "none",
-        "columns_mobile": "2",
-        "padding_top": 44,
-        "padding_bottom": 36
+        "label": "Zo werkt het",
+        "kop": "Hoe gebruik je wasparfum?",
+        "color_scheme": "scheme-1"
+      },
+      "blocks": {
+        "stap-1": {
+          "type": "stap",
+          "settings": {
+            "icoon": "dop",
+            "titel": "Doseer",
+            "tekst": "Doe 10 tot 20 ml in het bakje voor de wasverzachter. Meer was of meer geur: neem wat meer."
+          }
+        },
+        "stap-2": {
+          "type": "stap",
+          "settings": {
+            "icoon": "wasmachine",
+            "titel": "Was zoals altijd",
+            "tekst": "Met je eigen wasmiddel en je gewone programma. Wasparfum komt erbij, niet in de plaats."
+          }
+        },
+        "stap-3": {
+          "type": "stap",
+          "settings": {
+            "icoon": "lakens",
+            "titel": "Ruik het dagen",
+            "tekst": "Je was ruikt er nog dagen naar. Ook als hij al even in de kast ligt."
+          }
+        }
+      },
+      "block_order": [
+        "stap-1",
+        "stap-2",
+        "stap-3"
+      ]
+    },
+    "rekenhulp": {
+      "type": "lyse-rekenhulp",
+      "settings": {
+        "label": "Abonnement",
+        "kop": "Nooit meer een lege fles",
+        "tekst": "<p>Reken uit hoe lang een fles bij jou meegaat. Met een abonnement bezorgen we op tijd een nieuwe, en zeg je op wanneer je wilt.</p>",
+        "standaard_wassen": 4,
+        "knop_label": "Kies je geur",
+        "link": "shopify://collections/all",
+        "color_scheme": "scheme-4"
       }
+    },
+    "faq": {
+      "type": "lyse-faq",
+      "settings": {
+        "label": "Vragen",
+        "kop": "Veelgestelde vragen",
+        "structuurdata": true,
+        "color_scheme": "scheme-1"
+      },
+      "blocks": {
+        "vraag-1": {
+          "type": "vraag",
+          "settings": {
+            "vraag": "Hoe gebruik ik wasparfum?",
+            "antwoord": "<p>Doe 10 tot 20 ml in het bakje voor de wasverzachter en was zoals je gewend bent, met je eigen wasmiddel.</p>"
+          }
+        },
+        "vraag-2": {
+          "type": "vraag",
+          "settings": {
+            "vraag": "Kan ik wasparfum samen met wasverzachter gebruiken?",
+            "antwoord": "<p>Ja, dat kan. Veel mensen laten de wasverzachter weg, omdat wasparfum de geur al geeft. Probeer wat jij fijn vindt.</p>"
+          }
+        },
+        "vraag-3": {
+          "type": "vraag",
+          "settings": {
+            "vraag": "Hoe lang blijft mijn was ruiken?",
+            "antwoord": "<p>Meestal een paar dagen, ook in de kast. Hoe lang precies hangt af van de geur, de dosering en de stof.</p>"
+          }
+        },
+        "vraag-4": {
+          "type": "vraag",
+          "settings": {
+            "vraag": "Is wasparfum geschikt bij een gevoelige huid?",
+            "antwoord": "<p>Dat verschilt per persoon. Bekijk op de productpagina de ingrediënten en allergenen. Twijfel je, begin dan met de proefset en een kleine was.</p>"
+          }
+        },
+        "vraag-5": {
+          "type": "vraag",
+          "settings": {
+            "vraag": "Hoe werkt het abonnement?",
+            "antwoord": "<p>Je kiest zelf hoe vaak je een nieuwe fles krijgt. Pauzeren of opzeggen kan wanneer je wilt, via je account.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "vraag-1",
+        "vraag-2",
+        "vraag-3",
+        "vraag-4",
+        "vraag-5"
+      ]
     }
   },
   "order": [
-    "image_banner",
-    "featured_collection"
+    "hero",
+    "geurquiz",
+    "geurfamilies",
+    "proefset",
+    "gebruik",
+    "rekenhulp",
+    "faq"
   ]
 }

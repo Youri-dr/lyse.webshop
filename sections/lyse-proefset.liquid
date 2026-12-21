@@ -1,0 +1,89 @@
+{% comment %}
+  lyse studio: proefset als instap.
+  Toont de proefset met prijs, een knop om hem direct in de winkelmand te doen,
+  en de korting op een grote fles daarna.
+{% endcomment %}
+{%- assign proefset = section.settings.product -%}
+<div class="color-{{ section.settings.color_scheme }} gradient">
+  <div class="page-width lyse-proefset">
+    <div class="lyse-proefset__beeld">
+      {%- if proefset.featured_media -%}
+        {{
+          proefset.featured_media
+          | image_url: width: 1200
+          | image_tag:
+            widths: '375, 550, 750, 1000, 1200',
+            sizes: '(min-width: 990px) 50vw, 100vw',
+            loading: 'lazy',
+            alt: proefset.featured_media.alt | default: proefset.title
+        }}
+      {%- else -%}
+        <div class="lyse-proefset__flesjes" aria-hidden="true">
+          {%- for i in (1..4) -%}
+            {%- assign kleur_key = 'familie_' | append: i | append: '_kleur' -%}
+            <span class="lyse-proefset__flesje" style="--familie-kleur: {{ settings[kleur_key] }};">
+              {% render 'lyse-icoon', naam: 'flesje' %}
+            </span>
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+    </div>
+
+    <div class="lyse-proefset__tekst">
+      {%- if section.settings.label != blank -%}<p class="lyse-label">{{ section.settings.label }}</p>{%- endif -%}
+      <h2 class="lyse-kop-1">{{ section.settings.kop }}</h2>
+      {%- if section.settings.tekst != blank -%}<div class="rte">{{ section.settings.tekst }}</div>{%- endif -%}
+
+      {%- if proefset != blank -%}
+        <p class="lyse-proefset__prijs">{{ proefset.price | money }}</p>
+      {%- endif -%}
+
+      {%- if section.settings.korting_tekst != blank -%}
+        <p class="lyse-melding">
+          {% render 'lyse-icoon', naam: 'hart' %}
+          <span>{{ section.settings.korting_tekst }}</span>
+        </p>
+      {%- endif -%}
+
+      <div class="lyse-knoppen">
+        {%- if proefset != blank -%}
+          {%- if proefset.available and section.settings.direct_in_winkelmand -%}
+            {%- form 'product', proefset, class: 'lyse-proefset__form' -%}
+              <input type="hidden" name="id" value="{{ proefset.selected_or_first_available_variant.id }}">
+              <button type="submit" class="button">In winkelmand</button>
+            {%- endform -%}
+            <a href="{{ proefset.url }}" class="button button--secondary">Ontdek de proefset</a>
+          {%- else -%}
+            <a href="{{ proefset.url }}" class="button">Ontdek de proefset</a>
+          {%- endif -%}
+        {%- else -%}
+          <p class="lyse-klein">Kies in de editor een product als proefset.</p>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "lyse: proefset",
+  "tag": "section",
+  "class": "section lyse-sectie",
+  "settings": [
+    { "type": "product", "id": "product", "label": "Proefset" },
+    { "type": "text", "id": "label", "label": "Label", "default": "Proefset" },
+    { "type": "text", "id": "kop", "label": "Kop", "default": "Eerst ruiken, dan kiezen" },
+    { "type": "richtext", "id": "tekst", "label": "Tekst", "default": "<p>Vier kleine flesjes, één uit elke geurfamilie. Genoeg voor een paar wassen per geur, zodat je thuis rustig kunt kiezen.</p>" },
+    {
+      "type": "text",
+      "id": "korting_tekst",
+      "label": "Korting op een grote fles",
+      "default": "Bij je proefset krijg je een kortingscode voor je eerste grote fles.",
+      "info": "Maak de korting zelf aan onder Kortingen in Shopify."
+    },
+    { "type": "checkbox", "id": "direct_in_winkelmand", "label": "Toon knop 'In winkelmand'", "default": true },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Kleurschema", "default": "scheme-2" }
+  ],
+  "presets": [{ "name": "lyse: proefset" }]
+}
+{% endschema %}

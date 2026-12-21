@@ -1,0 +1,30 @@
+{% comment %}
+  Zoekt de geurfamilie van een product via de tag 'familie:<tag>' en de lijst in Thema-instellingen > lyse studio.
+  Geeft de naam terug als tekst. Gebruik met capture:
+
+  {% capture familie %}{% render 'lyse-familie', product: product %}{% endcapture %}
+
+  Parameters:
+  - product: het product
+  - veld: 'naam' (standaard), 'tag' of 'kleur'
+{% endcomment %}
+{%- liquid
+  assign veld = veld | default: 'naam'
+  for tag in product.tags
+    assign tag_klein = tag | downcase | strip
+    unless tag_klein contains 'familie:'
+      continue
+    endunless
+    assign waarde = tag_klein | remove_first: 'familie:' | strip
+    for i in (1..4)
+      assign key_tag = 'familie_' | append: i | append: '_tag'
+      assign key_veld = 'familie_' | append: i | append: '_' | append: veld
+      assign f_tag = settings[key_tag] | downcase | strip
+      if f_tag != blank and f_tag == waarde
+        echo settings[key_veld]
+        break
+      endif
+    endfor
+    break
+  endfor
+-%}

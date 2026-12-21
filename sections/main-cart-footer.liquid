@@ -37,6 +37,8 @@
         </cart-note>
       {%- endif -%}
 
+      {% render 'lyse-proefflesje', id: 'cart' %}
+
       <div class="cart__blocks">
         {% for block in section.blocks %}
           {%- case block.type -%}
