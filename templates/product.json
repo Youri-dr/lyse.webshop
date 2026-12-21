@@ -1,19 +1,39 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "main": {
       "type": "main-product",
       "blocks": {
+        "bewijs": {
+          "type": "lyse_bewijs",
+          "settings": {
+            "aantal": "1.200",
+            "tekst": "Al gekozen door [aantal] mensen",
+            "sterren": "5"
+          }
+        },
         "title": {
-          "type": "title"
+          "type": "title",
+          "settings": {}
         },
         "sfeer": {
           "type": "lyse_sfeer",
           "settings": {
+            "fallback": "",
             "toon_familie": true
           }
         },
         "price": {
-          "type": "price"
+          "type": "price",
+          "settings": {}
         },
         "variant_picker": {
           "type": "variant_picker",
@@ -34,11 +54,9 @@
           "type": "buy_buttons",
           "settings": {
             "show_dynamic_checkout": true,
-            "show_gift_card_recipient": false
+            "show_gift_card_recipient": false,
+            "show_physical_stores": true
           }
-        },
-        "description": {
-          "type": "description"
         },
         "vertrouwen": {
           "type": "lyse_vertrouwen",
@@ -48,6 +66,7 @@
             "belofte_1_icoon": "pakket",
             "belofte_2": "Je was ruikt er dagen naar",
             "belofte_2_icoon": "lakens",
+            "belofte_3": "",
             "belofte_3_icoon": "kalender",
             "proefset": "test-proefset",
             "proefset_kop": "Twijfel je over de geur?",
@@ -55,23 +74,21 @@
             "toon_betaalmethodes": true
           }
         },
+        "description": {
+          "type": "description",
+          "settings": {}
+        },
         "details": {
           "type": "lyse_details",
           "settings": {
-            "gebruik": "<p>Doe 10 tot 20 ml in het bakje voor de wasverzachter en was zoals je gewend bent, met je eigen wasmiddel. Schud de fles even voor gebruik.</p>"
+            "gebruik": "<p>Doe 10 tot 20 ml in het bakje voor de wasverzachter en was zoals je gewend bent, met je eigen wasmiddel. Schud de fles even voor gebruik.</p>",
+            "verzending": ""
           }
         },
         "koopbalk": {
           "type": "lyse_koopbalk",
           "settings": {
             "color_scheme": "scheme-1"
-          }
-        },
-        "bewijs": {
-          "type": "lyse_bewijs",
-          "settings": {
-            "tekst": "Al gekozen door [aantal] mensen",
-            "sterren": "0"
           }
         }
       },
@@ -91,13 +108,13 @@
       "settings": {
         "enable_sticky_info": true,
         "color_scheme": "scheme-1",
-        "media_position": "left",
-        "gallery_layout": "thumbnail_slider",
         "media_size": "medium",
         "constrain_to_viewport": true,
         "media_fit": "cover",
-        "image_zoom": "lightbox",
+        "gallery_layout": "thumbnail_slider",
         "mobile_thumbnails": "hide",
+        "media_position": "left",
+        "image_zoom": "lightbox",
         "hide_variants": true,
         "enable_video_looping": false,
         "padding_top": 24,
@@ -106,12 +123,6 @@
     },
     "gebruik": {
       "type": "lyse-gebruik",
-      "settings": {
-        "label": "Zo werkt het",
-        "kop": "Hoe gebruik je het?",
-        "color_scheme": "scheme-1",
-        "verhouding": "9 / 16"
-      },
       "blocks": {
         "stap-1": {
           "type": "stap",
@@ -139,19 +150,27 @@
         },
         "video-1": {
           "type": "video",
-          "settings": {}
+          "settings": {
+            "bijschrift": ""
+          }
         },
         "video-2": {
           "type": "video",
-          "settings": {}
+          "settings": {
+            "bijschrift": ""
+          }
         },
         "video-3": {
           "type": "video",
-          "settings": {}
+          "settings": {
+            "bijschrift": ""
+          }
         },
         "video-4": {
           "type": "video",
-          "settings": {}
+          "settings": {
+            "bijschrift": ""
+          }
         }
       },
       "block_order": [
@@ -162,7 +181,61 @@
         "stap-1",
         "stap-2",
         "stap-3"
-      ]
+      ],
+      "settings": {
+        "label": "Zo werkt het",
+        "kop": "Hoe gebruik je het?",
+        "color_scheme": "scheme-1",
+        "verhouding": "9 / 16"
+      }
+    },
+    "testimonials": {
+      "type": "lyse-testimonials",
+      "blocks": {
+        "quote-1": {
+          "type": "quote",
+          "settings": {
+            "voorbeeld": true,
+            "quote": "Voorbeeld: mijn lakens ruiken nog dagen na het wassen. Elke keer als ik in bed stap.",
+            "naam": "Voornaam",
+            "plaats": "Plaats",
+            "geur": "Ochtendlinnen",
+            "sterren": "5"
+          }
+        },
+        "quote-2": {
+          "type": "quote",
+          "settings": {
+            "voorbeeld": true,
+            "quote": "Voorbeeld: ik twijfelde tussen twee geuren. Met de proefset wist ik het na één was.",
+            "naam": "Voornaam",
+            "plaats": "Plaats",
+            "geur": "Proefset",
+            "sterren": "5"
+          }
+        },
+        "quote-3": {
+          "type": "quote",
+          "settings": {
+            "voorbeeld": true,
+            "quote": "Voorbeeld: een paar dopjes is genoeg. De fles gaat langer mee dan ik dacht.",
+            "naam": "Voornaam",
+            "plaats": "Plaats",
+            "geur": "Haardgloed",
+            "sterren": "4"
+          }
+        }
+      },
+      "block_order": [
+        "quote-1",
+        "quote-2",
+        "quote-3"
+      ],
+      "settings": {
+        "label": "Ervaringen",
+        "kop": "Wat anderen ruiken",
+        "color_scheme": "scheme-3"
+      }
     },
     "reviews": {
       "type": "apps",
@@ -172,12 +245,6 @@
     },
     "faq": {
       "type": "lyse-faq",
-      "settings": {
-        "label": "Vragen",
-        "kop": "Veelgestelde vragen",
-        "structuurdata": true,
-        "color_scheme": "scheme-1"
-      },
       "blocks": {
         "vraag-1": {
           "type": "vraag",
@@ -221,30 +288,37 @@
         "vraag-3",
         "vraag-4",
         "vraag-5"
-      ]
+      ],
+      "settings": {
+        "label": "Vragen",
+        "kop": "Veelgestelde vragen",
+        "structuurdata": true,
+        "color_scheme": "scheme-1"
+      }
     },
     "rekenhulp": {
       "type": "lyse-rekenhulp",
+      "disabled": true,
       "settings": {
         "label": "Abonnement",
         "kop": "Hoe lang doe je met een fles?",
         "tekst": "<p>Kies hierboven voor een abonnement en we bezorgen op tijd een nieuwe fles.</p>",
         "standaard_wassen": 4,
         "knop_label": "Kies je geur",
+        "link": "",
         "color_scheme": "scheme-4"
-      },
-      "disabled": true
+      }
     },
     "proefset": {
       "type": "lyse-proefset",
       "settings": {
+        "product": "test-proefset",
         "label": "Nog twijfels?",
         "kop": "Probeer eerst de proefset",
         "tekst": "<p>Vier kleine flesjes, één uit elke geurfamilie. Zo ruik je thuis welke geur bij je past.</p>",
         "korting_tekst": "Bij je proefset krijg je een kortingscode voor je eerste grote fles.",
         "direct_in_winkelmand": true,
-        "color_scheme": "scheme-2",
-        "product": "test-proefset"
+        "color_scheme": "scheme-2"
       }
     },
     "related-products": {
@@ -254,64 +328,16 @@
         "heading_size": "h2",
         "products_to_show": 3,
         "columns_desktop": 3,
+        "columns_mobile": "2",
         "color_scheme": "scheme-1",
         "image_ratio": "square",
         "image_shape": "default",
         "show_secondary_image": false,
         "show_vendor": false,
         "show_rating": false,
-        "columns_mobile": "2",
         "padding_top": 36,
         "padding_bottom": 28
       }
-    },
-    "testimonials": {
-      "type": "lyse-testimonials",
-      "settings": {
-        "label": "Ervaringen",
-        "kop": "Wat anderen ruiken",
-        "color_scheme": "scheme-3"
-      },
-      "blocks": {
-        "quote-1": {
-          "type": "quote",
-          "settings": {
-            "voorbeeld": true,
-            "quote": "Voorbeeld: mijn lakens ruiken nog dagen na het wassen. Elke keer als ik in bed stap.",
-            "naam": "Voornaam",
-            "plaats": "Plaats",
-            "geur": "Ochtendlinnen",
-            "sterren": "5"
-          }
-        },
-        "quote-2": {
-          "type": "quote",
-          "settings": {
-            "voorbeeld": true,
-            "quote": "Voorbeeld: ik twijfelde tussen twee geuren. Met de proefset wist ik het na één was.",
-            "naam": "Voornaam",
-            "plaats": "Plaats",
-            "geur": "Proefset",
-            "sterren": "5"
-          }
-        },
-        "quote-3": {
-          "type": "quote",
-          "settings": {
-            "voorbeeld": true,
-            "quote": "Voorbeeld: een paar dopjes is genoeg. De fles gaat langer mee dan ik dacht.",
-            "naam": "Voornaam",
-            "plaats": "Plaats",
-            "geur": "Haardgloed",
-            "sterren": "4"
-          }
-        }
-      },
-      "block_order": [
-        "quote-1",
-        "quote-2",
-        "quote-3"
-      ]
     }
   },
   "order": [
