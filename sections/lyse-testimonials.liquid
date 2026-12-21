@@ -1,0 +1,105 @@
+{% comment %}
+  lyse studio: testimonials. Echte reacties van klanten of testers.
+
+  Voorbeeldblokken (vinkje 'Dit is een voorbeeld') zijn alleen in de thema-editor zichtbaar,
+  nooit voor bezoekers. Zo staat er nooit per ongeluk een verzonnen review live.
+{% endcomment %}
+{%- liquid
+  assign zichtbaar = 0
+  for block in section.blocks
+    if block.settings.voorbeeld == false or request.design_mode
+      assign zichtbaar = zichtbaar | plus: 1
+    endif
+  endfor
+-%}
+{%- if zichtbaar > 0 -%}
+  <div class="color-{{ section.settings.color_scheme }} gradient">
+    <div class="page-width">
+      <div class="lyse-sectiekop">
+        {%- if section.settings.label != blank -%}<p class="lyse-label">{{ section.settings.label }}</p>{%- endif -%}
+        {%- if section.settings.kop != blank -%}<h2 class="lyse-kop-1">{{ section.settings.kop }}</h2>{%- endif -%}
+      </div>
+
+      <ul class="lyse-quotes" role="list">
+        {%- for block in section.blocks -%}
+          {%- if block.settings.voorbeeld and request.design_mode == false -%}
+            {%- continue -%}
+          {%- endif -%}
+          <li class="lyse-quote" {{ block.shopify_attributes }}>
+            {%- if block.settings.voorbeeld -%}
+              <p class="lyse-quote__voorbeeld">Voorbeeld · alleen zichtbaar in de editor. Vervang door een echte reactie en zet het vinkje uit.</p>
+            {%- endif -%}
+            {%- assign sterren = block.settings.sterren | plus: 0 -%}
+            {%- if sterren > 0 -%}
+              <p class="lyse-quote__sterren" aria-label="{{ sterren }} van 5 sterren">
+                {%- for i in (1..5) -%}
+                  <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" fill="{% if i <= sterren %}currentColor{% else %}none{% endif %}" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9L12 3.5Z"/></svg>
+                {%- endfor -%}
+              </p>
+            {%- endif -%}
+            <blockquote class="lyse-quote__tekst">
+              <p>{{ block.settings.quote }}</p>
+            </blockquote>
+            <p class="lyse-quote__wie">
+              <span>{{ block.settings.naam }}</span>
+              {%- if block.settings.plaats != blank -%}<span class="lyse-klein"> · {{ block.settings.plaats }}</span>{%- endif -%}
+            </p>
+            {%- if block.settings.geur != blank -%}
+              <p class="lyse-quote__geur lyse-klein">Over {{ block.settings.geur }}</p>
+            {%- endif -%}
+          </li>
+        {%- endfor -%}
+      </ul>
+    </div>
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "lyse: testimonials",
+  "tag": "section",
+  "class": "section lyse-sectie",
+  "max_blocks": 9,
+  "settings": [
+    { "type": "paragraph", "content": "Gebruik alleen echte reacties, met toestemming. Voorbeeldblokken zijn alleen in de editor zichtbaar." },
+    { "type": "text", "id": "label", "label": "Label", "default": "Ervaringen" },
+    { "type": "text", "id": "kop", "label": "Kop", "default": "Wat anderen ruiken" },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Kleurschema", "default": "scheme-1" }
+  ],
+  "blocks": [
+    {
+      "type": "quote",
+      "name": "Reactie",
+      "settings": [
+        { "type": "checkbox", "id": "voorbeeld", "label": "Dit is een voorbeeld (niet tonen aan bezoekers)", "default": true },
+        { "type": "textarea", "id": "quote", "label": "Reactie", "default": "Vul hier een echte reactie in." },
+        { "type": "text", "id": "naam", "label": "Naam", "default": "Naam", "info": "Bijv. alleen voornaam, met toestemming." },
+        { "type": "text", "id": "plaats", "label": "Plaats" },
+        { "type": "text", "id": "geur", "label": "Geur", "info": "Bijv. Ochtendlinnen. Leeg = niet tonen." },
+        {
+          "type": "select",
+          "id": "sterren",
+          "label": "Sterren",
+          "options": [
+            { "value": "0", "label": "Geen sterren" },
+            { "value": "3", "label": "3" },
+            { "value": "4", "label": "4" },
+            { "value": "5", "label": "5" }
+          ],
+          "default": "5"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "lyse: testimonials",
+      "blocks": [
+        { "type": "quote", "settings": { "voorbeeld": true, "quote": "Voorbeeld: mijn lakens ruiken nog dagen na het wassen. Elke keer als ik in bed stap.", "naam": "Voornaam", "plaats": "Plaats", "geur": "Ochtendlinnen", "sterren": "5" } },
+        { "type": "quote", "settings": { "voorbeeld": true, "quote": "Voorbeeld: ik twijfelde tussen twee geuren. Met de proefset wist ik het na één was.", "naam": "Voornaam", "plaats": "Plaats", "geur": "Proefset", "sterren": "5" } },
+        { "type": "quote", "settings": { "voorbeeld": true, "quote": "Voorbeeld: een paar dopjes is genoeg. De fles gaat langer mee dan ik dacht.", "naam": "Voornaam", "plaats": "Plaats", "geur": "Haardgloed", "sterren": "4" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

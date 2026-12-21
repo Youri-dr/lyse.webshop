@@ -4,7 +4,7 @@
    Gebruik overal deze variabelen in plaats van losse kleurcodes.
    ========================================================================== */
 :root {
-  --wit: #FAF8F4; --ivoor: #F4EEE3; --zand: #EAE0CF; --antraciet: #2F2F32;
+  --wit-puur: #FFFFFF; --wit: #FAF8F4; --ivoor: #F4EEE3; --zand: #EAE0CF; --antraciet: #2F2F32;
   --inkt-zacht: #5E5249; --taupe: #9E8D7F; --taupe-licht: #B9AA9C; --lijn: #D8CDBB;
   --lavendel: #8C7BC4; --lavendel-diep: #5E4FA2; --lavendel-zacht: #E6E0F3;
   --radius-s: 4px; --radius-m: 6px; --radius-l: 12px; --radius-pil: 999px;

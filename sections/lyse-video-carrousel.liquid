@@ -1,0 +1,111 @@
+{% comment %}
+  lyse studio: horizontale carrousel met video's.
+  Video's spelen stil en in een lus af zodra ze in beeld zijn, en pauzeren daarbuiten.
+  Tik op een video om te pauzeren of verder te spelen.
+  Wie 'minder beweging' aan heeft staan, ziet de stilstaande eerste beelden.
+  Upload video's via de editor (Shopify-bestanden), bij voorkeur kort (5 tot 15 seconden) en zonder geluid.
+{% endcomment %}
+{%- liquid
+  assign heeft_video = false
+  for block in section.blocks
+    if block.settings.video != blank
+      assign heeft_video = true
+      break
+    endif
+  endfor
+-%}
+{%- if heeft_video or request.design_mode -%}
+  <div class="color-{{ section.settings.color_scheme }} gradient">
+    <div class="page-width">
+      <div class="lyse-sectiekop">
+        {%- if section.settings.label != blank -%}<p class="lyse-label">{{ section.settings.label }}</p>{%- endif -%}
+        {%- if section.settings.kop != blank -%}<h2 class="lyse-kop-1">{{ section.settings.kop }}</h2>{%- endif -%}
+        {%- if section.settings.tekst != blank -%}<div class="rte">{{ section.settings.tekst }}</div>{%- endif -%}
+      </div>
+    </div>
+
+    <lyse-video-carrousel class="lyse-videos" style="--video-verhouding: {{ section.settings.verhouding }};">
+      <ul class="lyse-videos__rij" role="list" tabindex="0" aria-label="{{ section.settings.kop | default: "Video's" | escape }}">
+        {%- for block in section.blocks -%}
+          {%- if block.settings.video == blank and request.design_mode == false -%}{%- continue -%}{%- endif -%}
+          <li class="lyse-videos__item" {{ block.shopify_attributes }}>
+            <div class="lyse-videos__kader">
+              {%- if block.settings.video != blank -%}
+                {{
+                  block.settings.video
+                  | video_tag:
+                    image_size: '720x',
+                    muted: true,
+                    loop: true,
+                    playsinline: true,
+                    preload: 'none',
+                    class: 'lyse-videos__video'
+                }}
+              {%- else -%}
+                <div class="lyse-videos__leeg">
+                  {% render 'lyse-icoon', naam: 'wasmachine' %}
+                  <span class="lyse-klein">Kies een video in de editor</span>
+                </div>
+              {%- endif -%}
+            </div>
+            {%- if block.settings.bijschrift != blank -%}
+              <p class="lyse-videos__bijschrift lyse-klein">{{ block.settings.bijschrift }}</p>
+            {%- endif -%}
+          </li>
+        {%- endfor -%}
+      </ul>
+      <div class="page-width lyse-videos__pijlen">
+        <button type="button" class="lyse-videos__pijl" data-richting="-1" aria-label="Vorige video's">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+        </button>
+        <button type="button" class="lyse-videos__pijl" data-richting="1" aria-label="Volgende video's">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </button>
+      </div>
+    </lyse-video-carrousel>
+  </div>
+  <script src="{{ 'lyse-video-carrousel.js' | asset_url }}" defer="defer"></script>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "lyse: video-carrousel",
+  "tag": "section",
+  "class": "section lyse-sectie",
+  "max_blocks": 12,
+  "settings": [
+    { "type": "text", "id": "label", "label": "Label", "default": "In gebruik" },
+    { "type": "text", "id": "kop", "label": "Kop", "default": "Zo ziet een was eruit" },
+    { "type": "richtext", "id": "tekst", "label": "Tekst" },
+    {
+      "type": "select",
+      "id": "verhouding",
+      "label": "Vorm van de video's",
+      "options": [
+        { "value": "9 / 16", "label": "Staand (9:16, zoals Reels)" },
+        { "value": "4 / 5", "label": "Iets staand (4:5)" },
+        { "value": "1 / 1", "label": "Vierkant (1:1)" },
+        { "value": "16 / 9", "label": "Liggend (16:9)" }
+      ],
+      "default": "9 / 16"
+    },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Kleurschema", "default": "scheme-1" }
+  ],
+  "blocks": [
+    {
+      "type": "video",
+      "name": "Video",
+      "settings": [
+        { "type": "video", "id": "video", "label": "Video", "info": "Kort (5 tot 15 seconden), zonder geluid. Wordt stil afgespeeld." },
+        { "type": "text", "id": "bijschrift", "label": "Bijschrift (optioneel)" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "lyse: video-carrousel",
+      "blocks": [{ "type": "video" }, { "type": "video" }, { "type": "video" }, { "type": "video" }]
+    }
+  ]
+}
+{% endschema %}
