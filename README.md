@@ -63,6 +63,7 @@ Roze en salie vallen bewust buiten het merkpalet; ze worden alleen gebruikt als 
 - **lyse: rekenhulp**: wassen per week naar aantal weken per fles. Staat voorlopig uit (verborgen in de editor).
 
 Op de productpagina staan deze extra blokken:
+- **gekozen door**: opvallende regel boven de productnaam, bijv. "Al gekozen door 1.200 mensen", met optioneel sterren. Klikt naar de ervaringen. Het getal vul je in het blok in of per product via het metaveld `custom.gekozen_door` (geheel getal of tekst). Leeg = niet tonen. Alleen echte cijfers gebruiken.
 - **geur als sfeer**: familielabel en sfeerzin (`custom.sfeer`).
 - **aankoopkeuze**: eenmalig of abonnement (verschijnt met Shopify Subscriptions).
 - **vertrouwen**: direct onder de koopknop het gratis proefflesje, tot drie beloftes, de proefset als tweede keuze en de betaalmethodes.

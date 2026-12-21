@@ -66,9 +66,17 @@
           "settings": {
             "color_scheme": "scheme-1"
           }
+        },
+        "bewijs": {
+          "type": "lyse_bewijs",
+          "settings": {
+            "tekst": "Al gekozen door [aantal] mensen",
+            "sterren": "0"
+          }
         }
       },
       "block_order": [
+        "bewijs",
         "title",
         "sfeer",
         "price",
@@ -320,8 +328,8 @@
   },
   "order": [
     "main",
-    "gebruik",
     "videos",
+    "gebruik",
     "testimonials",
     "reviews",
     "faq",

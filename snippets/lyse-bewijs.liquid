@@ -1,0 +1,37 @@
+{% comment %}
+  Productblok: opvallende regel boven de productnaam, bijv. "★★★★★ Al gekozen door 1.200 mensen".
+  Klikbaar: scrolt naar de ervaringen (#reviews).
+
+  Alleen echte cijfers gebruiken.
+  - Aantal: metaveld custom.gekozen_door van het product, anders het aantal in dit blok. Leeg = regel niet tonen.
+  - Sterren: metaveld reviews.rating (gevuld door een reviews-app), anders de keuze in dit blok. 'Geen' = geen sterren.
+
+  Parameters: block, product
+{% endcomment %}
+{%- liquid
+  assign aantal = product.metafields.custom.gekozen_door.value | default: block.settings.aantal
+  assign rating = product.metafields.reviews.rating.value.rating | default: block.settings.sterren
+  assign rating = rating | plus: 0
+  assign procent = rating | times: 20
+-%}
+{%- if aantal != blank -%}
+  {%- assign aantal_tekst = aantal | append: '' -%}
+  {%- assign tekst = block.settings.tekst | replace: '[aantal]', aantal_tekst -%}
+  <a href="#reviews" class="lyse-bewijs" {{ block.shopify_attributes }}>
+    {%- if rating > 0 -%}
+      <span class="lyse-bewijs__sterren" role="img" aria-label="{{ rating }} van 5 sterren">
+        <span class="lyse-bewijs__laag" aria-hidden="true">
+          {%- for i in (1..5) -%}
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" focusable="false"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9L12 3.5Z"/></svg>
+          {%- endfor -%}
+        </span>
+        <span class="lyse-bewijs__laag lyse-bewijs__laag--vol" style="width: {{ procent }}%;" aria-hidden="true">
+          {%- for i in (1..5) -%}
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" focusable="false"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9L12 3.5Z"/></svg>
+          {%- endfor -%}
+        </span>
+      </span>
+    {%- endif -%}
+    <span class="lyse-bewijs__tekst">{{ tekst }}</span>
+  </a>
+{%- endif -%}

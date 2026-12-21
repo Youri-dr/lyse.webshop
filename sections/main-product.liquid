@@ -687,6 +687,8 @@
                   {% render 'icon-with-text', block: block %}
                 {%- when 'lyse_sfeer' -%}
                   {% render 'lyse-product-sfeer', block: block, product: product %}
+                {%- when 'lyse_bewijs' -%}
+                  {% render 'lyse-bewijs', block: block, product: product %}
                 {%- when 'lyse_vertrouwen' -%}
                   {% render 'lyse-vertrouwen', block: block, product: product %}
                 {%- when 'lyse_details' -%}
@@ -768,6 +770,55 @@
   "blocks": [
     {
       "type": "@app"
+    },
+    {
+      "type": "lyse_bewijs",
+      "name": "lyse: gekozen door",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "paragraph",
+          "content": "Opvallende regel boven de productnaam die naar de ervaringen scrolt. Gebruik alleen echte cijfers."
+        },
+        {
+          "type": "text",
+          "id": "aantal",
+          "label": "Aantal",
+          "info": "Bijv. 1.200. Per product te overschrijven met het metaveld custom.gekozen_door. Leeg = regel niet tonen."
+        },
+        {
+          "type": "text",
+          "id": "tekst",
+          "label": "Tekst",
+          "default": "Al gekozen door [aantal] mensen",
+          "info": "[aantal] wordt vervangen door het getal."
+        },
+        {
+          "type": "select",
+          "id": "sterren",
+          "label": "Sterren",
+          "options": [
+            {
+              "value": "0",
+              "label": "Geen sterren"
+            },
+            {
+              "value": "4",
+              "label": "4,0"
+            },
+            {
+              "value": "4.5",
+              "label": "4,5"
+            },
+            {
+              "value": "5",
+              "label": "5,0"
+            }
+          ],
+          "default": "0",
+          "info": "Een reviews-app die het veld reviews.rating vult, gaat hiervoor."
+        }
+      ]
     },
     {
       "type": "lyse_sfeer",
