@@ -61,6 +61,7 @@ Roze en salie vallen bewust buiten het merkpalet; ze worden alleen gebruikt als 
 - **lyse: testimonials**: echte reacties met naam, plaats, geur en sterren. Blokken met het vinkje *Dit is een voorbeeld* zijn alleen in de editor zichtbaar, nooit voor bezoekers. Gebruik alleen echte reacties, met toestemming.
 - **lyse: video-carrousel**: horizontaal scrollbare video's die stil afspelen zodra ze in beeld zijn (tik = pauze). Upload korte clips (5 tot 15 seconden) via de editor. Zonder video's is de sectie onzichtbaar voor bezoekers.
 - **Video's op de productpagina**: blok **lyse: video** in de productsectie. Ze staan op desktop onder de productfoto en op mobiel onder de koopknop. Kop en vorm stel je in bij de productsectie. De sectie **lyse: hoe gebruik je het** kan ook video-blokken bevatten (video's links, stappen rechts); zonder video's staan de stappen naast elkaar over de volle breedte.
+- **Blog:** het overzicht toont het nieuwste artikel groot, de rest in kaarten, en filterknoppen per onderwerp (de tags van je artikelen). Label en intro stel je in bij de blogsectie. Onder elk artikel toont **lyse: meer artikelen** drie andere artikelen. Artikelteksten en een stappenplan staan in `docs/blog/`.
 - **lyse: rekenhulp**: wassen per week naar aantal weken per fles. Staat voorlopig uit (verborgen in de editor).
 
 Op de productpagina staan deze extra blokken:

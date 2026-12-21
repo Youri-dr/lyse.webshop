@@ -1193,3 +1193,173 @@ html { scroll-padding-top: 8rem; }
   .lyse-product--videos .product__info-wrapper { order: 1; }
   .lyse-product--videos .lyse-productvideos { order: 2; margin-top: var(--ruimte-5); }
 }
+
+/* =========================================================
+   Blog: overzicht, kaarten en artikel
+   ========================================================= */
+.lyse-blog__kop { margin-bottom: var(--ruimte-4); }
+
+/* Filter op onderwerp */
+.lyse-blog__onderwerpen { margin-bottom: var(--ruimte-5); }
+.lyse-filters {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ruimte-2);
+}
+.lyse-filter {
+  display: inline-flex;
+  align-items: center;
+  min-height: 4.4rem;
+  padding: 0 var(--ruimte-3);
+  border: 1px solid var(--taupe);
+  border-radius: var(--radius-pil);
+  color: var(--antraciet);
+  text-decoration: none;
+  font-size: 1.4rem;
+}
+.lyse-filter:hover { background: var(--lavendel-zacht); }
+.lyse-filter[aria-current='page'] {
+  background: var(--antraciet);
+  border-color: var(--antraciet);
+  color: var(--ivoor);
+}
+.lyse-filter:focus-visible { outline: 2px solid var(--lavendel-diep); outline-offset: 2px; }
+
+.lyse-blog__leeg { color: var(--inkt-zacht); }
+
+/* Uitgelicht + raster */
+.lyse-blog__uitgelicht { margin-bottom: var(--ruimte-6); }
+
+.lyse-blog__raster {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--ruimte-5) var(--ruimte-4);
+}
+@media screen and (min-width: 750px) {
+  .lyse-blog__raster { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media screen and (min-width: 990px) {
+  .lyse-blog__raster { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+/* Kaart */
+.lyse-artikelkaart { display: flex; flex-direction: column; gap: var(--ruimte-3); height: 100%; }
+.lyse-artikelkaart__beeld {
+  display: block;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radius-l);
+  overflow: hidden;
+  background: var(--zand);
+}
+.lyse-artikelkaart__beeld img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.lyse-artikelkaart__leeg {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  align-items: center;
+  justify-content: center;
+  color: var(--lavendel);
+}
+.lyse-artikelkaart__leeg .lyse-icoon { width: 6.4rem; height: 6.4rem; }
+
+.lyse-artikelkaart__tekst { display: flex; flex-direction: column; gap: var(--ruimte-2); }
+.lyse-artikelkaart__meta {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--ruimte-2);
+  color: var(--inkt-zacht);
+}
+.lyse-artikelkaart__meta span + span::before { content: '·'; margin-right: var(--ruimte-2); }
+.lyse-artikelkaart__titel { margin: 0; }
+.lyse-artikelkaart__titel a { color: var(--antraciet); text-decoration: none; }
+.lyse-artikelkaart__titel a:hover { text-decoration: underline; text-underline-offset: 0.3rem; text-decoration-thickness: 1px; }
+.lyse-artikelkaart__samenvatting { margin: 0; color: var(--inkt-zacht); }
+.lyse-artikelkaart__knop { align-self: flex-start; margin-top: var(--ruimte-3); }
+
+@media screen and (min-width: 990px) {
+  .lyse-artikelkaart--groot {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: var(--ruimte-6);
+    align-items: center;
+  }
+  .lyse-artikelkaart--groot .lyse-artikelkaart__beeld { aspect-ratio: 3 / 2; }
+}
+
+/* Meer artikelen */
+.lyse-meer__alles { margin: var(--ruimte-5) 0 0; }
+
+/* Artikel */
+.lyse-artikelkop { margin-top: var(--ruimte-4); margin-bottom: var(--ruimte-5); }
+.lyse-artikelkop__terug { margin: 0 0 var(--ruimte-3); color: var(--inkt-zacht); }
+.lyse-artikelkop__terug a { color: var(--inkt-zacht); text-decoration: none; }
+.lyse-artikelkop__terug a:hover { color: var(--antraciet); text-decoration: underline; }
+.lyse-artikelkop .article-template__title { margin: 0 0 var(--ruimte-3); }
+.lyse-artikelkop__meta {
+  margin: 0;
+  padding-bottom: var(--ruimte-4);
+  border-bottom: 1px solid var(--lijn);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--ruimte-2);
+  color: var(--inkt-zacht);
+}
+.lyse-artikelkop__meta span + span::before { content: '·'; margin-right: var(--ruimte-2); }
+
+.lyse-artikelbeeld { margin-bottom: var(--ruimte-5); }
+.lyse-artikelbeeld .media { border-radius: var(--radius-l); overflow: hidden; }
+
+.lyse-artikel { font-size: 1.7rem; line-height: 1.7; color: var(--antraciet); }
+.lyse-artikel > * + * { margin-top: var(--ruimte-3); }
+.lyse-artikel p { margin: 0; }
+.lyse-artikel p + p { margin-top: var(--ruimte-3); }
+.lyse-artikel h2 {
+  font-size: 2.4rem;
+  line-height: 1.25;
+  font-weight: 400;
+  margin: var(--ruimte-5) 0 var(--ruimte-3);
+}
+.lyse-artikel h3 { font-size: 1.9rem; line-height: 1.3; font-weight: 400; margin: var(--ruimte-4) 0 var(--ruimte-2); }
+.lyse-artikel strong, .lyse-artikel b { font-weight: 400; color: var(--antraciet); }
+.lyse-artikel a { color: var(--lavendel-diep); text-underline-offset: 0.3rem; text-decoration-thickness: 1px; }
+.lyse-artikel ul, .lyse-artikel ol { padding-left: 2rem; margin: var(--ruimte-3) 0; }
+.lyse-artikel li + li { margin-top: var(--ruimte-2); }
+.lyse-artikel li::marker { color: var(--lavendel); }
+.lyse-artikel blockquote {
+  margin: var(--ruimte-5) 0;
+  padding: 0 0 0 var(--ruimte-4);
+  border-left: 2px solid var(--lavendel);
+  font-size: 2rem;
+  line-height: 1.5;
+  font-weight: 300;
+  color: var(--antraciet);
+}
+.lyse-artikel table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: var(--ruimte-4) 0;
+  font-size: 1.5rem;
+  table-layout: auto;
+}
+.lyse-artikel table:not([class]) { border: 0; box-shadow: none; table-layout: auto; }
+.lyse-artikel table:not([class]) th, .lyse-artikel table:not([class]) td {
+  text-align: left;
+  padding: var(--ruimte-2) var(--ruimte-3);
+  border: 0;
+  border-bottom: 1px solid var(--lijn);
+}
+.lyse-artikel th { font-weight: 400; background: var(--ivoor); }
+.lyse-artikel em { font-style: italic; }
+.lyse-artikel img { border-radius: var(--radius-l); }
+.lyse-artikel hr { border: 0; border-top: 1px solid var(--lijn); margin: var(--ruimte-5) 0; }
+
+/* Delen en terug: rustiger */
+.article-template__social-sharing { margin-top: var(--ruimte-5); }
+.article-template__back { margin-top: var(--ruimte-5); }
+.article-template__link { color: var(--lavendel-diep); }

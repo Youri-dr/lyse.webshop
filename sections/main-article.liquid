@@ -10,7 +10,7 @@
       {%- when 'featured_image' -%}
         {%- if article.image -%}
           <div
-            class="article-template__hero-container{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--fade-in{% endif %}"
+            class="article-template__hero-container page-width page-width--narrow lyse-artikelbeeld{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--fade-in{% endif %}"
             {{ block.shopify_attributes }}
           >
             <div
@@ -42,30 +42,33 @@
         {%- endif -%}
 
       {%- when 'title' -%}
-        <header
-          class="page-width page-width--narrow{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--fade-in{% endif %}"
-          {{ block.shopify_attributes }}
-        >
-          <h1
-            class="article-template__title"
-          >
-            {{ article.title | escape }}
-          </h1>
-          {%- if block.settings.blog_show_date -%}
-            <span class="circle-divider caption-with-letter-spacing">
-              {{- article.published_at | time_tag: format: 'date' -}}
-            </span>
-          {%- endif -%}
-          {%- if block.settings.blog_show_author -%}
-            <span class="caption-with-letter-spacing">
+        {%- liquid
+          assign woorden = article.content | strip_html | split: ' ' | size
+          assign minuten = woorden | plus: 199 | divided_by: 200 | floor | at_least: 1
+          assign onderwerp = article.tags | first
+        -%}
+        <header class="page-width page-width--narrow lyse-artikelkop" {{ block.shopify_attributes }}>
+          <p class="lyse-label lyse-artikelkop__terug">
+            <a href="{{ blog.url }}">{{ blog.title | escape }}</a>
+            {%- if onderwerp != blank -%}
+              <span aria-hidden="true"> / </span>
+              <a href="{{ blog.url }}/tagged/{{ onderwerp | handle }}">{{ onderwerp | escape }}</a>
+            {%- endif -%}
+          </p>
+          <h1 class="article-template__title lyse-kop-1">{{ article.title | escape }}</h1>
+          <p class="lyse-klein lyse-artikelkop__meta">
+            {%- if block.settings.blog_show_date -%}
+              <span>{{ article.published_at | time_tag: format: 'date' }}</span>
+            {%- endif -%}
+            {%- if block.settings.blog_show_author -%}
               <span>{{ article.author }}</span>
-            </span>
-          {%- endif -%}
+            {%- endif -%}
+            <span>{{ minuten }} min lezen</span>
+          </p>
         </header>
-
       {%- when 'content' -%}
         <div
-          class="article-template__content page-width page-width--narrow rte{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
+          class="article-template__content page-width page-width--narrow rte lyse-artikel{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
           {{ block.shopify_attributes }}
         >
           {{ article.content }}

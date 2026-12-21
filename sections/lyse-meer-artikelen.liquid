@@ -1,0 +1,54 @@
+{% comment %}
+  lyse studio: meer artikelen onder een blogartikel.
+  Toont de nieuwste artikelen uit dezelfde blog, zonder het huidige artikel.
+{% endcomment %}
+{%- liquid
+  assign getoond = 0
+  assign max = section.settings.aantal | plus: 0
+-%}
+{%- if blog.articles_count > 1 -%}
+  <div class="color-{{ section.settings.color_scheme }} gradient">
+    <div class="page-width">
+      <div class="lyse-sectiekop lyse-meer__kop">
+        {%- if section.settings.label != blank -%}<p class="lyse-label">{{ section.settings.label }}</p>{%- endif -%}
+        {%- if section.settings.kop != blank -%}<h2 class="lyse-kop-1">{{ section.settings.kop }}</h2>{%- endif -%}
+      </div>
+      <ul class="lyse-blog__raster" role="list">
+        {%- for item in blog.articles -%}
+          {%- if item.id == article.id -%}{%- continue -%}{%- endif -%}
+          {%- if getoond >= max -%}{%- break -%}{%- endif -%}
+          <li>{% render 'lyse-artikelkaart', article: item %}</li>
+          {%- assign getoond = getoond | plus: 1 -%}
+        {%- endfor -%}
+      </ul>
+      <p class="lyse-meer__alles">
+        <a href="{{ blog.url }}" class="link">Alle artikelen</a>
+      </p>
+    </div>
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "lyse: meer artikelen",
+  "tag": "section",
+  "class": "section lyse-sectie",
+  "enabled_on": { "templates": ["article"] },
+  "settings": [
+    { "type": "text", "id": "label", "label": "Label", "default": "Verder lezen" },
+    { "type": "text", "id": "kop", "label": "Kop", "default": "Meer uit de vraagbaak" },
+    {
+      "type": "select",
+      "id": "aantal",
+      "label": "Aantal artikelen",
+      "options": [
+        { "value": "2", "label": "2" },
+        { "value": "3", "label": "3" }
+      ],
+      "default": "3"
+    },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Kleurschema", "default": "scheme-1" }
+  ],
+  "presets": [{ "name": "lyse: meer artikelen" }]
+}
+{% endschema %}

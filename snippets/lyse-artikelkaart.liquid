@@ -1,0 +1,53 @@
+{% comment %}
+  lyse studio: artikelkaart voor het blogoverzicht en 'meer artikelen'.
+
+  Parameters:
+  - article: het artikel
+  - groot: true voor het uitgelichte (nieuwste) artikel
+  - toon_datum: true/false (standaard true)
+  - lazy: false voor het eerste beeld boven de vouw
+{% endcomment %}
+{%- liquid
+  assign woorden = article.content | strip_html | split: ' ' | size
+  assign minuten = woorden | plus: 199 | divided_by: 200 | floor | at_least: 1
+  assign onderwerp = article.tags | first
+  if article.excerpt.size > 0
+    assign samenvatting = article.excerpt | strip_html | truncatewords: 28
+  else
+    assign samenvatting = article.content | strip_html | truncatewords: 28
+  endif
+  if groot
+    assign sizes = '(min-width: 990px) 58vw, 100vw'
+  else
+    assign sizes = '(min-width: 990px) 30vw, (min-width: 750px) 45vw, 100vw'
+  endif
+-%}
+<article class="lyse-artikelkaart{% if groot %} lyse-artikelkaart--groot{% endif %}">
+  <a href="{{ article.url }}" class="lyse-artikelkaart__beeld" tabindex="-1" aria-hidden="true">
+    {%- if article.image -%}
+      {%- if lazy == false -%}
+        {{ article.image | image_url: width: 1500 | image_tag: widths: '360, 533, 720, 1000, 1500', sizes: sizes, alt: '', fetchpriority: 'high' }}
+      {%- else -%}
+        {{ article.image | image_url: width: 1500 | image_tag: widths: '360, 533, 720, 1000, 1500', sizes: sizes, alt: '', loading: 'lazy' }}
+      {%- endif -%}
+    {%- else -%}
+      <span class="lyse-artikelkaart__leeg">{% render 'lyse-icoon', naam: 'zon' %}</span>
+    {%- endif -%}
+  </a>
+  <div class="lyse-artikelkaart__tekst">
+    <p class="lyse-label lyse-artikelkaart__meta">
+      {%- if onderwerp != blank -%}<span>{{ onderwerp }}</span>{%- endif -%}
+      {%- if toon_datum != false -%}<span>{{ article.published_at | time_tag: format: 'date' }}</span>{%- endif -%}
+      <span>{{ minuten }} min lezen</span>
+    </p>
+    <h2 class="{% if groot %}lyse-kop-1{% else %}lyse-kop-2{% endif %} lyse-artikelkaart__titel">
+      <a href="{{ article.url }}">{{ article.title | escape }}</a>
+    </h2>
+    {%- if samenvatting != blank -%}
+      <p class="lyse-artikelkaart__samenvatting">{{ samenvatting }}</p>
+    {%- endif -%}
+    {%- if groot -%}
+      <a href="{{ article.url }}" class="button button--secondary lyse-artikelkaart__knop" aria-label="Lees verder: {{ article.title | escape }}">Lees verder</a>
+    {%- endif -%}
+  </div>
+</article>
