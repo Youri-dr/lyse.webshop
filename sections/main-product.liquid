@@ -72,10 +72,21 @@
     >
   {%- endif -%}
 
+  {%- liquid
+    assign heeft_video_kolom = false
+    for block in section.blocks
+      if block.type == 'lyse_video'
+        if block.settings.video != blank or request.design_mode
+          assign heeft_video_kolom = true
+          break
+        endif
+      endif
+    endfor
+  -%}
   {% assign variant_images = product.images | where: 'attached_to_variant?', true | map: 'src' %}
   <product-component view-event-payload="{{ product | standard_event_data: 'view', context: 'page' | escape }}">
     <div class="page-width">
-      <div class="product product--{{ section.settings.media_size }} product--{{ section.settings.media_position }} product--{{ section.settings.gallery_layout }} product--mobile-{{ section.settings.mobile_thumbnails }} grid grid--1-col grid--2-col-tablet">
+      <div class="product{% if heeft_video_kolom %} lyse-product--videos{% endif %} product--{{ section.settings.media_size }} product--{{ section.settings.media_position }} product--{{ section.settings.gallery_layout }} product--mobile-{{ section.settings.mobile_thumbnails }} grid grid--1-col grid--2-col-tablet">
         <div class="grid__item product__media-wrapper">
           {%- if product.media.size > 0 -%}
             {% render 'product-media-gallery', variant_images: variant_images %}
@@ -83,6 +94,15 @@
             {%- comment -%} lyse: zonder foto een rustig vlak, zodat de pagina in twee kolommen blijft {%- endcomment -%}
             <div class="lyse-geenfoto" role="img" aria-label="{{ product.title | escape }}">
               {% render 'lyse-icoon', naam: 'flesje' %}
+            </div>
+          {%- endif -%}
+          {%- comment -%} lyse: video's onder de foto (desktop); op mobiel onder de koopknop via CSS-volgorde {%- endcomment -%}
+          {%- if heeft_video_kolom -%}
+            <div class="lyse-productvideos">
+              {%- if section.settings.lyse_videos_kop != blank -%}
+                <p class="lyse-label lyse-productvideos__kop">{{ section.settings.lyse_videos_kop }}</p>
+              {%- endif -%}
+              {% render 'lyse-video-rij', blocks: section.blocks, type: 'lyse_video', verhouding: section.settings.lyse_videos_verhouding, naam: section.settings.lyse_videos_kop %}
             </div>
           {%- endif -%}
         </div>
@@ -777,6 +797,28 @@
   "blocks": [
     {
       "type": "@app"
+    },
+    {
+      "type": "lyse_video",
+      "name": "lyse: video",
+      "limit": 12,
+      "settings": [
+        {
+          "type": "paragraph",
+          "content": "Komt onder de productfoto (op mobiel onder de koopknop). Positie in deze lijst maakt niet uit."
+        },
+        {
+          "type": "video",
+          "id": "video",
+          "label": "Video",
+          "info": "Kort (5 tot 15 seconden), zonder geluid. Wordt stil afgespeeld."
+        },
+        {
+          "type": "text",
+          "id": "bijschrift",
+          "label": "Bijschrift (optioneel)"
+        }
+      ]
     },
     {
       "type": "lyse_bewijs",
@@ -2632,6 +2674,27 @@
       "id": "hide_variants",
       "default": false,
       "label": "t:sections.main-product.settings.hide_variants.label"
+    },
+    {
+      "type": "header",
+      "content": "lyse: video's onder de foto"
+    },
+    {
+      "type": "text",
+      "id": "lyse_videos_kop",
+      "label": "Kop boven de video's",
+      "default": "Zo gebruiken anderen het"
+    },
+    {
+      "type": "select",
+      "id": "lyse_videos_verhouding",
+      "label": "Vorm van de video's",
+      "options": [
+        { "value": "9 / 16", "label": "Staand (9:16, zoals Reels)" },
+        { "value": "4 / 5", "label": "Iets staand (4:5)" },
+        { "value": "1 / 1", "label": "Vierkant (1:1)" }
+      ],
+      "default": "9 / 16"
     },
     {
       "type": "checkbox",

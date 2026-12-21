@@ -90,6 +90,30 @@
           "settings": {
             "color_scheme": "scheme-1"
           }
+        },
+        "video-1": {
+          "type": "lyse_video",
+          "settings": {
+            "bijschrift": ""
+          }
+        },
+        "video-2": {
+          "type": "lyse_video",
+          "settings": {
+            "bijschrift": ""
+          }
+        },
+        "video-3": {
+          "type": "lyse_video",
+          "settings": {
+            "bijschrift": ""
+          }
+        },
+        "video-4": {
+          "type": "lyse_video",
+          "settings": {
+            "bijschrift": ""
+          }
         }
       },
       "block_order": [
@@ -103,7 +127,11 @@
         "vertrouwen",
         "description",
         "details",
-        "koopbalk"
+        "koopbalk",
+        "video-1",
+        "video-2",
+        "video-3",
+        "video-4"
       ],
       "settings": {
         "enable_sticky_info": true,
@@ -118,7 +146,9 @@
         "hide_variants": true,
         "enable_video_looping": false,
         "padding_top": 24,
-        "padding_bottom": 40
+        "padding_bottom": 40,
+        "lyse_videos_kop": "Zo gebruiken anderen het",
+        "lyse_videos_verhouding": "9 / 16"
       }
     },
     "gebruik": {
@@ -147,37 +177,9 @@
             "titel": "Ruik het dagen",
             "tekst": "Je was ruikt er nog dagen naar. Ook als hij al even in de kast ligt."
           }
-        },
-        "video-1": {
-          "type": "video",
-          "settings": {
-            "bijschrift": ""
-          }
-        },
-        "video-2": {
-          "type": "video",
-          "settings": {
-            "bijschrift": ""
-          }
-        },
-        "video-3": {
-          "type": "video",
-          "settings": {
-            "bijschrift": ""
-          }
-        },
-        "video-4": {
-          "type": "video",
-          "settings": {
-            "bijschrift": ""
-          }
         }
       },
       "block_order": [
-        "video-1",
-        "video-2",
-        "video-3",
-        "video-4",
         "stap-1",
         "stap-2",
         "stap-3"
@@ -185,8 +187,7 @@
       "settings": {
         "label": "Zo werkt het",
         "kop": "Hoe gebruik je het?",
-        "color_scheme": "scheme-1",
-        "verhouding": "9 / 16"
+        "color_scheme": "scheme-6"
       }
     },
     "testimonials": {

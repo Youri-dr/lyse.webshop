@@ -1,0 +1,52 @@
+{% comment %}
+  lyse studio: veegbare rij video's (stil, in een lus, spelen af zodra ze in beeld zijn).
+  Gebruikt in 'lyse: hoe gebruik je het' en in de productpagina (onder de foto).
+
+  Parameters:
+  - blocks: de blokken van de sectie
+  - type: het bloktype van de video-blokken (bijv. 'video' of 'lyse_video')
+  - verhouding: bijv. '9 / 16'
+  - naam: toegankelijke naam van de rij
+  - klasse: extra class op de carrousel
+{% endcomment %}
+<lyse-video-carrousel class="lyse-videos lyse-videos--kolom {{ klasse }}" style="--video-verhouding: {{ verhouding | default: '9 / 16' }};">
+  <ul class="lyse-videos__rij" role="list" tabindex="0" aria-label="{{ naam | default: "Video's" | escape }}">
+    {%- for block in blocks -%}
+      {%- if block.type != type -%}{%- continue -%}{%- endif -%}
+      {%- if block.settings.video == blank and request.design_mode == false -%}{%- continue -%}{%- endif -%}
+      <li class="lyse-videos__item" {{ block.shopify_attributes }}>
+        <div class="lyse-videos__kader">
+          {%- if block.settings.video != blank -%}
+            {{
+              block.settings.video
+              | video_tag:
+                image_size: '720x',
+                muted: true,
+                loop: true,
+                playsinline: true,
+                preload: 'none',
+                class: 'lyse-videos__video'
+            }}
+          {%- else -%}
+            <div class="lyse-videos__leeg">
+              {% render 'lyse-icoon', naam: 'wasmachine' %}
+              <span class="lyse-klein">Kies een video in de editor</span>
+            </div>
+          {%- endif -%}
+        </div>
+        {%- if block.settings.bijschrift != blank -%}
+          <p class="lyse-videos__bijschrift lyse-klein">{{ block.settings.bijschrift }}</p>
+        {%- endif -%}
+      </li>
+    {%- endfor -%}
+  </ul>
+  <div class="lyse-videos__pijlen">
+    <button type="button" class="lyse-videos__pijl" data-richting="-1" aria-label="Vorige video's">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+    </button>
+    <button type="button" class="lyse-videos__pijl" data-richting="1" aria-label="Volgende video's">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </button>
+  </div>
+</lyse-video-carrousel>
+<script src="{{ 'lyse-video-carrousel.js' | asset_url }}" defer="defer"></script>
