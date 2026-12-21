@@ -109,9 +109,24 @@
   "class": "section lyse-sectie",
   "max_blocks": 4,
   "settings": [
-    { "type": "text", "id": "label", "label": "Label", "default": "Geurquiz" },
-    { "type": "text", "id": "kop", "label": "Kop", "default": "Welke geur past bij jou?" },
-    { "type": "richtext", "id": "intro", "label": "Intro", "default": "<p>Online kun je niet ruiken. Drie korte vragen, en we raden je twee of drie geuren aan.</p>" },
+    {
+      "type": "text",
+      "id": "label",
+      "label": "Label",
+      "default": "Geurquiz"
+    },
+    {
+      "type": "text",
+      "id": "kop",
+      "label": "Kop",
+      "default": "Welke geur past bij jou?"
+    },
+    {
+      "type": "richtext",
+      "id": "intro",
+      "label": "Intro",
+      "default": "<p>Online kun je niet ruiken. Drie korte vragen, en we raden je twee of drie geuren aan.</p>"
+    },
     {
       "type": "collection",
       "id": "collectie",
@@ -119,44 +134,304 @@
       "info": "Leeg = alle producten. Geef producten tags zoals familie:ochtend, intensiteit:licht en gebruik:linnen."
     },
     {
-      "type": "range",
+      "type": "select",
       "id": "aantal_resultaten",
       "label": "Aantal adviezen",
-      "min": 2,
-      "max": 3,
-      "step": 1,
-      "default": 3
+      "options": [
+        {
+          "value": "2",
+          "label": "2 geuren"
+        },
+        {
+          "value": "3",
+          "label": "3 geuren"
+        }
+      ],
+      "default": "3"
     },
-    { "type": "text", "id": "uitslag_kop", "label": "Kop boven de uitslag", "default": "Deze geuren passen bij je" },
-    { "type": "product", "id": "proefset", "label": "Proefset (optioneel)", "info": "Wordt onder de uitslag als alternatief getoond." },
-    { "type": "color_scheme", "id": "color_scheme", "label": "Kleurschema", "default": "scheme-2" }
+    {
+      "type": "text",
+      "id": "uitslag_kop",
+      "label": "Kop boven de uitslag",
+      "default": "Deze geuren passen bij je"
+    },
+    {
+      "type": "product",
+      "id": "proefset",
+      "label": "Proefset (optioneel)",
+      "info": "Wordt onder de uitslag als alternatief getoond."
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Kleurschema",
+      "default": "scheme-2"
+    }
   ],
   "blocks": [
     {
       "type": "vraag",
       "name": "Vraag",
       "settings": [
-        { "type": "text", "id": "vraag", "label": "Vraag", "default": "Waar word je blij van?" },
-        { "type": "header", "content": "Antwoord 1" },
-        { "type": "text", "id": "optie_1_label", "label": "Antwoord" },
-        { "type": "text", "id": "optie_1_uitleg", "label": "Toelichting" },
-        { "type": "text", "id": "optie_1_tag", "label": "Producttag", "info": "Bijv. familie:ochtend. Leeg = telt niet mee." },
-        { "type": "select", "id": "optie_1_icoon", "label": "Icoon", "options": [{"value":"geen","label":"Geen"},{"value":"zon","label":"Zon"},{"value":"bloem","label":"Bloem"},{"value":"blad","label":"Blad"},{"value":"vuur","label":"Vuur"},{"value":"druppel","label":"Druppel"},{"value":"lakens","label":"Lakens"},{"value":"wasmachine","label":"Wasmachine"},{"value":"hart","label":"Hart"}], "default": "geen" },
-        { "type": "header", "content": "Antwoord 2" },
-        { "type": "text", "id": "optie_2_label", "label": "Antwoord" },
-        { "type": "text", "id": "optie_2_uitleg", "label": "Toelichting" },
-        { "type": "text", "id": "optie_2_tag", "label": "Producttag" },
-        { "type": "select", "id": "optie_2_icoon", "label": "Icoon", "options": [{"value":"geen","label":"Geen"},{"value":"zon","label":"Zon"},{"value":"bloem","label":"Bloem"},{"value":"blad","label":"Blad"},{"value":"vuur","label":"Vuur"},{"value":"druppel","label":"Druppel"},{"value":"lakens","label":"Lakens"},{"value":"wasmachine","label":"Wasmachine"},{"value":"hart","label":"Hart"}], "default": "geen" },
-        { "type": "header", "content": "Antwoord 3" },
-        { "type": "text", "id": "optie_3_label", "label": "Antwoord" },
-        { "type": "text", "id": "optie_3_uitleg", "label": "Toelichting" },
-        { "type": "text", "id": "optie_3_tag", "label": "Producttag" },
-        { "type": "select", "id": "optie_3_icoon", "label": "Icoon", "options": [{"value":"geen","label":"Geen"},{"value":"zon","label":"Zon"},{"value":"bloem","label":"Bloem"},{"value":"blad","label":"Blad"},{"value":"vuur","label":"Vuur"},{"value":"druppel","label":"Druppel"},{"value":"lakens","label":"Lakens"},{"value":"wasmachine","label":"Wasmachine"},{"value":"hart","label":"Hart"}], "default": "geen" },
-        { "type": "header", "content": "Antwoord 4" },
-        { "type": "text", "id": "optie_4_label", "label": "Antwoord" },
-        { "type": "text", "id": "optie_4_uitleg", "label": "Toelichting" },
-        { "type": "text", "id": "optie_4_tag", "label": "Producttag" },
-        { "type": "select", "id": "optie_4_icoon", "label": "Icoon", "options": [{"value":"geen","label":"Geen"},{"value":"zon","label":"Zon"},{"value":"bloem","label":"Bloem"},{"value":"blad","label":"Blad"},{"value":"vuur","label":"Vuur"},{"value":"druppel","label":"Druppel"},{"value":"lakens","label":"Lakens"},{"value":"wasmachine","label":"Wasmachine"},{"value":"hart","label":"Hart"}], "default": "geen" }
+        {
+          "type": "text",
+          "id": "vraag",
+          "label": "Vraag",
+          "default": "Waar word je blij van?"
+        },
+        {
+          "type": "header",
+          "content": "Antwoord 1"
+        },
+        {
+          "type": "text",
+          "id": "optie_1_label",
+          "label": "Antwoord"
+        },
+        {
+          "type": "text",
+          "id": "optie_1_uitleg",
+          "label": "Toelichting"
+        },
+        {
+          "type": "text",
+          "id": "optie_1_tag",
+          "label": "Producttag",
+          "info": "Bijv. familie:ochtend. Leeg = telt niet mee."
+        },
+        {
+          "type": "select",
+          "id": "optie_1_icoon",
+          "label": "Icoon",
+          "options": [
+            {
+              "value": "geen",
+              "label": "Geen"
+            },
+            {
+              "value": "zon",
+              "label": "Zon"
+            },
+            {
+              "value": "bloem",
+              "label": "Bloem"
+            },
+            {
+              "value": "blad",
+              "label": "Blad"
+            },
+            {
+              "value": "vuur",
+              "label": "Vuur"
+            },
+            {
+              "value": "druppel",
+              "label": "Druppel"
+            },
+            {
+              "value": "lakens",
+              "label": "Lakens"
+            },
+            {
+              "value": "wasmachine",
+              "label": "Wasmachine"
+            },
+            {
+              "value": "hart",
+              "label": "Hart"
+            }
+          ],
+          "default": "geen"
+        },
+        {
+          "type": "header",
+          "content": "Antwoord 2"
+        },
+        {
+          "type": "text",
+          "id": "optie_2_label",
+          "label": "Antwoord"
+        },
+        {
+          "type": "text",
+          "id": "optie_2_uitleg",
+          "label": "Toelichting"
+        },
+        {
+          "type": "text",
+          "id": "optie_2_tag",
+          "label": "Producttag"
+        },
+        {
+          "type": "select",
+          "id": "optie_2_icoon",
+          "label": "Icoon",
+          "options": [
+            {
+              "value": "geen",
+              "label": "Geen"
+            },
+            {
+              "value": "zon",
+              "label": "Zon"
+            },
+            {
+              "value": "bloem",
+              "label": "Bloem"
+            },
+            {
+              "value": "blad",
+              "label": "Blad"
+            },
+            {
+              "value": "vuur",
+              "label": "Vuur"
+            },
+            {
+              "value": "druppel",
+              "label": "Druppel"
+            },
+            {
+              "value": "lakens",
+              "label": "Lakens"
+            },
+            {
+              "value": "wasmachine",
+              "label": "Wasmachine"
+            },
+            {
+              "value": "hart",
+              "label": "Hart"
+            }
+          ],
+          "default": "geen"
+        },
+        {
+          "type": "header",
+          "content": "Antwoord 3"
+        },
+        {
+          "type": "text",
+          "id": "optie_3_label",
+          "label": "Antwoord"
+        },
+        {
+          "type": "text",
+          "id": "optie_3_uitleg",
+          "label": "Toelichting"
+        },
+        {
+          "type": "text",
+          "id": "optie_3_tag",
+          "label": "Producttag"
+        },
+        {
+          "type": "select",
+          "id": "optie_3_icoon",
+          "label": "Icoon",
+          "options": [
+            {
+              "value": "geen",
+              "label": "Geen"
+            },
+            {
+              "value": "zon",
+              "label": "Zon"
+            },
+            {
+              "value": "bloem",
+              "label": "Bloem"
+            },
+            {
+              "value": "blad",
+              "label": "Blad"
+            },
+            {
+              "value": "vuur",
+              "label": "Vuur"
+            },
+            {
+              "value": "druppel",
+              "label": "Druppel"
+            },
+            {
+              "value": "lakens",
+              "label": "Lakens"
+            },
+            {
+              "value": "wasmachine",
+              "label": "Wasmachine"
+            },
+            {
+              "value": "hart",
+              "label": "Hart"
+            }
+          ],
+          "default": "geen"
+        },
+        {
+          "type": "header",
+          "content": "Antwoord 4"
+        },
+        {
+          "type": "text",
+          "id": "optie_4_label",
+          "label": "Antwoord"
+        },
+        {
+          "type": "text",
+          "id": "optie_4_uitleg",
+          "label": "Toelichting"
+        },
+        {
+          "type": "text",
+          "id": "optie_4_tag",
+          "label": "Producttag"
+        },
+        {
+          "type": "select",
+          "id": "optie_4_icoon",
+          "label": "Icoon",
+          "options": [
+            {
+              "value": "geen",
+              "label": "Geen"
+            },
+            {
+              "value": "zon",
+              "label": "Zon"
+            },
+            {
+              "value": "bloem",
+              "label": "Bloem"
+            },
+            {
+              "value": "blad",
+              "label": "Blad"
+            },
+            {
+              "value": "vuur",
+              "label": "Vuur"
+            },
+            {
+              "value": "druppel",
+              "label": "Druppel"
+            },
+            {
+              "value": "lakens",
+              "label": "Lakens"
+            },
+            {
+              "value": "wasmachine",
+              "label": "Wasmachine"
+            },
+            {
+              "value": "hart",
+              "label": "Hart"
+            }
+          ],
+          "default": "geen"
+        }
       ]
     }
   ],
@@ -168,27 +443,50 @@
           "type": "vraag",
           "settings": {
             "vraag": "Fris, bloemig, groen of warm?",
-            "optie_1_label": "Fris", "optie_1_uitleg": "Ramen open, verse lakens", "optie_1_tag": "familie:ochtend", "optie_1_icoon": "zon",
-            "optie_2_label": "Bloemig", "optie_2_uitleg": "Een bos bloemen op tafel", "optie_2_tag": "familie:tuin", "optie_2_icoon": "bloem",
-            "optie_3_label": "Groen", "optie_3_uitleg": "Een wandeling na de regen", "optie_3_tag": "familie:bos", "optie_3_icoon": "blad",
-            "optie_4_label": "Warm", "optie_4_uitleg": "Een wollen deken in de avond", "optie_4_tag": "familie:haard", "optie_4_icoon": "vuur"
+            "optie_1_label": "Fris",
+            "optie_1_uitleg": "Ramen open, verse lakens",
+            "optie_1_tag": "familie:ochtend",
+            "optie_1_icoon": "zon",
+            "optie_2_label": "Bloemig",
+            "optie_2_uitleg": "Een bos bloemen op tafel",
+            "optie_2_tag": "familie:tuin",
+            "optie_2_icoon": "bloem",
+            "optie_3_label": "Groen",
+            "optie_3_uitleg": "Een wandeling na de regen",
+            "optie_3_tag": "familie:bos",
+            "optie_3_icoon": "blad",
+            "optie_4_label": "Warm",
+            "optie_4_uitleg": "Een wollen deken in de avond",
+            "optie_4_tag": "familie:haard",
+            "optie_4_icoon": "vuur"
           }
         },
         {
           "type": "vraag",
           "settings": {
             "vraag": "Hoe aanwezig mag je geur zijn?",
-            "optie_1_label": "Zacht", "optie_1_uitleg": "Je ruikt het als je je gezicht in je trui drukt", "optie_1_tag": "intensiteit:licht", "optie_1_icoon": "druppel",
-            "optie_2_label": "Duidelijk", "optie_2_uitleg": "Je ruikt het als je de kast opendoet", "optie_2_tag": "intensiteit:uitgesproken", "optie_2_icoon": "hart"
+            "optie_1_label": "Zacht",
+            "optie_1_uitleg": "Je ruikt het als je je gezicht in je trui drukt",
+            "optie_1_tag": "intensiteit:licht",
+            "optie_1_icoon": "druppel",
+            "optie_2_label": "Duidelijk",
+            "optie_2_uitleg": "Je ruikt het als je de kast opendoet",
+            "optie_2_tag": "intensiteit:uitgesproken",
+            "optie_2_icoon": "hart"
           }
         },
         {
           "type": "vraag",
           "settings": {
             "vraag": "Waar was je het meest voor?",
-            "optie_1_label": "Beddengoed en handdoeken", "optie_1_tag": "gebruik:linnen", "optie_1_icoon": "lakens",
-            "optie_2_label": "Kleding", "optie_2_tag": "gebruik:kleding", "optie_2_icoon": "wasmachine",
-            "optie_3_label": "Alles door elkaar", "optie_3_tag": "", "optie_3_icoon": "geen"
+            "optie_1_label": "Beddengoed en handdoeken",
+            "optie_1_tag": "gebruik:linnen",
+            "optie_1_icoon": "lakens",
+            "optie_2_label": "Kleding",
+            "optie_2_tag": "gebruik:kleding",
+            "optie_2_icoon": "wasmachine",
+            "optie_3_label": "Alles door elkaar",
+            "optie_3_icoon": "geen"
           }
         }
       ]
