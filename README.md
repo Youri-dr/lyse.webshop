@@ -58,6 +58,8 @@ Roze en salie vallen bewust buiten het merkpalet; ze worden alleen gebruikt als 
 - **lyse: proefset**: proefset als instap, met knop *In winkelmand*.
 - **lyse: hoe gebruik je het**: stappen met lijniconen.
 - **lyse: veelgestelde vragen**: uitklapbaar, met FAQ-structuurdata voor Google.
+- **lyse: testimonials**: echte reacties met naam, plaats, geur en sterren. Blokken met het vinkje *Dit is een voorbeeld* zijn alleen in de editor zichtbaar, nooit voor bezoekers. Gebruik alleen echte reacties, met toestemming.
+- **lyse: video-carrousel**: horizontaal scrollbare video's die stil afspelen zodra ze in beeld zijn (tik = pauze). Upload korte clips (5 tot 15 seconden) via de editor. Zonder video's is de sectie onzichtbaar voor bezoekers.
 - **lyse: rekenhulp**: wassen per week naar aantal weken per fles. Staat voorlopig uit (verborgen in de editor).
 
 Op de productpagina staan deze extra blokken:
