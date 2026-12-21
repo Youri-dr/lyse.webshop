@@ -63,11 +63,11 @@
         </select>
         {{ 'icon-caret.svg' | inline_asset_content }}
       </div>
-      {%- if section_id -%}
-        <p class="lyse-aankoop__tip">
-          Twijfel je hoe vaak? <a href="#lyse-rekenhulp" class="link">Reken het uit</a>.
-        </p>
-      {%- endif -%}
+      {%- comment -%}
+        Tip naar de rekenhulp staat uit zolang de rekenhulp verborgen is.
+        Weer aanzetten: zet de sectie 'lyse: rekenhulp' aan en haal dit commentaar weg.
+        <p class="lyse-aankoop__tip">Twijfel je hoe vaak? <a href="#lyse-rekenhulp" class="link">Reken het uit</a>.</p>
+      {%- endcomment -%}
     </div>
   </lyse-aankoopkeuze>
 

@@ -20,7 +20,7 @@
         "intro": "<p>Online kun je niet ruiken. Drie korte vragen, en we raden je een paar geuren aan.</p>",
         "aantal_resultaten": "3",
         "uitslag_kop": "Deze geuren passen bij je",
-        "color_scheme": "scheme-2"
+        "color_scheme": "scheme-1"
       },
       "blocks": {
         "vraag-1": {
@@ -133,7 +133,7 @@
         "tekst": "<p>Vier kleine flesjes, één uit elke geurfamilie. Genoeg voor een paar wassen per geur, zodat je thuis rustig kunt kiezen.</p>",
         "korting_tekst": "Bij je proefset krijg je een kortingscode voor je eerste grote fles.",
         "direct_in_winkelmand": true,
-        "color_scheme": "scheme-2"
+        "color_scheme": "scheme-3"
       }
     },
     "gebruik": {
@@ -185,7 +185,8 @@
         "knop_label": "Kies je geur",
         "link": "shopify://collections/all",
         "color_scheme": "scheme-4"
-      }
+      },
+      "disabled": true
     },
     "faq": {
       "type": "lyse-faq",

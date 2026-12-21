@@ -63,7 +63,8 @@ Favicon-SVG (dikkere lijnen voor 16–64 px):
 
 | Token | Hex | Gebruik |
 |---|---|---|
-| `ivoor` | `#F4EEE3` | paginaachtergrond |
+| `wit` | `#FAF8F4` | paginaachtergrond (gebroken wit, voor meer contrast) |
+| `ivoor` | `#F4EEE3` | zachte vlakken |
 | `zand` | `#EAE0CF` | kaarten, productblokken, footer |
 | `antraciet` | `#2F2F32` | koppen en lopende tekst, donkere vlakken |
 | `inkt-zacht` | `#5E5249` | secundaire tekst, bijschriften |
@@ -74,7 +75,7 @@ Favicon-SVG (dikkere lijnen voor 16–64 px):
 | `lavendel-diep` | `#5E4FA2` | knoppen en links |
 | `lavendel-zacht` | `#E6E0F3` | meldingen, badges |
 
-- **Verdeling:** ±70% ivoor en zand, ±20% antraciet, ±10% lavendel.
+- **Verdeling:** ±70% gebroken wit (met zand voor kaarten), ±20% antraciet (tekst en donkere vlakken zoals proefset en footer), ±10% lavendel (knoppen en accenten).
 - **Contrast:** `lavendel` op ivoor is 3,1:1. Alleen voor het beeldmerk, iconen en tekst vanaf 24 px. Knoppen en links in `lavendel-diep` (5,8:1) met ivoor tekst.
 
 ### Typografie
@@ -117,7 +118,7 @@ Dunne lijniconen (1,5 px), afgeronde uiteinden, in antraciet of lavendel. Geen g
 Eén plek voor alle merkwaarden, bijvoorbeeld bovenaan `assets/base.css`. Gebruik daarna overal deze variabelen in plaats van losse kleurcodes:
 ```css
 :root {
-  --ivoor: #F4EEE3; --zand: #EAE0CF; --antraciet: #2F2F32;
+  --wit: #FAF8F4; --ivoor: #F4EEE3; --zand: #EAE0CF; --antraciet: #2F2F32;
   --inkt-zacht: #5E5249; --taupe: #9E8D7F; --taupe-licht: #B9AA9C; --lijn: #D8CDBB;
   --lavendel: #8C7BC4; --lavendel-diep: #5E4FA2; --lavendel-zacht: #E6E0F3;
   --radius-s: 4px; --radius-m: 6px; --radius-l: 12px;

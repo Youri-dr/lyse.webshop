@@ -75,7 +75,7 @@
       "settings": {
         "label": "Zo werkt het",
         "kop": "Hoe gebruik je het?",
-        "color_scheme": "scheme-2"
+        "color_scheme": "scheme-3"
       },
       "blocks": {
         "stap-1": {
@@ -177,7 +177,8 @@
         "standaard_wassen": 4,
         "knop_label": "Kies je geur",
         "color_scheme": "scheme-4"
-      }
+      },
+      "disabled": true
     },
     "proefset": {
       "type": "lyse-proefset",

@@ -38,11 +38,12 @@ Weggehaald uit Dawn: slideshow, collage, video, multirow, collapsible content (v
 
 | Schema | Achtergrond | Gebruik |
 |---|---|---|
-| 1 | ivoor | standaard pagina |
-| 2 | zand | kaarten, quiz, proefset, footer |
-| 3 | antraciet | donkere vlakken |
+| 1 | gebroken wit | standaard pagina, header |
+| 2 | zand | productkaarten |
+| 3 | antraciet | donkere vlakken: aankondigingsbalk, proefset, footer, 'zo werkt het' op de productpagina |
 | 4 | lavendel-zacht | rekenhulp, meldingen |
 | 5 | lavendel | alleen grote tekst (antraciet op lavendel is 3,6:1) |
+| 6 | ivoor | zachte vlakken |
 
 ### Kleuren van de geurfamilies
 
@@ -57,7 +58,7 @@ Roze en salie vallen bewust buiten het merkpalet; ze worden alleen gebruikt als 
 - **lyse: proefset**: proefset als instap, met knop *In winkelmand*.
 - **lyse: hoe gebruik je het**: stappen met lijniconen.
 - **lyse: veelgestelde vragen**: uitklapbaar, met FAQ-structuurdata voor Google.
-- **lyse: rekenhulp**: wassen per week naar aantal weken per fles.
+- **lyse: rekenhulp**: wassen per week naar aantal weken per fles. Staat voorlopig uit (verborgen in de editor).
 
 Op de productpagina zijn er twee extra blokken: **geur als sfeer** en **eenmalig of abonnement**.
 In de winkelmand kiest de klant een familie voor het **gratis proefflesje** (komt als notitie *Proefflesje* bij de bestelling).
