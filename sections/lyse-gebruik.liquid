@@ -1,44 +1,133 @@
 {% comment %}
   lyse studio: hoe gebruik je het. Stappen met lijniconen.
+  Met video-blokken erbij: op desktop video's links en de stappen rechts,
+  op mobiel eerst de video's (veegbaar) en dan de stappen.
+  Zonder video's: de stappen naast elkaar over de hele breedte.
+  Video's spelen stil af zodra ze in beeld zijn (zelfde gedrag als de video-carrousel).
 {% endcomment %}
+{%- liquid
+  assign heeft_video = false
+  for block in section.blocks
+    if block.type == 'video'
+      if block.settings.video != blank or request.design_mode
+        assign heeft_video = true
+        break
+      endif
+    endif
+  endfor
+-%}
 <div class="color-{{ section.settings.color_scheme }} gradient">
-  <div class="page-width">
-    <div class="lyse-sectiekop lyse-sectiekop--midden">
+  <div class="page-width{% if heeft_video %} lyse-gebruik lyse-gebruik--video{% endif %}">
+    <div class="lyse-sectiekop{% unless heeft_video %} lyse-sectiekop--midden{% endunless %} lyse-gebruik__kop">
       {%- if section.settings.label != blank -%}<p class="lyse-label">{{ section.settings.label }}</p>{%- endif -%}
       {%- if section.settings.kop != blank -%}<h2 class="lyse-kop-1">{{ section.settings.kop }}</h2>{%- endif -%}
     </div>
-    <ol class="lyse-stappen" role="list">
+
+    {%- if heeft_video -%}
+      <lyse-video-carrousel class="lyse-videos lyse-gebruik__videos" style="--video-verhouding: {{ section.settings.verhouding }};">
+        <ul class="lyse-videos__rij" role="list" tabindex="0" aria-label="Video's: {{ section.settings.kop | default: 'zo werkt het' | escape }}">
+          {%- for block in section.blocks -%}
+            {%- if block.type != 'video' -%}{%- continue -%}{%- endif -%}
+            {%- if block.settings.video == blank and request.design_mode == false -%}{%- continue -%}{%- endif -%}
+            <li class="lyse-videos__item" {{ block.shopify_attributes }}>
+              <div class="lyse-videos__kader">
+                {%- if block.settings.video != blank -%}
+                  {{
+                    block.settings.video
+                    | video_tag:
+                      image_size: '720x',
+                      muted: true,
+                      loop: true,
+                      playsinline: true,
+                      preload: 'none',
+                      class: 'lyse-videos__video'
+                  }}
+                {%- else -%}
+                  <div class="lyse-videos__leeg">
+                    {% render 'lyse-icoon', naam: 'wasmachine' %}
+                    <span class="lyse-klein">Kies een video in de editor</span>
+                  </div>
+                {%- endif -%}
+              </div>
+              {%- if block.settings.bijschrift != blank -%}
+                <p class="lyse-videos__bijschrift lyse-klein">{{ block.settings.bijschrift }}</p>
+              {%- endif -%}
+            </li>
+          {%- endfor -%}
+        </ul>
+        <div class="lyse-videos__pijlen">
+          <button type="button" class="lyse-videos__pijl" data-richting="-1" aria-label="Vorige video's">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+          </button>
+          <button type="button" class="lyse-videos__pijl" data-richting="1" aria-label="Volgende video's">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </button>
+        </div>
+      </lyse-video-carrousel>
+    {%- endif -%}
+
+    <ol class="lyse-stappen{% if heeft_video %} lyse-stappen--lijst{% endif %}" role="list">
+      {%- assign nummer = 0 -%}
       {%- for block in section.blocks -%}
+        {%- if block.type != 'stap' -%}{%- continue -%}{%- endif -%}
+        {%- assign nummer = nummer | plus: 1 -%}
         <li class="lyse-stap" {{ block.shopify_attributes }}>
           <span class="lyse-stap__icoon">{% render 'lyse-icoon', naam: block.settings.icoon %}</span>
-          <span class="lyse-label">Stap {{ forloop.index }}</span>
-          <h3 class="lyse-kop-2">{{ block.settings.titel }}</h3>
-          <p class="lyse-stap__tekst">{{ block.settings.tekst }}</p>
+          <div class="lyse-stap__inhoud">
+            <span class="lyse-label">Stap {{ nummer }}</span>
+            <h3 class="lyse-kop-2">{{ block.settings.titel }}</h3>
+            <p class="lyse-stap__tekst">{{ block.settings.tekst }}</p>
+          </div>
         </li>
       {%- endfor -%}
     </ol>
   </div>
 </div>
+{%- if heeft_video -%}
+  <script src="{{ 'lyse-video-carrousel.js' | asset_url }}" defer="defer"></script>
+{%- endif -%}
 
 {% schema %}
 {
   "name": "lyse: hoe gebruik je het",
   "tag": "section",
   "class": "section lyse-sectie",
-  "max_blocks": 4,
+  "max_blocks": 16,
   "settings": [
     { "type": "text", "id": "label", "label": "Label", "default": "Zo werkt het" },
     { "type": "text", "id": "kop", "label": "Kop", "default": "Hoe gebruik je wasparfum?" },
+    {
+      "type": "select",
+      "id": "verhouding",
+      "label": "Vorm van de video's",
+      "info": "Alleen als je video-blokken toevoegt. Die komen op desktop links naast de stappen.",
+      "options": [
+        { "value": "9 / 16", "label": "Staand (9:16, zoals Reels)" },
+        { "value": "4 / 5", "label": "Iets staand (4:5)" },
+        { "value": "1 / 1", "label": "Vierkant (1:1)" }
+      ],
+      "default": "9 / 16"
+    },
     { "type": "color_scheme", "id": "color_scheme", "label": "Kleurschema", "default": "scheme-1" }
   ],
   "blocks": [
     {
       "type": "stap",
       "name": "Stap",
+      "limit": 4,
       "settings": [
         { "type": "select", "id": "icoon", "label": "Icoon", "options": [{"value":"dop","label":"Doseerdop"},{"value":"wasmachine","label":"Wasmachine"},{"value":"lakens","label":"Lakens"},{"value":"zon","label":"Zon"},{"value":"druppel","label":"Druppel"},{"value":"flesje","label":"Flesje"},{"value":"kalender","label":"Kalender"},{"value":"pakket","label":"Pakket"}], "default": "dop" },
         { "type": "text", "id": "titel", "label": "Titel", "default": "Doseer" },
         { "type": "textarea", "id": "tekst", "label": "Tekst" }
+      ]
+    },
+    {
+      "type": "video",
+      "name": "Video",
+      "limit": 12,
+      "settings": [
+        { "type": "video", "id": "video", "label": "Video", "info": "Kort (5 tot 15 seconden), zonder geluid. Wordt stil afgespeeld." },
+        { "type": "text", "id": "bijschrift", "label": "Bijschrift (optioneel)" }
       ]
     }
   ],
