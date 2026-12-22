@@ -28,7 +28,7 @@
           "type": "lyse_sfeer",
           "settings": {
             "fallback": "",
-            "toon_familie": true
+            "toon_familie": false
           }
         },
         "price": {
@@ -73,10 +73,6 @@
             "proefset_tekst": "Begin met de proefset",
             "toon_betaalmethodes": true
           }
-        },
-        "description": {
-          "type": "description",
-          "settings": {}
         },
         "details": {
           "type": "lyse_details",
@@ -130,7 +126,6 @@
         "buy_buttons",
         "verzend",
         "vertrouwen",
-        "description",
         "details",
         "koopbalk",
         "video-1",

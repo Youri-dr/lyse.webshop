@@ -147,20 +147,7 @@
                       <span>{{ 'products.product.volume_pricing.note' | t }}</span>
                     </div>
                   {%- endif -%}
-                  {%- if cart.taxes_included or cart.duties_included or shop.shipping_policy.body != blank -%}
-                    <div class="product__tax caption rte">
-                      {%- if cart.duties_included and cart.taxes_included -%}
-                        {{ 'products.product.duties_and_taxes_included' | t }}
-                      {%- elsif cart.taxes_included -%}
-                        {{ 'products.product.taxes_included' | t }}
-                      {%- elsif cart.duties_included -%}
-                        {{ 'products.product.duties_included' | t }}
-                      {%- endif -%}
-                      {%- if shop.shipping_policy.body != blank -%}
-                        {{ 'products.product.shipping_policy_html' | t: link: shop.shipping_policy.url }}
-                      {%- endif -%}
-                    </div>
-                  {%- endif -%}
+                  {%- comment -%} lyse: geen regel 'Belastingen inbegrepen' {%- endcomment -%}
                   <div {{ block.shopify_attributes }}>
                     {%- assign product_form_installment_id = 'product-form-installment-' | append: section.id -%}
                     {%- form 'product', product, id: product_form_installment_id, class: 'installment caption-large' -%}
@@ -523,6 +510,16 @@
                     section_id: section.id,
                     show_pickup_availability: true
                   -%}
+                  {%- comment -%} lyse: betaalmethodes direct onder de betaalknop (aan/uit in blok 'lyse: vertrouwen') {%- endcomment -%}
+                  {%- liquid
+                    assign toon_betalen = false
+                    for b in section.blocks
+                      if b.type == 'lyse_vertrouwen' and b.settings.toon_betaalmethodes
+                        assign toon_betalen = true
+                      endif
+                    endfor
+                  -%}
+                  {%- if toon_betalen -%}{% render 'lyse-betaalmethodes' %}{%- endif -%}
                 {%- when 'rating' -%}
                   {%- if product.metafields.reviews.rating.value != blank -%}
                     <div class="rating-wrapper">
@@ -889,7 +886,7 @@
           "type": "checkbox",
           "id": "toon_familie",
           "label": "Toon geurfamilie als label",
-          "default": true
+          "default": false
         }
       ]
     },
@@ -1108,6 +1105,7 @@
           "type": "checkbox",
           "id": "toon_betaalmethodes",
           "label": "Toon betaalmethodes",
+          "info": "Verschijnen direct onder de koopknop.",
           "default": true
         }
       ]
