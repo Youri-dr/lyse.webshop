@@ -1715,13 +1715,6 @@ cart-remove-button .button { color: var(--inkt-zacht); }
 }
 .lyse-verzend__rest[hidden] { display: none; }
 
-/* Productpagina: prijs per was */
-.lyse-per-was {
-  margin: 0.2rem 0 0;
-  font-size: 1.3rem;
-  line-height: calc(20 / 13);
-  color: var(--inkt-zacht);
-}
 
 /* Productkaart: snel toevoegen */
 .lyse-kaart { display: flex; flex-direction: column; }
