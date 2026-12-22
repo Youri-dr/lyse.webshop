@@ -1402,3 +1402,105 @@ html { scroll-padding-top: 8rem; }
   .lyse-sfeerbeeld--beeld-rechts .lyse-sfeerbeeld__beeld { order: 2; }
   .lyse-sfeerbeeld__zin { font-size: 3.6rem; }
 }
+
+/* ---------- Homepage: onze geuren ---------- */
+.lyse-geuren__kop {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--ruimte-3);
+}
+
+.lyse-geuren__alles { margin-bottom: var(--ruimte-5); }
+
+.lyse-geuren {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--ruimte-3);
+}
+
+@media screen and (min-width: 990px) {
+  .lyse-geuren { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--ruimte-4); }
+}
+
+/* ---------- Geurquiz: keuzes als lichte kaarten op lavendel-zacht ---------- */
+.lyse-quiz__antwoord {
+  background: var(--wit);
+  border-color: var(--lijn);
+}
+
+.lyse-quiz__antwoord:hover,
+.lyse-quiz__antwoord[aria-pressed='true'] {
+  background: var(--wit);
+  border-color: var(--lavendel-diep);
+  box-shadow: inset 0 0 0 1px var(--lavendel-diep);
+}
+
+/* ---------- Footer: woordmerk in kleine letters ---------- */
+.footer-block__heading.lyse-footer-merk {
+  text-transform: none;
+  letter-spacing: normal;
+  margin-bottom: var(--ruimte-3);
+}
+
+.lyse-footer-merk .lyse-logo { color: var(--ivoor); }
+
+/* ---------- Productpagina: koopknop valt op ---------- */
+.product-form__submit.button--primary {
+  min-height: 6rem;
+  font-size: 1.7rem;
+  letter-spacing: 0.06em;
+  background-color: var(--lavendel-diep);
+  color: var(--ivoor);
+}
+
+.product-form__submit.button--primary:not([disabled]):hover {
+  background-color: var(--antraciet);
+}
+
+/* ---------- Productpagina: verzendmoment ---------- */
+.lyse-verzend {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--ruimte-2);
+  margin: var(--ruimte-3) 0 0;
+  padding: var(--ruimte-2) var(--ruimte-3);
+  background: var(--lavendel-zacht);
+  border-radius: var(--radius-m);
+  font-size: 1.5rem;
+  line-height: 1.5;
+  color: var(--antraciet);
+}
+
+.lyse-verzend[hidden] { display: none; }
+
+.lyse-verzend .lyse-icoon {
+  width: 2rem;
+  height: 2rem;
+  flex-shrink: 0;
+  margin-top: 0.2rem;
+  color: var(--lavendel-diep);
+}
+
+/* ---------- Productpagina: voordeligste maat ---------- */
+.product-form__input--pill label.lyse-voordeel-optie {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1.3;
+  padding-top: 0.6rem;
+  padding-bottom: 0.6rem;
+}
+
+.lyse-voordeel {
+  display: block;
+  font-size: 1.1rem;
+  letter-spacing: 0.06em;
+  color: var(--lavendel-diep);
+}
+
+.product-form__input--pill input:checked + label .lyse-voordeel { color: var(--lavendel-zacht); }

@@ -217,7 +217,7 @@
       "settings": {
         "label": "Ervaringen",
         "kop": "Wat anderen ruiken",
-        "color_scheme": "scheme-1"
+        "color_scheme": "scheme-6"
       }
     },
     "proefset": {
@@ -379,13 +379,30 @@
         "structuurdata": true,
         "color_scheme": "scheme-2"
       }
+    },
+    "geuren": {
+      "type": "lyse-geuren",
+      "settings": {
+        "label": "Onze geuren",
+        "kop": "Kies je geur",
+        "producten": [
+          "test-ochtendlinnen",
+          "test-pioentuin",
+          "test-bosregen",
+          "test-haardgloed"
+        ],
+        "aantal": 4,
+        "link_label": "Alle geuren",
+        "color_scheme": "scheme-1"
+      }
     }
   },
   "order": [
     "hero",
     "geurquiz",
-    "geurfamilies",
+    "geuren",
     "sfeerbeeld",
+    "geurfamilies",
     "testimonials",
     "proefset",
     "videos",

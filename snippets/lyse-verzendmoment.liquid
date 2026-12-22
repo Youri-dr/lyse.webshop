@@ -1,0 +1,101 @@
+{% comment %}
+  Productblok: wanneer gaat je pakket op de post.
+  Rekent in Nederlandse tijd met de besteltijd en verzenddagen uit de editor.
+  Zonder JavaScript blijft het blok verborgen, zodat er nooit een verkeerde belofte staat.
+  Parameters: block
+{% endcomment %}
+{%- liquid
+  assign dagen = ''
+  if block.settings.zo
+    assign dagen = dagen | append: '0,'
+  endif
+  if block.settings.ma
+    assign dagen = dagen | append: '1,'
+  endif
+  if block.settings.di
+    assign dagen = dagen | append: '2,'
+  endif
+  if block.settings.wo
+    assign dagen = dagen | append: '3,'
+  endif
+  if block.settings.do
+    assign dagen = dagen | append: '4,'
+  endif
+  if block.settings.vr
+    assign dagen = dagen | append: '5,'
+  endif
+  if block.settings.za
+    assign dagen = dagen | append: '6,'
+  endif
+-%}
+{%- if dagen != blank -%}
+  <p
+    class="lyse-verzend"
+    data-lyse-verzend
+    data-tijd="{{ block.settings.tijd }}"
+    data-modus="{{ block.settings.modus }}"
+    data-dagen="{{ dagen }}"
+    data-aftellen="{{ block.settings.aftellen }}"
+    hidden
+    {{ block.shopify_attributes }}
+  >
+    {% render 'lyse-icoon', naam: 'pakket' %}
+    <span class="lyse-verzend__tekst"></span>
+  </p>
+  <script>
+    (function () {
+      if (window.lyseVerzend) { window.lyseVerzend(); return; }
+      var namen = ['zondag', 'maandag', 'dinsdag', 'woensdag', 'donderdag', 'vrijdag', 'zaterdag'];
+
+      function nuInNederland() {
+        var delen = {};
+        new Intl.DateTimeFormat('en-GB', {
+          timeZone: 'Europe/Amsterdam', year: 'numeric', month: 'numeric', day: 'numeric',
+          hour: 'numeric', minute: 'numeric', hourCycle: 'h23'
+        }).formatToParts(new Date()).forEach(function (p) { delen[p.type] = parseInt(p.value, 10); });
+        return delen;
+      }
+
+      function bijwerken(el) {
+        var tijd = parseInt(el.dataset.tijd, 10);
+        var sameDag = el.dataset.modus === 'zelfde_dag';
+        var dagen = el.dataset.dagen.split(',').filter(Boolean).map(Number);
+        if (!dagen.length) return;
+        var nu = nuInNederland();
+        var minuten = nu.hour * 60 + nu.minute;
+        var weekdag = function (i) { return new Date(Date.UTC(nu.year, nu.month - 1, nu.day + i)).getUTCDay(); };
+        var verzendt = function (i) { return dagen.indexOf(weekdag(i)) !== -1; };
+        /* Eerste verzenddag voor een bestelling op dag x (0 = vandaag) */
+        var verzenddag = function (x) {
+          for (var i = sameDag ? x : x + 1; i < x + 15; i++) { if (verzendt(i)) return i; }
+          return -1;
+        };
+        var voorTijd = minuten < tijd * 60;
+        var besteldag = voorTijd ? 0 : 1;
+        var post = verzenddag(besteldag);
+        if (post < 0) return;
+        var wanneer = post === 0 ? 'vandaag' : post === 1 ? 'morgen' : namen[weekdag(post)];
+        var tekst;
+        /* Alleen 'vandaag vóór ...' als bestellen vandaag echt eerder verstuurd wordt dan morgen */
+        if (besteldag === 0 && verzenddag(1) !== post) {
+          tekst = 'Bestel vandaag vóór ' + tijd + ':00, dan gaat je pakket ' + wanneer + ' op de post.';
+          var rest = tijd * 60 - minuten;
+          if (el.dataset.aftellen === 'true' && rest <= 360) {
+            var u = Math.floor(rest / 60), m = rest % 60;
+            tekst += ' Nog ' + (u ? u + ' uur ' : '') + m + ' min.';
+          }
+        } else {
+          tekst = 'Bestel je nu, dan gaat je pakket ' + wanneer + ' op de post.';
+        }
+        el.querySelector('.lyse-verzend__tekst').textContent = tekst;
+        el.hidden = false;
+      }
+
+      window.lyseVerzend = function () {
+        document.querySelectorAll('[data-lyse-verzend]').forEach(bijwerken);
+      };
+      window.lyseVerzend();
+      setInterval(window.lyseVerzend, 60000);
+    })();
+  </script>
+{%- endif -%}

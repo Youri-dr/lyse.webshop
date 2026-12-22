@@ -1,0 +1,73 @@
+{% comment %}
+  lyse studio: onze geuren. Een rij productkaarten (zand vlak, foto, familie, naam, sfeer, prijs).
+  Kies de producten in de editor. Zonder keuze toont de rij de eerste producten uit de collectie.
+{% endcomment %}
+{%- liquid
+  assign aantal = section.settings.aantal
+  if section.settings.producten != blank
+    assign lijst = section.settings.producten
+  else
+    assign bron = section.settings.collectie | default: collections['all']
+    assign lijst = bron.products
+  endif
+-%}
+<div class="color-{{ section.settings.color_scheme }} gradient">
+  <div class="page-width">
+    <div class="lyse-geuren__kop">
+      <div class="lyse-sectiekop">
+        {%- if section.settings.label != blank -%}<p class="lyse-label">{{ section.settings.label }}</p>{%- endif -%}
+        {%- if section.settings.kop != blank -%}<h2 class="lyse-kop-1">{{ section.settings.kop }}</h2>{%- endif -%}
+        {%- if section.settings.intro != blank -%}<div class="rte">{{ section.settings.intro }}</div>{%- endif -%}
+      </div>
+      {%- if section.settings.link_label != blank -%}
+        <a href="{{ section.settings.link | default: routes.all_products_collection_url }}" class="link lyse-geuren__alles">
+          {{- section.settings.link_label -}}
+        </a>
+      {%- endif -%}
+    </div>
+
+    <ul class="lyse-geuren" role="list">
+      {%- for product in lijst limit: aantal -%}
+        <li>{% render 'lyse-productkaart', product: product, sizes: '(min-width: 990px) 320px, 50vw' %}</li>
+      {%- else -%}
+        {%- for i in (1..4) -%}
+          <li>
+            <article class="lyse-kaart">
+              <div class="lyse-kaart__beeld">{{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}</div>
+              <div class="lyse-kaart__info">
+                <h3 class="lyse-kaart__naam">Geur</h3>
+                <p class="lyse-kaart__prijs">€16,95</p>
+              </div>
+            </article>
+          </li>
+        {%- endfor -%}
+      {%- endfor -%}
+    </ul>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "lyse: onze geuren",
+  "tag": "section",
+  "class": "section lyse-sectie",
+  "settings": [
+    { "type": "text", "id": "label", "label": "Label", "default": "Onze geuren" },
+    { "type": "text", "id": "kop", "label": "Kop", "default": "Kies je geur" },
+    { "type": "richtext", "id": "intro", "label": "Intro (optioneel)" },
+    {
+      "type": "product_list",
+      "id": "producten",
+      "label": "Producten",
+      "limit": 8,
+      "info": "Laat leeg om de eerste producten uit de collectie hieronder te tonen."
+    },
+    { "type": "collection", "id": "collectie", "label": "Collectie (als je geen producten kiest)" },
+    { "type": "range", "id": "aantal", "label": "Aantal kaarten", "min": 2, "max": 8, "step": 1, "default": 4 },
+    { "type": "text", "id": "link_label", "label": "Linktekst", "default": "Alle geuren" },
+    { "type": "url", "id": "link", "label": "Link", "info": "Leeg = alle producten." },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Kleurschema", "default": "scheme-1" }
+  ],
+  "presets": [{ "name": "lyse: onze geuren" }]
+}
+{% endschema %}

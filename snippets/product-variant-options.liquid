@@ -4,6 +4,8 @@
   @param {product_option} option - The product option whose values are rendered.
   @param {string} picker_type - The picker markup to render: `swatch`, `button`, `dropdown`, or `swatch_dropdown`.
   @param {block} [block] - The variant-picker block, required for swatch settings.
+  @param {string} [voordeel_waarde] - lyse: optiewaarde met de laagste prijs per ml.
+  @param {number} [voordeel_pct] - lyse: besparing in procenten ten opzichte van de duurste maat per ml.
   @param {object} [section] - The current product section context, supplied implicitly when rendered from that section and used to namespace option inputs.
 
   @example
@@ -88,8 +90,11 @@
       {% endif %}
       {{ input_dataset }}
     >
-    <label for="{{ input_id }}">
+    <label for="{{ input_id }}"{% if voordeel_waarde != blank and value.name == voordeel_waarde %} class="lyse-voordeel-optie"{% endif %}>
       {{ value -}}
+      {%- if voordeel_waarde != blank and value.name == voordeel_waarde -%}
+        <span class="lyse-voordeel">bespaar {{ voordeel_pct }}% per was</span>
+      {%- endif -%}
       {{ label_unavailable }}
     </label>
   {%- elsif picker_type == 'dropdown' or picker_type == 'swatch_dropdown' -%}
@@ -111,6 +116,7 @@
         {{- 'products.product.value_unavailable' | t: option_value: value -}}
       {%- else -%}
         {{- value -}}
+        {%- if voordeel_waarde != blank and value.name == voordeel_waarde %} (bespaar {{ voordeel_pct }}% per was){% endif -%}
       {%- endif %}
     </option>
   {%- endif -%}
