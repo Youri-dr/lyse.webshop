@@ -3,6 +3,7 @@
   Parameters:
   - product
   - sizes: optioneel, standaard voor 2 kolommen mobiel / 3 desktop
+  - snel_toevoegen: optioneel, standaard true. Knop 'In winkelmand' voor de eerste beschikbare maat.
 {% endcomment %}
 {%- liquid
   assign sizes = sizes | default: '(min-width: 990px) 360px, (min-width: 750px) 33vw, 50vw'
@@ -39,4 +40,28 @@
       </p>
     </div>
   </a>
+  {%- assign variant = product.selected_or_first_available_variant -%}
+  {%- unless snel_toevoegen == false or variant == blank or variant.available == false -%}
+    <product-form class="lyse-kaart__koop" data-section-id="lyse-kaart">
+      <div class="product-form__error-message-wrapper" role="alert" hidden>
+        <span class="product-form__error-message lyse-klein"></span>
+      </div>
+      {%- form 'product', product, class: 'form', novalidate: 'novalidate', data-type: 'add-to-cart-form' -%}
+        <input type="hidden" name="id" value="{{ variant.id }}">
+        <button
+          type="submit"
+          name="add"
+          class="product-form__submit button button--secondary lyse-kaart__knop"
+          aria-label="{{ product.title | escape }}{% unless product.has_only_default_variant %}, {{ variant.title | escape }}{% endunless %} in winkelmand"
+        >
+          <span>
+            In winkelmand
+            {%- unless product.has_only_default_variant %} · {{ variant.title | escape }}{% endunless -%}
+          </span>
+          {%- render 'loading-spinner' -%}
+        </button>
+      {%- endform -%}
+    </product-form>
+    <script src="{{ 'product-form.js' | asset_url }}" defer="defer"></script>
+  {%- endunless -%}
 </article>

@@ -1,0 +1,26 @@
+{%- comment -%}
+  lyse studio: 'ca. € 1,02 per was' onder de prijs. Rekent met de inhoud uit de maat (bijv. '250 ml')
+  en de dosering per was uit Thema-instellingen > lyse studio > Rekenhulp. Niets bij sets of zonder ml.
+  Parameters: variant
+{%- endcomment -%}
+{%- liquid
+  assign waarde = variant.option1 | downcase
+  assign geldig = false
+  if waarde contains 'ml'
+    assign geldig = true
+  endif
+  if waarde contains '×' or waarde contains ' x '
+    assign geldig = false
+  endif
+  assign dosis = settings.ml_per_was | default: 15
+-%}
+{%- if geldig and dosis > 0 -%}
+  {%- assign ml = waarde | remove: 'ml' | strip | replace: ',', '.' | plus: 0 -%}
+  {%- if ml > 0 -%}
+    {%- liquid
+      assign per_was = variant.price | times: dosis | divided_by: ml | round
+      assign wassen = ml | divided_by: dosis | floor
+    -%}
+    <p class="lyse-per-was">ca. {{ per_was | money }} per was · genoeg voor {{ wassen }} wassen</p>
+  {%- endif -%}
+{%- endif -%}

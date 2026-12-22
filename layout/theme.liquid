@@ -69,14 +69,17 @@
 
     {%- liquid
       comment
-        lyse studio: één lettertype (Jost), alleen 400 en 300. Nooit vet of cursief.
+        lyse studio: één lettertype (Jost), 400 en 300. Nooit cursief.
+        Uitzondering: 500 alleen voor de resterende besteltijd (verzendmoment).
       endcomment
       assign body_font_light = settings.type_body_font | font_modify: 'weight', '300'
+      assign body_font_medium = settings.type_body_font | font_modify: 'weight', '500'
     %}
 
     {% style %}
       {{ settings.type_body_font | font_face: font_display: 'swap' }}
       {{ body_font_light | font_face: font_display: 'swap' }}
+      {{ body_font_medium | font_face: font_display: 'swap' }}
       {%- if settings.type_header_font.family != settings.type_body_font.family
         or settings.type_header_font.weight != settings.type_body_font.weight
       -%}
