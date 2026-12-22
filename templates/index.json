@@ -163,6 +163,7 @@
     "sfeerbeeld": {
       "type": "lyse-sfeerbeeld",
       "settings": {
+        "afbeelding": "shopify://shop_images/Zacht_ochtendlicht_op_linnen_en_lavendel.png",
         "beeld_positie": "links",
         "label": "Een moment",
         "zin": "Lakens die naar zondag ruiken, ook op een dinsdag.",
@@ -224,6 +225,7 @@
       "type": "lyse-proefset",
       "settings": {
         "product": "",
+        "afbeelding": "shopify://shop_images/Vier_lege_glazen_flesjes_op_linnen.png",
         "label": "Proefset",
         "kop": "Eerst ruiken, dan kiezen",
         "tekst": "<p>Vier kleine flesjes, één uit elke geurfamilie. Genoeg voor een paar wassen per geur, zodat je thuis rustig kunt kiezen.</p>",
