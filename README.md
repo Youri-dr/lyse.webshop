@@ -62,6 +62,8 @@ Roze en salie vallen bewust buiten het merkpalet; ze worden alleen gebruikt als 
 - **lyse: video-carrousel**: horizontaal scrollbare video's die stil afspelen zodra ze in beeld zijn (tik = pauze). Upload korte clips (5 tot 15 seconden) via de editor. Zonder video's is de sectie onzichtbaar voor bezoekers.
 - **Video's op de productpagina**: blok **lyse: video** in de productsectie. Ze staan op desktop onder de productfoto en op mobiel onder de koopknop. Kop en vorm stel je in bij de productsectie. De sectie **lyse: hoe gebruik je het** kan ook video-blokken bevatten (video's links, stappen rechts); zonder video's staan de stappen naast elkaar over de volle breedte.
 - **Blog:** het overzicht toont het nieuwste artikel groot, de rest in kaarten, en filterknoppen per onderwerp (de tags van je artikelen). Label en intro stel je in bij de blogsectie. Onder elk artikel toont **lyse: meer artikelen** drie andere artikelen. Artikelteksten en een stappenplan staan in `docs/blog/`.
+- **lyse: sfeerbeeld**: een brede foto met een korte zin ernaast, om de homepage rustig op te breken. Zonder foto ziet een bezoeker niets. De proefset heeft nu ook een eigen fotoplek ('Eigen foto'). Prompts om sfeerbeelden te laten maken staan in `docs/beelden/prompts-homepage.md`.
+- **Kleurenritme homepage:** hero ivoor, geurquiz lavendel-zacht, families wit, sfeerbeeld zand, ervaringen wit, proefset antraciet, video's ivoor, zo werkt het wit, vragen zand. Zet twee blokken naast elkaar nooit in hetzelfde schema.
 - **lyse: rekenhulp**: wassen per week naar aantal weken per fles. Staat voorlopig uit (verborgen in de editor).
 
 Op de productpagina staan deze extra blokken:

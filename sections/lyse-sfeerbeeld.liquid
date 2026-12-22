@@ -1,0 +1,65 @@
+{% comment %}
+  lyse studio: sfeerbeeld. Een brede foto met een korte zin ernaast.
+  Breekt de homepage rustig op. Zonder foto is de sectie onzichtbaar voor bezoekers
+  (in de editor zie je een leeg vlak als geheugensteun).
+{% endcomment %}
+{%- if section.settings.afbeelding != blank or request.design_mode -%}
+  <div class="color-{{ section.settings.color_scheme }} gradient">
+    <div class="page-width lyse-sfeerbeeld lyse-sfeerbeeld--beeld-{{ section.settings.beeld_positie }}">
+      <div class="lyse-sfeerbeeld__beeld">
+        {%- if section.settings.afbeelding != blank -%}
+          {{
+            section.settings.afbeelding
+            | image_url: width: 2400
+            | image_tag:
+              widths: '375, 550, 750, 1000, 1400, 1800, 2400',
+              sizes: '(min-width: 990px) 62vw, 100vw',
+              loading: 'lazy',
+              alt: section.settings.afbeelding.alt
+          }}
+        {%- else -%}
+          <div class="lyse-sfeerbeeld__leeg">
+            {% render 'lyse-icoon', naam: 'zon' %}
+            <span class="lyse-klein">Kies een brede sfeerfoto (bijv. 3:2), minstens 2000 px breed.</span>
+          </div>
+        {%- endif -%}
+      </div>
+      <div class="lyse-sfeerbeeld__tekst">
+        {%- if section.settings.label != blank -%}<p class="lyse-label">{{ section.settings.label }}</p>{%- endif -%}
+        {%- if section.settings.zin != blank -%}<p class="lyse-sfeerbeeld__zin">{{ section.settings.zin }}</p>{%- endif -%}
+        {%- if section.settings.tekst != blank -%}<div class="rte">{{ section.settings.tekst }}</div>{%- endif -%}
+        {%- if section.settings.link_label != blank and section.settings.link != blank -%}
+          <a href="{{ section.settings.link }}" class="link lyse-sfeerbeeld__link">{{ section.settings.link_label }}</a>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "lyse: sfeerbeeld",
+  "tag": "section",
+  "class": "section lyse-sectie",
+  "settings": [
+    { "type": "image_picker", "id": "afbeelding", "label": "Afbeelding", "info": "Breed (3:2), minstens 2000 px. Vul de alt-tekst in bij de afbeelding." },
+    {
+      "type": "select",
+      "id": "beeld_positie",
+      "label": "Foto op desktop",
+      "options": [
+        { "value": "links", "label": "Links" },
+        { "value": "rechts", "label": "Rechts" }
+      ],
+      "default": "links"
+    },
+    { "type": "text", "id": "label", "label": "Label", "default": "Een moment" },
+    { "type": "textarea", "id": "zin", "label": "Korte zin", "default": "Lakens die naar zondag ruiken, ook op een dinsdag." },
+    { "type": "richtext", "id": "tekst", "label": "Tekst (optioneel)" },
+    { "type": "text", "id": "link_label", "label": "Linktekst (optioneel)" },
+    { "type": "url", "id": "link", "label": "Link" },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Kleurschema", "default": "scheme-2" }
+  ],
+  "presets": [{ "name": "lyse: sfeerbeeld" }]
+}
+{% endschema %}

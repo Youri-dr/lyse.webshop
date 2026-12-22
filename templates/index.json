@@ -9,7 +9,7 @@
         "beeld_positie": "rechts",
         "knop_1_label": "Kies je geur",
         "knop_2_label": "Ontdek de proefset",
-        "color_scheme": "scheme-1"
+        "color_scheme": "scheme-6"
       }
     },
     "geurquiz": {
@@ -20,7 +20,7 @@
         "intro": "<p>Online kun je niet ruiken. Drie korte vragen, en we raden je een paar geuren aan.</p>",
         "aantal_resultaten": "3",
         "uitslag_kop": "Deze geuren passen bij je",
-        "color_scheme": "scheme-1"
+        "color_scheme": "scheme-4"
       },
       "blocks": {
         "vraag-1": {
@@ -194,7 +194,7 @@
         "label": "Vragen",
         "kop": "Veelgestelde vragen",
         "structuurdata": true,
-        "color_scheme": "scheme-1"
+        "color_scheme": "scheme-2"
       },
       "blocks": {
         "vraag-1": {
@@ -295,7 +295,7 @@
         "label": "In gebruik",
         "kop": "Zo ziet een was eruit",
         "verhouding": "9 / 16",
-        "color_scheme": "scheme-1"
+        "color_scheme": "scheme-6"
       },
       "blocks": {
         "video-1": {
@@ -321,12 +321,22 @@
         "video-3",
         "video-4"
       ]
+    },
+    "sfeerbeeld": {
+      "type": "lyse-sfeerbeeld",
+      "settings": {
+        "beeld_positie": "links",
+        "label": "Een moment",
+        "zin": "Lakens die naar zondag ruiken, ook op een dinsdag.",
+        "color_scheme": "scheme-2"
+      }
     }
   },
   "order": [
     "hero",
     "geurquiz",
     "geurfamilies",
+    "sfeerbeeld",
     "testimonials",
     "proefset",
     "videos",
