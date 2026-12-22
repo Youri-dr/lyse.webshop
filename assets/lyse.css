@@ -864,7 +864,7 @@ a:not(.button):not(.header__menu-item):not(.list-menu__item):not(.lyse-kaart__li
 .lyse-vertrouwen__proefset:hover { background: var(--lavendel-zacht); }
 .lyse-vertrouwen__proefset:focus-visible { outline: 2px solid var(--lavendel-diep); outline-offset: 2px; }
 
-.lyse-vertrouwen__betalen .list-payment {
+.lyse-betalen .list-payment {
   list-style: none;
   display: flex;
   flex-wrap: wrap;
@@ -874,7 +874,7 @@ a:not(.button):not(.header__menu-item):not(.list-menu__item):not(.lyse-kaart__li
   justify-content: flex-start;
 }
 
-.lyse-vertrouwen__betalen .list-payment__item { padding: 0; }
+.lyse-betalen .list-payment__item { padding: 0; }
 
 /* ---------- Productpagina: details ---------- */
 .lyse-details { margin: var(--ruimte-4) 0; border-top: 1px solid var(--lijn); }
@@ -1739,3 +1739,7 @@ cart-remove-button .button { color: var(--inkt-zacht); }
 @media screen and (min-width: 750px) {
   .lyse-kaart__koop { padding: 0 var(--ruimte-4) var(--ruimte-4); }
 }
+
+/* Productpagina: betaallogo's direct onder de koopknop */
+.lyse-betalen { margin-top: var(--ruimte-2); }
+.lyse-betalen .list-payment { justify-content: center; }

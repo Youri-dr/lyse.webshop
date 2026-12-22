@@ -3,7 +3,6 @@
   - het gratis proefflesje (aanbod bij de knop)
   - tot drie korte beloftes met lijnicoon
   - een tweede, zachtere CTA naar de proefset
-  - de betaalmethodes die in de winkel aan staan
   Parameters: block, product
 {% endcomment %}
 <div class="lyse-vertrouwen" {{ block.shopify_attributes }}>
@@ -39,14 +38,4 @@
     </a>
   {%- endif -%}
 
-  {%- if block.settings.toon_betaalmethodes and shop.enabled_payment_types.size > 0 -%}
-    <div class="lyse-vertrouwen__betalen">
-      <span class="visually-hidden">Betaalmethodes</span>
-      <ul class="list-payment" role="list">
-        {%- for type in shop.enabled_payment_types -%}
-          <li class="list-payment__item">{{ type | payment_type_svg_tag: class: 'icon icon--full-color' }}</li>
-        {%- endfor -%}
-      </ul>
-    </div>
-  {%- endif -%}
 </div>
