@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "hero": {
@@ -6,22 +15,17 @@
         "label": "Wasparfum",
         "kop": "Je was, als een zondagochtend",
         "tekst": "<p>Een scheutje in het bakje van de wasverzachter. Je lakens, handdoeken en truien ruiken er dagen naar.</p>",
+        "afbeelding": "shopify://shop_images/Opgemaakt_bed_met_wit_linnen_in_ochtendlicht_met_een_takje_lavendel_op_het_kussen..png",
         "beeld_positie": "rechts",
         "knop_1_label": "Kies je geur",
+        "knop_1_link": "",
         "knop_2_label": "Ontdek de proefset",
+        "knop_2_link": "",
         "color_scheme": "scheme-6"
       }
     },
     "geurquiz": {
       "type": "lyse-geurquiz",
-      "settings": {
-        "label": "Geurquiz",
-        "kop": "Welke geur past bij jou?",
-        "intro": "<p>Online kun je niet ruiken. Drie korte vragen, en we raden je een paar geuren aan.</p>",
-        "aantal_resultaten": "3",
-        "uitslag_kop": "Deze geuren passen bij je",
-        "color_scheme": "scheme-4"
-      },
       "blocks": {
         "vraag-1": {
           "type": "vraag",
@@ -56,7 +60,15 @@
             "optie_2_label": "Duidelijk",
             "optie_2_uitleg": "Je ruikt het als je de kast opendoet",
             "optie_2_tag": "intensiteit:uitgesproken",
-            "optie_2_icoon": "hart"
+            "optie_2_icoon": "hart",
+            "optie_3_label": "",
+            "optie_3_uitleg": "",
+            "optie_3_tag": "",
+            "optie_3_icoon": "geen",
+            "optie_4_label": "",
+            "optie_4_uitleg": "",
+            "optie_4_tag": "",
+            "optie_4_icoon": "geen"
           }
         },
         "vraag-3": {
@@ -64,13 +76,21 @@
           "settings": {
             "vraag": "Waar was je het meest voor?",
             "optie_1_label": "Beddengoed en handdoeken",
+            "optie_1_uitleg": "",
             "optie_1_tag": "gebruik:linnen",
             "optie_1_icoon": "lakens",
             "optie_2_label": "Kleding",
+            "optie_2_uitleg": "",
             "optie_2_tag": "gebruik:kleding",
             "optie_2_icoon": "wasmachine",
             "optie_3_label": "Alles door elkaar",
-            "optie_3_icoon": "geen"
+            "optie_3_uitleg": "",
+            "optie_3_tag": "",
+            "optie_3_icoon": "geen",
+            "optie_4_label": "",
+            "optie_4_uitleg": "",
+            "optie_4_tag": "",
+            "optie_4_icoon": "geen"
           }
         }
       },
@@ -78,43 +98,51 @@
         "vraag-1",
         "vraag-2",
         "vraag-3"
-      ]
+      ],
+      "settings": {
+        "label": "Geurquiz",
+        "kop": "Welke geur past bij jou?",
+        "intro": "<p>Online kun je niet ruiken. Drie korte vragen, en we raden je een paar geuren aan.</p>",
+        "collectie": "",
+        "aantal_resultaten": "3",
+        "uitslag_kop": "Deze geuren passen bij je",
+        "proefset": "",
+        "color_scheme": "scheme-4"
+      }
     },
     "geurfamilies": {
       "type": "lyse-geurfamilies",
-      "settings": {
-        "label": "Geurfamilies",
-        "kop": "Vier momenten, vier families",
-        "intro": "<p>Elke geur hoort bij een moment van de dag. Later vind je dezelfde families terug in geurstokjes en interieurspray.</p>",
-        "color_scheme": "scheme-1"
-      },
       "blocks": {
         "familie-1": {
           "type": "familie",
           "settings": {
             "familie": "1",
-            "icoon": "zon"
+            "icoon": "zon",
+            "link": ""
           }
         },
         "familie-2": {
           "type": "familie",
           "settings": {
             "familie": "2",
-            "icoon": "bloem"
+            "icoon": "bloem",
+            "link": ""
           }
         },
         "familie-3": {
           "type": "familie",
           "settings": {
             "familie": "3",
-            "icoon": "blad"
+            "icoon": "blad",
+            "link": ""
           }
         },
         "familie-4": {
           "type": "familie",
           "settings": {
             "familie": "4",
-            "icoon": "vuur"
+            "icoon": "vuur",
+            "link": ""
           }
         }
       },
@@ -123,11 +151,79 @@
         "familie-2",
         "familie-3",
         "familie-4"
-      ]
+      ],
+      "settings": {
+        "label": "Geurfamilies",
+        "kop": "Vier momenten, vier families",
+        "intro": "<p>Elke geur hoort bij een moment van de dag. Later vind je dezelfde families terug in geurstokjes en interieurspray.</p>",
+        "collectie": "",
+        "color_scheme": "scheme-1"
+      }
+    },
+    "sfeerbeeld": {
+      "type": "lyse-sfeerbeeld",
+      "settings": {
+        "beeld_positie": "links",
+        "label": "Een moment",
+        "zin": "Lakens die naar zondag ruiken, ook op een dinsdag.",
+        "tekst": "",
+        "link_label": "",
+        "link": "",
+        "color_scheme": "scheme-2"
+      }
+    },
+    "testimonials": {
+      "type": "lyse-testimonials",
+      "blocks": {
+        "quote-1": {
+          "type": "quote",
+          "settings": {
+            "voorbeeld": true,
+            "quote": "Voorbeeld: mijn lakens ruiken nog dagen na het wassen. Elke keer als ik in bed stap.",
+            "naam": "Voornaam",
+            "plaats": "Plaats",
+            "geur": "Ochtendlinnen",
+            "sterren": "5"
+          }
+        },
+        "quote-2": {
+          "type": "quote",
+          "settings": {
+            "voorbeeld": true,
+            "quote": "Voorbeeld: ik twijfelde tussen twee geuren. Met de proefset wist ik het na één was.",
+            "naam": "Voornaam",
+            "plaats": "Plaats",
+            "geur": "Proefset",
+            "sterren": "5"
+          }
+        },
+        "quote-3": {
+          "type": "quote",
+          "settings": {
+            "voorbeeld": true,
+            "quote": "Voorbeeld: een paar dopjes is genoeg. De fles gaat langer mee dan ik dacht.",
+            "naam": "Voornaam",
+            "plaats": "Plaats",
+            "geur": "Haardgloed",
+            "sterren": "4"
+          }
+        }
+      },
+      "block_order": [
+        "quote-1",
+        "quote-2",
+        "quote-3"
+      ],
+      "settings": {
+        "label": "Ervaringen",
+        "kop": "Wat anderen ruiken",
+        "color_scheme": "scheme-1"
+      }
     },
     "proefset": {
       "type": "lyse-proefset",
       "settings": {
+        "product": "",
         "label": "Proefset",
         "kop": "Eerst ruiken, dan kiezen",
         "tekst": "<p>Vier kleine flesjes, één uit elke geurfamilie. Genoeg voor een paar wassen per geur, zodat je thuis rustig kunt kiezen.</p>",
@@ -136,13 +232,50 @@
         "color_scheme": "scheme-3"
       }
     },
+    "videos": {
+      "type": "lyse-video-carrousel",
+      "blocks": {
+        "video-1": {
+          "type": "video",
+          "settings": {
+            "bijschrift": ""
+          }
+        },
+        "video-2": {
+          "type": "video",
+          "settings": {
+            "bijschrift": ""
+          }
+        },
+        "video-3": {
+          "type": "video",
+          "settings": {
+            "bijschrift": ""
+          }
+        },
+        "video-4": {
+          "type": "video",
+          "settings": {
+            "bijschrift": ""
+          }
+        }
+      },
+      "block_order": [
+        "video-1",
+        "video-2",
+        "video-3",
+        "video-4"
+      ],
+      "settings": {
+        "label": "In gebruik",
+        "kop": "Zo ziet een was eruit",
+        "tekst": "",
+        "verhouding": "9 / 16",
+        "color_scheme": "scheme-6"
+      }
+    },
     "gebruik": {
       "type": "lyse-gebruik",
-      "settings": {
-        "label": "Zo werkt het",
-        "kop": "Hoe gebruik je wasparfum?",
-        "color_scheme": "scheme-1"
-      },
       "blocks": {
         "stap-1": {
           "type": "stap",
@@ -173,10 +306,17 @@
         "stap-1",
         "stap-2",
         "stap-3"
-      ]
+      ],
+      "settings": {
+        "label": "Zo werkt het",
+        "kop": "Hoe gebruik je wasparfum?",
+        "verhouding": "9 / 16",
+        "color_scheme": "scheme-1"
+      }
     },
     "rekenhulp": {
       "type": "lyse-rekenhulp",
+      "disabled": true,
       "settings": {
         "label": "Abonnement",
         "kop": "Nooit meer een lege fles",
@@ -185,17 +325,10 @@
         "knop_label": "Kies je geur",
         "link": "shopify://collections/all",
         "color_scheme": "scheme-4"
-      },
-      "disabled": true
+      }
     },
     "faq": {
       "type": "lyse-faq",
-      "settings": {
-        "label": "Vragen",
-        "kop": "Veelgestelde vragen",
-        "structuurdata": true,
-        "color_scheme": "scheme-2"
-      },
       "blocks": {
         "vraag-1": {
           "type": "vraag",
@@ -239,95 +372,11 @@
         "vraag-3",
         "vraag-4",
         "vraag-5"
-      ]
-    },
-    "testimonials": {
-      "type": "lyse-testimonials",
+      ],
       "settings": {
-        "label": "Ervaringen",
-        "kop": "Wat anderen ruiken",
-        "color_scheme": "scheme-1"
-      },
-      "blocks": {
-        "quote-1": {
-          "type": "quote",
-          "settings": {
-            "voorbeeld": true,
-            "quote": "Voorbeeld: mijn lakens ruiken nog dagen na het wassen. Elke keer als ik in bed stap.",
-            "naam": "Voornaam",
-            "plaats": "Plaats",
-            "geur": "Ochtendlinnen",
-            "sterren": "5"
-          }
-        },
-        "quote-2": {
-          "type": "quote",
-          "settings": {
-            "voorbeeld": true,
-            "quote": "Voorbeeld: ik twijfelde tussen twee geuren. Met de proefset wist ik het na één was.",
-            "naam": "Voornaam",
-            "plaats": "Plaats",
-            "geur": "Proefset",
-            "sterren": "5"
-          }
-        },
-        "quote-3": {
-          "type": "quote",
-          "settings": {
-            "voorbeeld": true,
-            "quote": "Voorbeeld: een paar dopjes is genoeg. De fles gaat langer mee dan ik dacht.",
-            "naam": "Voornaam",
-            "plaats": "Plaats",
-            "geur": "Haardgloed",
-            "sterren": "4"
-          }
-        }
-      },
-      "block_order": [
-        "quote-1",
-        "quote-2",
-        "quote-3"
-      ]
-    },
-    "videos": {
-      "type": "lyse-video-carrousel",
-      "settings": {
-        "label": "In gebruik",
-        "kop": "Zo ziet een was eruit",
-        "verhouding": "9 / 16",
-        "color_scheme": "scheme-6"
-      },
-      "blocks": {
-        "video-1": {
-          "type": "video",
-          "settings": {}
-        },
-        "video-2": {
-          "type": "video",
-          "settings": {}
-        },
-        "video-3": {
-          "type": "video",
-          "settings": {}
-        },
-        "video-4": {
-          "type": "video",
-          "settings": {}
-        }
-      },
-      "block_order": [
-        "video-1",
-        "video-2",
-        "video-3",
-        "video-4"
-      ]
-    },
-    "sfeerbeeld": {
-      "type": "lyse-sfeerbeeld",
-      "settings": {
-        "beeld_positie": "links",
-        "label": "Een moment",
-        "zin": "Lakens die naar zondag ruiken, ook op een dinsdag.",
+        "label": "Vragen",
+        "kop": "Veelgestelde vragen",
+        "structuurdata": true,
         "color_scheme": "scheme-2"
       }
     }
