@@ -1,0 +1,57 @@
+{%- comment -%}
+  lyse studio: zoekt de voordeligste maat per ml (en dus per was) van een product.
+  Alleen bij één optie met 'ml' in de waarde (geen sets als '4 × 20 ml') en minstens twee maten.
+  Geeft tekst terug: "waarde|procent|variant-id", of niets als er geen voordeel van minstens 5% is.
+  Zonder 'vergelijk' is het procent ten opzichte van de duurste maat per ml;
+  met 'vergelijk' (een variant) ten opzichte van die variant.
+  Gebruik: {% capture v %}{% render 'lyse-voordeel', product: product %}{% endcapture %}
+{%- endcomment -%}
+{%- liquid
+  assign beste_waarde = ''
+  assign beste_id = ''
+  assign beste = 999999999
+  assign duurste = 0
+  assign vergelijk_ppm = 0
+  assign maten = 0
+  if product.options.size == 1
+    for v in product.variants
+      assign waarde = v.option1 | downcase
+      assign geldig = false
+      if waarde contains 'ml'
+        assign geldig = true
+      endif
+      if waarde contains '×' or waarde contains ' x '
+        assign geldig = false
+      endif
+      if geldig
+        assign ml = waarde | remove: 'ml' | strip | replace: ',', '.' | plus: 0
+        if ml > 0
+          assign maten = maten | plus: 1
+          assign ppm = v.price | times: 1000 | divided_by: ml
+          if ppm < beste
+            assign beste = ppm
+            assign beste_waarde = v.option1
+            assign beste_id = v.id
+          endif
+          if ppm > duurste
+            assign duurste = ppm
+          endif
+          if vergelijk and v.id == vergelijk.id
+            assign vergelijk_ppm = ppm
+          endif
+        endif
+      endif
+    endfor
+  endif
+  assign basis = duurste
+  if vergelijk
+    assign basis = vergelijk_ppm
+  endif
+  assign pct = 0
+  if maten > 1 and basis > 0
+    assign pct = basis | minus: beste | times: 100 | divided_by: basis | floor
+  endif
+  if pct >= 5
+    echo beste_waarde | append: '|' | append: pct | append: '|' | append: beste_id
+  endif
+-%}

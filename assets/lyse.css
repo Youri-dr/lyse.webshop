@@ -795,8 +795,7 @@ a:not(.button):not(.header__menu-item):not(.list-menu__item):not(.lyse-kaart__li
   font-size: 1.5rem;
 }
 
-.lyse-proefflesje__tekst .lyse-icoon { color: var(--lavendel-diep); flex-shrink: 0; }
-.lyse-proefflesje .select { margin-top: var(--ruimte-1); }
+.lyse-proefflesje__tekst .lyse-icoon { color: var(--lavendel-diep); flex-shrink: 0; width: 2rem; height: 2rem; }
 
 .cart__footer .lyse-proefflesje { max-width: 40rem; }
 @media screen and (min-width: 750px) {
@@ -1504,3 +1503,213 @@ html { scroll-padding-top: 8rem; }
 }
 
 .product-form__input--pill input:checked + label .lyse-voordeel { color: var(--lavendel-zacht); }
+
+/* ---------- Winkelmand: gratis proefflesje als kleurvlakjes ---------- */
+.lyse-proefflesje__keuze { border: 0; margin: 0; padding: 0; min-width: 0; }
+.lyse-proefflesje__keuze legend.lyse-proefflesje__tekst { padding: 0; }
+
+.lyse-proefflesje__opties {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: var(--ruimte-2);
+}
+
+.lyse-proefflesje__optie {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--ruimte-1);
+  cursor: pointer;
+  font-size: 1.2rem;
+  line-height: 1.3;
+  text-align: center;
+}
+
+.lyse-proefflesje__optie input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+
+.lyse-proefflesje__vlak {
+  display: grid;
+  place-items: center;
+  width: 4.4rem;
+  height: 4.4rem;
+  border-radius: 999px;
+  background: var(--familie-kleur);
+  border: 1px solid var(--lijn);
+  color: var(--lavendel);
+}
+
+.lyse-proefflesje__vlak .lyse-icoon { width: 2.2rem; height: 2.2rem; }
+
+.lyse-proefflesje__optie input:checked + .lyse-proefflesje__vlak {
+  border-color: var(--lavendel-diep);
+  box-shadow: 0 0 0 2px var(--lavendel-zacht), 0 0 0 3px var(--lavendel-diep);
+}
+
+.lyse-proefflesje__optie input:focus-visible + .lyse-proefflesje__vlak {
+  outline: 2px solid var(--lavendel-diep);
+  outline-offset: 4px;
+}
+
+.lyse-proefflesje__optie input:checked ~ .lyse-proefflesje__naam { color: var(--lavendel-diep); }
+
+/* ---------- Winkelmand: balk gratis verzending ---------- */
+.lyse-verzendbalk {
+  margin: 0 0 var(--ruimte-3);
+  padding: var(--ruimte-3);
+  background: var(--ivoor);
+  border-radius: var(--radius-m);
+}
+
+.drawer__inner > .lyse-verzendbalk { margin: 0 0 var(--ruimte-2); }
+
+.lyse-verzendbalk__tekst {
+  display: flex;
+  align-items: center;
+  gap: var(--ruimte-2);
+  margin: 0 0 var(--ruimte-2);
+  font-size: 1.4rem;
+  line-height: 1.4;
+  color: var(--antraciet);
+}
+
+.lyse-verzendbalk__tekst .lyse-icoon { width: 2rem; height: 2rem; color: var(--lavendel-diep); }
+.lyse-verzendbalk__bedrag { color: var(--lavendel-diep); }
+
+.lyse-verzendbalk__baan {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--lijn);
+  overflow: hidden;
+}
+
+.lyse-verzendbalk__vulling {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--lavendel-diep);
+  transition: width 0.4s ease;
+}
+
+/* ---------- Winkelmand: aanvullingen ---------- */
+.lyse-winkelmand-extra { display: grid; gap: var(--ruimte-3); }
+.lyse-winkelmand-extra:empty { display: none; }
+.cart-drawer .lyse-winkelmand-extra { padding: var(--ruimte-3) 0 var(--ruimte-4); }
+.cart__items .lyse-winkelmand-extra { margin-top: var(--ruimte-4); }
+
+.lyse-aanvulling .lyse-label { margin: 0 0 var(--ruimte-2); }
+
+.lyse-aanvulling__lijst {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--ruimte-2);
+}
+
+.lyse-aanvulling__item {
+  display: flex;
+  align-items: center;
+  gap: var(--ruimte-3);
+  padding: var(--ruimte-3);
+  background: var(--zand);
+  border-radius: var(--radius-m);
+  color: var(--antraciet);
+}
+
+.lyse-aanvulling__beeld {
+  flex: 0 0 6.4rem;
+  height: 6.4rem;
+  display: grid;
+  place-items: center;
+  background: var(--ivoor);
+  border-radius: var(--radius-m);
+  overflow: hidden;
+  color: var(--lavendel);
+}
+
+.lyse-aanvulling__beeld img { width: 100%; height: 100%; object-fit: cover; }
+.lyse-aanvulling__beeld .lyse-icoon { width: 2.8rem; height: 2.8rem; }
+
+.lyse-aanvulling__tekst { flex: 1; min-width: 0; }
+.lyse-aanvulling__tekst p { margin: 0; }
+.lyse-aanvulling__kop { font-size: 1.5rem; line-height: 1.4; }
+.lyse-aanvulling__tekst .lyse-klein { color: var(--inkt-zacht); margin-top: 0.2rem; }
+
+.button.lyse-aanvulling__knop {
+  min-height: 4rem;
+  min-width: 0;
+  padding: 0 var(--ruimte-3);
+  font-size: 1.4rem;
+  flex-shrink: 0;
+  --color-secondary-button-text: 47, 47, 50;
+  color: var(--antraciet);
+}
+
+.button.lyse-aanvulling__knop[aria-busy='true'] { opacity: 0.5; }
+
+/* ---------- Winkelmand: rustiger opmaak ---------- */
+.drawer__heading { font-size: 2.4rem; font-weight: 400; }
+
+.cart-item__name {
+  font-size: 1.6rem;
+  letter-spacing: 0;
+  text-decoration: none;
+  color: var(--antraciet);
+}
+
+.cart-item__name:hover { text-decoration: underline; text-underline-offset: 0.3rem; }
+
+.cart-item .product-option,
+.cart-item__discounted-prices,
+.cart-item .unit-price { font-size: 1.3rem; color: var(--inkt-zacht); }
+
+.cart-item__image {
+  border-radius: var(--radius-m);
+  background: var(--zand);
+  object-fit: cover;
+}
+
+.cart-item .quantity {
+  border-radius: var(--radius-m);
+  min-height: 4rem;
+}
+
+.cart-item .quantity:after,
+.cart-item .quantity:before { border-radius: var(--radius-m); box-shadow: 0 0 0 1px var(--lijn); }
+
+cart-remove-button .button { color: var(--inkt-zacht); }
+
+.cart-items td,
+.cart-items th { border-color: var(--lijn); }
+
+.totals { align-items: baseline; }
+.totals__total { font-size: 1.6rem; font-weight: 400; }
+.totals__total-value { font-size: 2.2rem; letter-spacing: 0; }
+.tax-note { font-size: 1.2rem; color: var(--inkt-zacht); }
+
+.cart__checkout-button.button {
+  width: 100%;
+  max-width: none;
+  min-height: 5.6rem;
+  font-size: 1.7rem;
+  letter-spacing: 0.06em;
+  background-color: var(--lavendel-diep);
+  color: var(--ivoor);
+}
+
+.cart__checkout-button.button:not([disabled]):hover { background-color: var(--antraciet); }
+
+.lyse-verzend--winkelmand {
+  margin-top: var(--ruimte-2);
+  font-size: 1.3rem;
+  padding: var(--ruimte-2) var(--ruimte-3);
+}
+
+.lyse-verzend--winkelmand .lyse-icoon { width: 1.8rem; height: 1.8rem; margin-top: 0.1rem; }
+
+.lyse-leeg-hulp { margin-top: var(--ruimte-3); color: var(--inkt-zacht); }

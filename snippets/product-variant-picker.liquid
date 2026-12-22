@@ -10,48 +10,12 @@
   {% render 'product-variant-picker', product: product, block: block, product_form_id: product_form_id %}
 {%- enddoc -%}
 {%- unless product.has_only_default_variant -%}
-  {%- comment -%}
-    lyse: zoek de voordeligste maat per ml (en dus per was). Alleen bij één optie met 'ml' in de waarde,
-    minstens twee maten en minstens 5% verschil. Uitgerekend uit de echte prijzen.
-  {%- endcomment -%}
+  {%- comment -%} lyse: de voordeligste maat per ml (zie snippet lyse-voordeel) {%- endcomment -%}
+  {%- capture voordeel -%}{% render 'lyse-voordeel', product: product %}{%- endcapture -%}
   {%- liquid
-    assign voordeel_waarde = ''
-    assign voordeel_pct = 0
-    if product.options.size == 1
-      assign beste = 999999999
-      assign duurste = 0
-      assign maten = 0
-      for v in product.variants
-        assign waarde = v.option1 | downcase
-        assign geldig = false
-        if waarde contains 'ml'
-          assign geldig = true
-        endif
-        if waarde contains '×' or waarde contains ' x '
-          assign geldig = false
-        endif
-        if geldig
-          assign ml = waarde | remove: 'ml' | strip | replace: ',', '.' | plus: 0
-          if ml > 0
-            assign maten = maten | plus: 1
-            assign ppm = v.price | times: 1000 | divided_by: ml
-            if ppm < beste
-              assign beste = ppm
-              assign voordeel_waarde = v.option1
-            endif
-            if ppm > duurste
-              assign duurste = ppm
-            endif
-          endif
-        endif
-      endfor
-      if maten > 1 and duurste > 0
-        assign voordeel_pct = duurste | minus: beste | times: 100 | divided_by: duurste | floor
-      endif
-      if voordeel_pct < 5
-        assign voordeel_waarde = ''
-      endif
-    endif
+    assign voordeel_delen = voordeel | strip | split: '|'
+    assign voordeel_waarde = voordeel_delen[0] | default: ''
+    assign voordeel_pct = voordeel_delen[1] | default: 0
   -%}
   <variant-selects
     id="variant-selects-{{ section.id }}"
