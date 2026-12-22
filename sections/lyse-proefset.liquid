@@ -7,7 +7,17 @@
 <div class="color-{{ section.settings.color_scheme }} gradient">
   <div class="page-width lyse-proefset">
     <div class="lyse-proefset__beeld">
-      {%- if proefset.featured_media -%}
+      {%- if section.settings.afbeelding != blank -%}
+        {{
+          section.settings.afbeelding
+          | image_url: width: 1200
+          | image_tag:
+            widths: '375, 550, 750, 1000, 1200',
+            sizes: '(min-width: 990px) 50vw, 100vw',
+            loading: 'lazy',
+            alt: section.settings.afbeelding.alt | default: proefset.title
+        }}
+      {%- elsif proefset.featured_media -%}
         {{
           proefset.featured_media
           | image_url: width: 1200
@@ -71,6 +81,7 @@
   "class": "section lyse-sectie",
   "settings": [
     { "type": "product", "id": "product", "label": "Proefset" },
+    { "type": "image_picker", "id": "afbeelding", "label": "Eigen foto (optioneel)", "info": "Gaat vóór de productfoto. Leeg = productfoto, of getekende flesjes als die er niet is." },
     { "type": "text", "id": "label", "label": "Label", "default": "Proefset" },
     { "type": "text", "id": "kop", "label": "Kop", "default": "Eerst ruiken, dan kiezen" },
     { "type": "richtext", "id": "tekst", "label": "Tekst", "default": "<p>Vier kleine flesjes, één uit elke geurfamilie. Genoeg voor een paar wassen per geur, zodat je thuis rustig kunt kiezen.</p>" },
