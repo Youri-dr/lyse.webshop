@@ -123,7 +123,11 @@
                         </div>
                       {%- endif -%}
                       {%- if settings.brand_headline != blank -%}
-                        <h2 class="footer-block__heading rte">{{ settings.brand_headline }}</h2>
+                        {%- comment -%} lyse: het woordmerk in plaats van een kop in hoofdletters {%- endcomment -%}
+                        <h2 class="footer-block__heading lyse-footer-merk">
+                          {% render 'lyse-logo', variant: 'primair' %}
+                          <span class="visually-hidden">{{ settings.brand_headline | strip_html }}</span>
+                        </h2>
                       {%- endif -%}
                       {%- if settings.brand_description != blank -%}
                         <div class="rte">{{ settings.brand_description }}</div>

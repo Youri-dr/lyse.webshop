@@ -66,8 +66,8 @@
           {%- else -%}
             <a href="{{ proefset.url }}" class="button">Ontdek de proefset</a>
           {%- endif -%}
-        {%- else -%}
-          <p class="lyse-klein">Kies in de editor een product als proefset.</p>
+        {%- elsif request.design_mode -%}
+          <p class="lyse-klein">Kies in de editor een product als proefset. Bezoekers zien deze melding niet.</p>
         {%- endif -%}
       </div>
     </div>

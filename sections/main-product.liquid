@@ -722,6 +722,8 @@
                   {% render 'lyse-details', block: block, product: product %}
                 {%- when 'lyse_koopbalk' -%}
                   {% render 'lyse-koopbalk', block: block, product: product, section_id: section.id %}
+                {%- when 'lyse_verzend' -%}
+                  {% render 'lyse-verzendmoment', block: block %}
                 {%- when 'lyse_aankoop' -%}
                   {% render 'lyse-aankoopkeuze', block: block, product: product, product_form_id: product_form_id, section_id: section.id %}
               {%- endcase -%}
@@ -918,6 +920,37 @@
           "label": "Uitleg abonnement",
           "default": "Automatisch opnieuw bezorgd. Altijd op te zeggen."
         }
+      ]
+    },
+    {
+      "type": "lyse_verzend",
+      "name": "lyse: verzendmoment",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "paragraph",
+          "content": "Toont wanneer een bestelling op de post gaat, in Nederlandse tijd. Beloof alleen wat je waarmaakt en zet het blok uit als je met vakantie bent."
+        },
+        { "type": "range", "id": "tijd", "label": "Uiterste besteltijd", "min": 8, "max": 23, "step": 1, "unit": "u", "default": 20 },
+        {
+          "type": "select",
+          "id": "modus",
+          "label": "Bestellingen van voor die tijd gaan",
+          "options": [
+            { "value": "zelfde_dag", "label": "dezelfde dag op de post" },
+            { "value": "volgende_dag", "label": "de volgende verzenddag op de post" }
+          ],
+          "default": "volgende_dag"
+        },
+        { "type": "header", "content": "Dagen waarop je verstuurt" },
+        { "type": "checkbox", "id": "ma", "label": "Maandag", "default": true },
+        { "type": "checkbox", "id": "di", "label": "Dinsdag", "default": true },
+        { "type": "checkbox", "id": "wo", "label": "Woensdag", "default": true },
+        { "type": "checkbox", "id": "do", "label": "Donderdag", "default": true },
+        { "type": "checkbox", "id": "vr", "label": "Vrijdag", "default": true },
+        { "type": "checkbox", "id": "za", "label": "Zaterdag", "default": false },
+        { "type": "checkbox", "id": "zo", "label": "Zondag", "default": false },
+        { "type": "checkbox", "id": "aftellen", "label": "Toon resterende tijd", "info": "Alleen in de laatste 6 uur voor de besteltijd.", "default": true }
       ]
     },
     {

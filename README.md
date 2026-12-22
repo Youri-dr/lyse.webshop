@@ -91,3 +91,9 @@ In de winkelmand kiest de klant een familie voor het **gratis proefflesje** (kom
 9. **Reviews.** Kies een reviews-app; die verschijnt in het app-blok onder *Hoe gebruik je het* op de productpagina.
 
 Conceptartikelen voor de blog staan in `docs/blog/` (wordt door Shopify genegeerd).
+- **lyse: onze geuren** (homepage): een rij productkaarten. Kies de producten in de editor.
+- **Productpagina:**
+  - De koopknop is altijd gevuld (lavendel-diep), ook naast de snelle afrekenknop.
+  - Blok **lyse: verzendmoment**: stel de besteltijd en de verzenddagen in. Zet het blok uit als je op vakantie bent.
+  - Bij twee of meer maten in ml krijgt de voordeligste maat automatisch het label "bespaar X% per was", uitgerekend uit je echte prijzen.
+
