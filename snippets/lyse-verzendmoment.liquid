@@ -43,7 +43,10 @@
     {% if block %}{{ block.shopify_attributes }}{% endif %}
   >
     {% render 'lyse-icoon', naam: 'pakket' %}
-    <span class="lyse-verzend__tekst"></span>
+    <span class="lyse-verzend__inhoud">
+      <span class="lyse-verzend__tekst"></span>
+      <span class="lyse-verzend__rest" hidden></span>
+    </span>
   </p>
   <script>
     (function () {
@@ -78,19 +81,22 @@
         var post = verzenddag(besteldag);
         if (post < 0) return;
         var wanneer = post === 0 ? 'vandaag' : post === 1 ? 'morgen' : namen[weekdag(post)];
-        var tekst;
+        var tekst, rest = '';
         /* Alleen 'vandaag vóór ...' als bestellen vandaag echt eerder verstuurd wordt dan morgen */
         if (besteldag === 0 && verzenddag(1) !== post) {
           tekst = 'Bestel vandaag vóór ' + tijd + ':00, dan gaat je pakket ' + wanneer + ' op de post.';
-          var rest = tijd * 60 - minuten;
-          if (el.dataset.aftellen === 'true' && rest <= 360) {
-            var u = Math.floor(rest / 60), m = rest % 60;
-            tekst += ' Nog ' + (u ? u + ' uur ' : '') + m + ' min.';
+          var minutenOver = tijd * 60 - minuten;
+          if (el.dataset.aftellen === 'true' && minutenOver <= 360) {
+            var u = Math.floor(minutenOver / 60), m = minutenOver % 60;
+            rest = 'Nog ' + (u ? u + ' uur ' : '') + m + ' min.';
           }
         } else {
           tekst = 'Bestel je nu, dan gaat je pakket ' + wanneer + ' op de post.';
         }
         el.querySelector('.lyse-verzend__tekst').textContent = tekst;
+        var restEl = el.querySelector('.lyse-verzend__rest');
+        restEl.textContent = rest;
+        restEl.hidden = !rest;
         el.hidden = false;
       }
 

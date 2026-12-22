@@ -62,7 +62,7 @@
           "type": "lyse_vertrouwen",
           "settings": {
             "toon_proefflesje": true,
-            "belofte_1": "Zelf ingepakt en verstuurd vanuit Nederland",
+            "belofte_1": "Verstuurd vanuit Nederland",
             "belofte_1_icoon": "pakket",
             "belofte_2": "Je was ruikt er dagen naar",
             "belofte_2_icoon": "lakens",
@@ -81,7 +81,7 @@
         "details": {
           "type": "lyse_details",
           "settings": {
-            "gebruik": "<p>Doe 10 tot 20 ml in het bakje voor de wasverzachter en was zoals je gewend bent, met je eigen wasmiddel. Schud de fles even voor gebruik.</p>",
+            "gebruik": "<p>Schud de fles. Doe 10 tot 20 ml in het bakje voor de wasverzachter. Was zoals altijd.</p>",
             "verzending": ""
           }
         },
@@ -212,7 +212,7 @@
           "settings": {
             "icoon": "dop",
             "titel": "Doseer",
-            "tekst": "Doe 10 tot 20 ml in het bakje voor de wasverzachter. Meer was of meer geur: neem wat meer."
+            "tekst": "10 tot 20 ml in het bakje voor de wasverzachter."
           }
         },
         "stap-2": {
@@ -220,7 +220,7 @@
           "settings": {
             "icoon": "wasmachine",
             "titel": "Was zoals altijd",
-            "tekst": "Met je eigen wasmiddel en je gewone programma. Wasparfum komt erbij, niet in de plaats."
+            "tekst": "Met je eigen wasmiddel, op je gewone programma."
           }
         },
         "stap-3": {
@@ -228,7 +228,7 @@
           "settings": {
             "icoon": "lakens",
             "titel": "Ruik het dagen",
-            "tekst": "Je was ruikt er nog dagen naar. Ook als hij al even in de kast ligt."
+            "tekst": "Dagen later ruikt je was nog fris. Ook in de kast."
           }
         }
       },
@@ -257,8 +257,8 @@
         "afbeelding": "shopify://shop_images/Vier_lege_glazen_flesjes_op_linnen.png",
         "label": "Nog twijfels?",
         "kop": "Probeer eerst de proefset",
-        "tekst": "<p>Vier kleine flesjes, één uit elke geurfamilie. Zo ruik je thuis welke geur bij je past.</p>",
-        "korting_tekst": "Bij je proefset krijg je een kortingscode voor je eerste grote fles.",
+        "tekst": "<p>Vier flesjes, vier families. Ruik eerst, kies daarna.</p>",
+        "korting_tekst": "Met korting op je eerste grote fles.",
         "direct_in_winkelmand": true,
         "color_scheme": "scheme-1"
       }
@@ -277,28 +277,28 @@
           "type": "vraag",
           "settings": {
             "vraag": "Kan ik wasparfum samen met wasverzachter gebruiken?",
-            "antwoord": "<p>Ja, dat kan. Veel mensen laten de wasverzachter weg, omdat wasparfum de geur al geeft. Probeer wat jij fijn vindt.</p>"
+            "antwoord": "<p>Ja. Veel mensen laten de wasverzachter weg: wasparfum geeft de geur al.</p>"
           }
         },
         "vraag-3": {
           "type": "vraag",
           "settings": {
             "vraag": "Hoe lang blijft mijn was ruiken?",
-            "antwoord": "<p>Meestal een paar dagen, ook in de kast. Hoe lang precies hangt af van de geur, de dosering en de stof.</p>"
+            "antwoord": "<p>Meestal een paar dagen, ook in de kast. Het hangt af van geur, dosering en stof.</p>"
           }
         },
         "vraag-4": {
           "type": "vraag",
           "settings": {
             "vraag": "Is wasparfum geschikt bij een gevoelige huid?",
-            "antwoord": "<p>Dat verschilt per persoon. Bekijk op de productpagina de ingrediënten en allergenen. Twijfel je, begin dan met de proefset en een kleine was.</p>"
+            "antwoord": "<p>Dat verschilt per persoon. Check de ingrediënten, of begin met de proefset.</p>"
           }
         },
         "vraag-5": {
           "type": "vraag",
           "settings": {
             "vraag": "Hoe werkt het abonnement?",
-            "antwoord": "<p>Je kiest zelf hoe vaak je een nieuwe fles krijgt. Pauzeren of opzeggen kan wanneer je wilt, via je account.</p>"
+            "antwoord": "<p>Je kiest hoe vaak. Pauzeren of opzeggen kan altijd.</p>"
           }
         }
       },
@@ -332,7 +332,7 @@
     "related-products": {
       "type": "related-products",
       "settings": {
-        "heading": "Misschien ook iets voor jou",
+        "heading": "Ook lekker",
         "heading_size": "h2",
         "products_to_show": 3,
         "columns_desktop": 3,

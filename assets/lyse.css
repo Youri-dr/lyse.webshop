@@ -1704,12 +1704,45 @@ cart-remove-button .button { color: var(--inkt-zacht); }
 
 .cart__checkout-button.button:not([disabled]):hover { background-color: var(--antraciet); }
 
-.lyse-verzend--winkelmand {
-  margin-top: var(--ruimte-2);
+.lyse-leeg-hulp { margin-top: var(--ruimte-3); color: var(--inkt-zacht); }
+
+/* Verzendmoment: resterende tijd op een eigen regel (enige plek met gewicht 500) */
+.lyse-verzend__inhoud { display: flex; flex-direction: column; gap: 0.2rem; }
+.lyse-verzend__rest {
+  color: var(--lavendel-diep);
+  font-weight: 500;
+  font-size: 1.6rem;
+}
+.lyse-verzend__rest[hidden] { display: none; }
+
+/* Productpagina: prijs per was */
+.lyse-per-was {
+  margin: 0.2rem 0 0;
   font-size: 1.3rem;
-  padding: var(--ruimte-2) var(--ruimte-3);
+  line-height: calc(20 / 13);
+  color: var(--inkt-zacht);
 }
 
-.lyse-verzend--winkelmand .lyse-icoon { width: 1.8rem; height: 1.8rem; margin-top: 0.1rem; }
+/* Productkaart: snel toevoegen */
+.lyse-kaart { display: flex; flex-direction: column; }
+.lyse-kaart__link { flex: 1; }
+.lyse-kaart__koop { display: block; padding: 0 var(--ruimte-3) var(--ruimte-3); }
+.lyse-kaart__koop .form { margin: 0; }
 
-.lyse-leeg-hulp { margin-top: var(--ruimte-3); color: var(--inkt-zacht); }
+.button.lyse-kaart__knop {
+  width: 100%;
+  min-width: 0;
+  min-height: 4.4rem;
+  padding: 0 var(--ruimte-2);
+  font-size: 1.4rem;
+  letter-spacing: 0.02em;
+  color: var(--antraciet);
+  --color-secondary-button-text: 47, 47, 50;
+}
+
+.button.lyse-kaart__knop:hover { background: var(--antraciet); color: var(--ivoor); }
+.lyse-kaart__koop .product-form__error-message-wrapper { margin-bottom: var(--ruimte-2); }
+
+@media screen and (min-width: 750px) {
+  .lyse-kaart__koop { padding: 0 var(--ruimte-4) var(--ruimte-4); }
+}

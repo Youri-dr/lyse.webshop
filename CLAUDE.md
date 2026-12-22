@@ -79,7 +79,7 @@ Favicon-SVG (dikkere lijnen voor 16–64 px):
 - **Contrast:** `lavendel` op ivoor is 3,1:1. Alleen voor het beeldmerk, iconen en tekst vanaf 24 px. Knoppen en links in `lavendel-diep` (5,8:1) met ivoor tekst.
 
 ### Typografie
-Eén lettertype: **Jost** (Google Fonts). Hoogste gewicht 400, nooit vet.
+Eén lettertype: **Jost** (Google Fonts). Hoogste gewicht 400, nooit vet. Enige uitzondering: de resterende besteltijd bij het verzendmoment ("Nog 4 uur 43 min.") in 500, op verzoek van Youri.
 
 | Stijl | Grootte / regelhoogte | Gewicht | Gebruik |
 |---|---|---|---|

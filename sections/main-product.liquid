@@ -141,6 +141,7 @@
                       show_badges: true,
                       price_class: 'price--large'
                     -%}
+                    {% render 'lyse-prijs-per-was', variant: product.selected_or_first_available_variant %}
                   </div>
                   {%- if product.quantity_price_breaks_configured? -%}
                     <div class="volume-pricing-note" id="Volume-Note-{{ section.id }}">
@@ -957,7 +958,7 @@
           "type": "text",
           "id": "belofte_1",
           "label": "Belofte 1",
-          "default": "Zelf ingepakt en verstuurd vanuit Nederland"
+          "default": "Verstuurd vanuit Nederland"
         },
         {
           "type": "select",
@@ -1125,7 +1126,7 @@
           "type": "richtext",
           "id": "gebruik",
           "label": "Zo gebruik je het",
-          "default": "<p>Doe 10 tot 20 ml in het bakje voor de wasverzachter en was zoals je gewend bent, met je eigen wasmiddel. Schud de fles even voor gebruik.</p>"
+          "default": "<p>Schud de fles. Doe 10 tot 20 ml in het bakje voor de wasverzachter. Was zoals altijd.</p>"
         },
         {
           "type": "richtext",
