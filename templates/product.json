@@ -144,50 +144,11 @@
         "media_position": "left",
         "image_zoom": "lightbox",
         "hide_variants": true,
+        "lyse_videos_kop": "Zo gebruiken anderen het",
+        "lyse_videos_verhouding": "9 / 16",
         "enable_video_looping": false,
         "padding_top": 24,
-        "padding_bottom": 40,
-        "lyse_videos_kop": "Zo gebruiken anderen het",
-        "lyse_videos_verhouding": "9 / 16"
-      }
-    },
-    "gebruik": {
-      "type": "lyse-gebruik",
-      "blocks": {
-        "stap-1": {
-          "type": "stap",
-          "settings": {
-            "icoon": "dop",
-            "titel": "Doseer",
-            "tekst": "Doe 10 tot 20 ml in het bakje voor de wasverzachter. Meer was of meer geur: neem wat meer."
-          }
-        },
-        "stap-2": {
-          "type": "stap",
-          "settings": {
-            "icoon": "wasmachine",
-            "titel": "Was zoals altijd",
-            "tekst": "Met je eigen wasmiddel en je gewone programma. Wasparfum komt erbij, niet in de plaats."
-          }
-        },
-        "stap-3": {
-          "type": "stap",
-          "settings": {
-            "icoon": "lakens",
-            "titel": "Ruik het dagen",
-            "tekst": "Je was ruikt er nog dagen naar. Ook als hij al even in de kast ligt."
-          }
-        }
-      },
-      "block_order": [
-        "stap-1",
-        "stap-2",
-        "stap-3"
-      ],
-      "settings": {
-        "label": "Zo werkt het",
-        "kop": "Hoe gebruik je het?",
-        "color_scheme": "scheme-6"
+        "padding_bottom": 40
       }
     },
     "testimonials": {
@@ -238,10 +199,63 @@
         "color_scheme": "scheme-3"
       }
     },
+    "gebruik": {
+      "type": "lyse-gebruik",
+      "blocks": {
+        "stap-1": {
+          "type": "stap",
+          "settings": {
+            "icoon": "dop",
+            "titel": "Doseer",
+            "tekst": "Doe 10 tot 20 ml in het bakje voor de wasverzachter. Meer was of meer geur: neem wat meer."
+          }
+        },
+        "stap-2": {
+          "type": "stap",
+          "settings": {
+            "icoon": "wasmachine",
+            "titel": "Was zoals altijd",
+            "tekst": "Met je eigen wasmiddel en je gewone programma. Wasparfum komt erbij, niet in de plaats."
+          }
+        },
+        "stap-3": {
+          "type": "stap",
+          "settings": {
+            "icoon": "lakens",
+            "titel": "Ruik het dagen",
+            "tekst": "Je was ruikt er nog dagen naar. Ook als hij al even in de kast ligt."
+          }
+        }
+      },
+      "block_order": [
+        "stap-1",
+        "stap-2",
+        "stap-3"
+      ],
+      "settings": {
+        "label": "Zo werkt het",
+        "kop": "Hoe gebruik je het?",
+        "verhouding": "9 / 16",
+        "color_scheme": "scheme-6"
+      }
+    },
     "reviews": {
       "type": "apps",
       "settings": {
         "include_margins": true
+      }
+    },
+    "proefset": {
+      "type": "lyse-proefset",
+      "settings": {
+        "product": "test-proefset",
+        "afbeelding": "shopify://shop_images/Vier_lege_glazen_flesjes_op_linnen.png",
+        "label": "Nog twijfels?",
+        "kop": "Probeer eerst de proefset",
+        "tekst": "<p>Vier kleine flesjes, één uit elke geurfamilie. Zo ruik je thuis welke geur bij je past.</p>",
+        "korting_tekst": "Bij je proefset krijg je een kortingscode voor je eerste grote fles.",
+        "direct_in_winkelmand": true,
+        "color_scheme": "scheme-1"
       }
     },
     "faq": {
@@ -310,18 +324,6 @@
         "color_scheme": "scheme-4"
       }
     },
-    "proefset": {
-      "type": "lyse-proefset",
-      "settings": {
-        "product": "test-proefset",
-        "label": "Nog twijfels?",
-        "kop": "Probeer eerst de proefset",
-        "tekst": "<p>Vier kleine flesjes, één uit elke geurfamilie. Zo ruik je thuis welke geur bij je past.</p>",
-        "korting_tekst": "Bij je proefset krijg je een kortingscode voor je eerste grote fles.",
-        "direct_in_winkelmand": true,
-        "color_scheme": "scheme-2"
-      }
-    },
     "related-products": {
       "type": "related-products",
       "settings": {
@@ -343,12 +345,12 @@
   },
   "order": [
     "main",
-    "gebruik",
     "testimonials",
+    "gebruik",
     "reviews",
+    "proefset",
     "faq",
     "rekenhulp",
-    "proefset",
     "related-products"
   ]
 }
