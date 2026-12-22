@@ -1,4 +1,4 @@
-# Teksten korter: voorstel ter goedkeuring
+# Teksten korter (doorgevoerd 22 december 2026)
 
 Regel: één korte zin per blok, maximaal ±10 woorden. Wat de klant moet doen staat voorop.
 De antwoorden bij de veelgestelde vragen blijven iets langer (Google leest die wel).

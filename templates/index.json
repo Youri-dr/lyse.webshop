@@ -14,7 +14,7 @@
       "settings": {
         "label": "Wasparfum",
         "kop": "Je was, als een zondagochtend",
-        "tekst": "<p>Een scheutje in het bakje van de wasverzachter. Je lakens, handdoeken en truien ruiken er dagen naar.</p>",
+        "tekst": "<p>Een scheutje bij je was. Dagen een zachte geur.</p>",
         "afbeelding": "shopify://shop_images/Opgemaakt_bed_met_wit_linnen_in_ochtendlicht_met_een_takje_lavendel_op_het_kussen..png",
         "beeld_positie": "rechts",
         "knop_1_label": "Kies je geur",
@@ -54,11 +54,11 @@
           "settings": {
             "vraag": "Hoe aanwezig mag je geur zijn?",
             "optie_1_label": "Zacht",
-            "optie_1_uitleg": "Je ruikt het als je je gezicht in je trui drukt",
+            "optie_1_uitleg": "Alleen van dichtbij",
             "optie_1_tag": "intensiteit:licht",
             "optie_1_icoon": "druppel",
             "optie_2_label": "Duidelijk",
-            "optie_2_uitleg": "Je ruikt het als je de kast opendoet",
+            "optie_2_uitleg": "Al als de kast opengaat",
             "optie_2_tag": "intensiteit:uitgesproken",
             "optie_2_icoon": "hart",
             "optie_3_label": "",
@@ -102,7 +102,7 @@
       "settings": {
         "label": "Geurquiz",
         "kop": "Welke geur past bij jou?",
-        "intro": "<p>Online kun je niet ruiken. Drie korte vragen, en we raden je een paar geuren aan.</p>",
+        "intro": "<p>Drie vragen, en je weet welke geur bij je past.</p>",
         "collectie": "",
         "aantal_resultaten": "3",
         "uitslag_kop": "Deze geuren passen bij je",
@@ -155,7 +155,7 @@
       "settings": {
         "label": "Geurfamilies",
         "kop": "Vier momenten, vier families",
-        "intro": "<p>Elke geur hoort bij een moment van de dag. Later vind je dezelfde families terug in geurstokjes en interieurspray.</p>",
+        "intro": "<p>Elke geur hoort bij een moment van de dag.</p>",
         "collectie": "",
         "color_scheme": "scheme-1"
       }
@@ -228,8 +228,8 @@
         "afbeelding": "shopify://shop_images/Vier_lege_glazen_flesjes_op_linnen.png",
         "label": "Proefset",
         "kop": "Eerst ruiken, dan kiezen",
-        "tekst": "<p>Vier kleine flesjes, één uit elke geurfamilie. Genoeg voor een paar wassen per geur, zodat je thuis rustig kunt kiezen.</p>",
-        "korting_tekst": "Bij je proefset krijg je een kortingscode voor je eerste grote fles.",
+        "tekst": "<p>Vier flesjes, vier families. Ruik eerst, kies daarna.</p>",
+        "korting_tekst": "Met korting op je eerste grote fles.",
         "direct_in_winkelmand": true,
         "color_scheme": "scheme-3"
       }
@@ -284,7 +284,7 @@
           "settings": {
             "icoon": "dop",
             "titel": "Doseer",
-            "tekst": "Doe 10 tot 20 ml in het bakje voor de wasverzachter. Meer was of meer geur: neem wat meer."
+            "tekst": "10 tot 20 ml in het bakje voor de wasverzachter."
           }
         },
         "stap-2": {
@@ -292,7 +292,7 @@
           "settings": {
             "icoon": "wasmachine",
             "titel": "Was zoals altijd",
-            "tekst": "Met je eigen wasmiddel en je gewone programma. Wasparfum komt erbij, niet in de plaats."
+            "tekst": "Met je eigen wasmiddel, op je gewone programma."
           }
         },
         "stap-3": {
@@ -300,7 +300,7 @@
           "settings": {
             "icoon": "lakens",
             "titel": "Ruik het dagen",
-            "tekst": "Je was ruikt er nog dagen naar. Ook als hij al even in de kast ligt."
+            "tekst": "Dagen later ruikt je was nog fris. Ook in de kast."
           }
         }
       },
@@ -343,28 +343,28 @@
           "type": "vraag",
           "settings": {
             "vraag": "Kan ik wasparfum samen met wasverzachter gebruiken?",
-            "antwoord": "<p>Ja, dat kan. Veel mensen laten de wasverzachter weg, omdat wasparfum de geur al geeft. Probeer wat jij fijn vindt.</p>"
+            "antwoord": "<p>Ja. Veel mensen laten de wasverzachter weg: wasparfum geeft de geur al.</p>"
           }
         },
         "vraag-3": {
           "type": "vraag",
           "settings": {
             "vraag": "Hoe lang blijft mijn was ruiken?",
-            "antwoord": "<p>Meestal een paar dagen, ook in de kast. Hoe lang precies hangt af van de geur, de dosering en de stof.</p>"
+            "antwoord": "<p>Meestal een paar dagen, ook in de kast. Het hangt af van geur, dosering en stof.</p>"
           }
         },
         "vraag-4": {
           "type": "vraag",
           "settings": {
             "vraag": "Is wasparfum geschikt bij een gevoelige huid?",
-            "antwoord": "<p>Dat verschilt per persoon. Bekijk op de productpagina de ingrediënten en allergenen. Twijfel je, begin dan met de proefset en een kleine was.</p>"
+            "antwoord": "<p>Dat verschilt per persoon. Check de ingrediënten, of begin met de proefset.</p>"
           }
         },
         "vraag-5": {
           "type": "vraag",
           "settings": {
             "vraag": "Hoe werkt het abonnement?",
-            "antwoord": "<p>Je kiest zelf hoe vaak je een nieuwe fles krijgt. Pauzeren of opzeggen kan wanneer je wilt, via je account.</p>"
+            "antwoord": "<p>Je kiest hoe vaak. Pauzeren of opzeggen kan altijd.</p>"
           }
         }
       },

@@ -144,7 +144,7 @@
         "type": "text",
         "id": "proefflesje_tekst",
         "label": "Tekst",
-        "default": "Bij elke bestelling krijg je een gratis proefflesje van een andere geur."
+        "default": "Gratis proefflesje bij elke bestelling"
       },
       {
         "type": "header",
