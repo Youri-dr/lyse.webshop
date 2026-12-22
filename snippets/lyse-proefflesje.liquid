@@ -1,28 +1,48 @@
 {% comment %}
-  lyse studio: keuze voor het gratis proefflesje in de winkelmand.
+  lyse studio: keuze voor het gratis proefflesje in de winkelmand, als kleurvlakjes per geurfamilie.
   Slaat de keuze op als winkelmand-attribuut 'Proefflesje' (zichtbaar bij de bestelling in Shopify).
   Parameters: id (uniek per plek)
 {% endcomment %}
 {%- if settings.proefflesje_tonen and cart.item_count > 0 -%}
-  {%- assign huidig = cart.attributes['Proefflesje'] -%}
+  {%- assign huidig = cart.attributes['Proefflesje'] | default: 'Verras me' -%}
   <lyse-proefflesje class="lyse-proefflesje">
-    <p class="lyse-proefflesje__tekst">
-      {% render 'lyse-icoon', naam: 'flesje' %}
-      <span>{{ settings.proefflesje_tekst }}</span>
-    </p>
-    <label class="lyse-label" for="Proefflesje-{{ id }}">Welke familie wil je proberen?</label>
-    <div class="select">
-      <select id="Proefflesje-{{ id }}" class="select__select" name="attributes[Proefflesje]">
-        <option value="Verras me"{% if huidig == blank or huidig == 'Verras me' %} selected{% endif %}>Verras me</option>
-        {%- for i in (1..4) -%}
-          {%- assign key = 'familie_' | append: i | append: '_naam' -%}
-          {%- if settings[key] != blank -%}
-            <option value="{{ settings[key] | escape }}"{% if huidig == settings[key] %} selected{% endif %}>{{ settings[key] }}</option>
+    <fieldset class="lyse-proefflesje__keuze">
+      <legend class="lyse-proefflesje__tekst">
+        {% render 'lyse-icoon', naam: 'flesje' %}
+        <span>{{ settings.proefflesje_tekst }} Welke familie wil je proberen?</span>
+      </legend>
+      <div class="lyse-proefflesje__opties">
+        {%- for i in (0..4) -%}
+          {%- liquid
+            if i == 0
+              assign naam = 'Verras me'
+              assign kleur = 'var(--wit)'
+            else
+              assign key = 'familie_' | append: i
+              assign key_naam = key | append: '_naam'
+              assign key_kleur = key | append: '_kleur'
+              assign naam = settings[key_naam]
+              assign kleur = settings[key_kleur]
+            endif
+          -%}
+          {%- if naam != blank -%}
+            <label class="lyse-proefflesje__optie">
+              <input
+                type="radio"
+                name="Proefflesje-{{ id }}"
+                value="{{ naam | escape }}"
+                {% if huidig == naam %}
+                  checked
+                {% endif %}
+              >
+              <span class="lyse-proefflesje__vlak" style="--familie-kleur: {{ kleur }};">
+                {%- if i == 0 -%}{% render 'lyse-icoon', naam: 'zon' %}{%- endif -%}
+              </span>
+              <span class="lyse-proefflesje__naam">{{ naam }}</span>
+            </label>
           {%- endif -%}
         {%- endfor -%}
-      </select>
-      {{ 'icon-caret.svg' | inline_asset_content }}
-    </div>
+      </div>
+    </fieldset>
   </lyse-proefflesje>
-  <script src="{{ 'lyse-proefflesje.js' | asset_url }}" defer="defer"></script>
 {%- endif -%}

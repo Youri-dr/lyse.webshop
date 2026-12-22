@@ -148,6 +148,132 @@
       },
       {
         "type": "header",
+        "content": "Winkelmand"
+      },
+      {
+        "type": "checkbox",
+        "id": "verzendbalk_tonen",
+        "label": "Toon de balk 'nog € … tot gratis verzending'",
+        "default": true
+      },
+      {
+        "type": "number",
+        "id": "gratis_verzending_vanaf",
+        "label": "Gratis verzending vanaf (€)",
+        "info": "Moet gelijk zijn aan je verzendregel in Instellingen > Verzending en bezorging.",
+        "default": 50
+      },
+      {
+        "type": "checkbox",
+        "id": "winkelmand_proefset_tonen",
+        "label": "Bied de proefset aan in de winkelmand",
+        "default": true
+      },
+      {
+        "type": "product",
+        "id": "winkelmand_proefset",
+        "label": "Proefset",
+        "info": "Leeg = het product met 'proefset' in de URL."
+      },
+      {
+        "type": "checkbox",
+        "id": "winkelmand_upgrade_tonen",
+        "label": "Stel de voordeligste maat voor",
+        "info": "Alleen als een product meerdere maten in ml heeft.",
+        "default": true
+      },
+      {
+        "type": "header",
+        "content": "Verzendmoment"
+      },
+      {
+        "type": "paragraph",
+        "content": "Gebruikt op de productpagina (blok lyse: verzendmoment) en onder de knop Afrekenen. Beloof alleen wat je waarmaakt."
+      },
+      {
+        "type": "checkbox",
+        "id": "verzend_tonen",
+        "label": "Toon het verzendmoment",
+        "info": "Zet uit als je met vakantie bent.",
+        "default": true
+      },
+      {
+        "type": "range",
+        "id": "verzend_tijd",
+        "label": "Uiterste besteltijd",
+        "min": 8,
+        "max": 23,
+        "step": 1,
+        "unit": "u",
+        "default": 20
+      },
+      {
+        "type": "select",
+        "id": "verzend_modus",
+        "label": "Bestellingen van voor die tijd gaan",
+        "options": [
+          {
+            "value": "zelfde_dag",
+            "label": "dezelfde dag op de post"
+          },
+          {
+            "value": "volgende_dag",
+            "label": "de volgende verzenddag op de post"
+          }
+        ],
+        "default": "volgende_dag"
+      },
+      {
+        "type": "checkbox",
+        "id": "verzend_ma",
+        "label": "Verzenden op maandag",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "verzend_di",
+        "label": "Verzenden op dinsdag",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "verzend_wo",
+        "label": "Verzenden op woensdag",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "verzend_do",
+        "label": "Verzenden op donderdag",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "verzend_vr",
+        "label": "Verzenden op vrijdag",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "verzend_za",
+        "label": "Verzenden op zaterdag",
+        "default": false
+      },
+      {
+        "type": "checkbox",
+        "id": "verzend_zo",
+        "label": "Verzenden op zondag",
+        "default": false
+      },
+      {
+        "type": "checkbox",
+        "id": "verzend_aftellen",
+        "label": "Toon resterende tijd",
+        "info": "Alleen in de laatste 6 uur voor de besteltijd.",
+        "default": true
+      },
+      {
+        "type": "header",
         "content": "Rekenhulp"
       },
       {

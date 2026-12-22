@@ -19,6 +19,7 @@
   }
 </style>
 
+<script src="{{ 'lyse-winkelmand.js' | asset_url }}" defer="defer"></script>
 <cart-drawer class="drawer{% if cart == empty %} is-empty{% endif %}">
   <div id="CartDrawer" class="cart-drawer">
     <div id="CartDrawer-Overlay" class="cart-drawer__overlay"></div>
@@ -45,8 +46,9 @@
                 </span>
               </button>
               <a href="{{ routes.all_products_collection_url }}" class="button">
-                {{ 'general.continue_shopping' | t }}
+                Kies je geur
               </a>
+              <p class="lyse-klein lyse-leeg-hulp">Twijfel je? Doe de <a href="{{ routes.root_url }}#geurquiz" class="link">geurquiz</a> of begin met de proefset.</p>
 
               {%- if shop.customer_accounts_enabled and customer == null -%}
                 <p class="cart__login-title h3">{{ 'sections.cart.login.title' | t }}</p>
@@ -76,6 +78,7 @@
           </span>
         </button>
       </div>
+      {% render 'lyse-verzendbalk' %}
       <cart-drawer-items
         view-event-payload="{{ cart | standard_event_data: 'view', context: 'dialog' | escape }}"
         view-event-trigger="manual"
@@ -486,6 +489,10 @@
           </div>
           <div id="CartDrawer-CartErrors" role="alert"></div>
         </form>
+        <div class="lyse-winkelmand-extra">
+          {% render 'lyse-aanvulling' %}
+          {% render 'lyse-proefflesje', id: 'drawer' %}
+        </div>
       </cart-drawer-items>
       <div class="drawer__footer">
         {%- if settings.show_cart_note -%}
@@ -508,7 +515,6 @@
           </details>
         {%- endif -%}
 
-        {% render 'lyse-proefflesje', id: 'drawer' %}
 
         <!-- Start blocks -->
         <!-- Subtotals -->
@@ -589,6 +595,9 @@
           >
             {{ 'sections.cart.checkout' | t }}
           </button>
+          {%- if cart != empty -%}
+            {% render 'lyse-verzendmoment', klasse: 'lyse-verzend--winkelmand' %}
+          {%- endif -%}
         </div>
       </div>
     </div>

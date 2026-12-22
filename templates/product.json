@@ -117,18 +117,7 @@
         },
         "verzend": {
           "type": "lyse_verzend",
-          "settings": {
-            "tijd": 20,
-            "modus": "volgende_dag",
-            "ma": true,
-            "di": true,
-            "wo": true,
-            "do": true,
-            "vr": true,
-            "za": false,
-            "zo": false,
-            "aftellen": true
-          }
+          "settings": {}
         }
       },
       "block_order": [

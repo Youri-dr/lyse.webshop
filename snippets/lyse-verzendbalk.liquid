@@ -1,0 +1,24 @@
+{% comment %}
+  lyse studio: balk 'nog € … tot gratis verzending' in de winkelmand.
+  Drempel uit Thema-instellingen > lyse studio > Winkelmand. Moet gelijk zijn aan de verzendregel in Shopify.
+{% endcomment %}
+{%- if settings.verzendbalk_tonen and cart.item_count > 0 and settings.gratis_verzending_vanaf > 0 -%}
+  {%- liquid
+    assign drempel = settings.gratis_verzending_vanaf | times: 100
+    assign rest = drempel | minus: cart.total_price
+    assign voortgang = cart.total_price | times: 100 | divided_by: drempel | at_most: 100
+  -%}
+  <div class="lyse-verzendbalk{% if rest <= 0 %} lyse-verzendbalk--gehaald{% endif %}">
+    <p class="lyse-verzendbalk__tekst">
+      {%- if rest > 0 -%}
+        Nog <span class="lyse-verzendbalk__bedrag">{{ rest | money }}</span> tot gratis verzending
+      {%- else -%}
+        {% render 'lyse-icoon', naam: 'pakket' %}
+        <span>Je bestelling wordt gratis verzonden</span>
+      {%- endif -%}
+    </p>
+    <div class="lyse-verzendbalk__baan" aria-hidden="true">
+      <span class="lyse-verzendbalk__vulling" style="width: {{ voortgang }}%;"></span>
+    </div>
+  </div>
+{%- endif -%}

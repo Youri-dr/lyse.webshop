@@ -1,0 +1,113 @@
+{% comment %}
+  lyse studio: aanvullingen in de winkelmand, met één klik toe te voegen.
+  - de voordeligste maat in plaats van de huidige (alleen bij meerdere maten in ml)
+  - de proefset, als die nog niet in de mand zit
+  Instellingen: Thema-instellingen > lyse studio > Winkelmand.
+{% endcomment %}
+{%- if cart.item_count > 0 -%}
+  {%- liquid
+    assign proefset = blank
+    if settings.winkelmand_proefset_tonen
+      assign proefset = settings.winkelmand_proefset
+      if proefset == blank
+        for p in collections.all.products limit: 50
+          if p.handle contains 'proefset'
+            assign proefset = p
+            break
+          endif
+        endfor
+      endif
+      if proefset != blank
+        for item in cart.items
+          if item.product_id == proefset.id
+            assign proefset = blank
+            break
+          endif
+        endfor
+      endif
+      if proefset != blank and proefset.available == false
+        assign proefset = blank
+      endif
+    endif
+
+    assign drempel = settings.gratis_verzending_vanaf | times: 100
+    assign rest = drempel | minus: cart.total_price
+  -%}
+
+  {%- capture upgrades -%}
+    {%- if settings.winkelmand_upgrade_tonen -%}
+      {%- for item in cart.items -%}
+        {%- capture v -%}{% render 'lyse-voordeel', product: item.product, vergelijk: item.variant %}{%- endcapture -%}
+        {%- assign v = v | strip -%}
+        {%- if v != blank -%}
+          {%- liquid
+            assign delen = v | split: '|'
+            assign beste_id = delen[2] | plus: 0
+            assign beste = item.product.variants | where: 'id', beste_id | first
+          -%}
+          {%- if beste and beste.available and beste.id != item.variant.id -%}
+            <li class="lyse-aanvulling__item">
+              <div class="lyse-aanvulling__tekst">
+                <p class="lyse-aanvulling__kop">Neem {{ delen[0] }} {{ item.product.title }}</p>
+                <p class="lyse-klein">Bespaar {{ delen[1] }}% per was · {{ beste.price | times: item.quantity | money }} in plaats van {{ item.final_line_price | money }}</p>
+              </div>
+              <lyse-winkelmand-actie>
+                <button
+                  type="button"
+                  class="button button--secondary lyse-aanvulling__knop"
+                  data-verwijder="{{ item.key }}"
+                  data-toevoegen="{{ beste.id }}"
+                  data-aantal="{{ item.quantity }}"
+                  aria-label="Wissel {{ item.product.title | escape }} naar {{ delen[0] }}"
+                >
+                  Wissel
+                </button>
+              </lyse-winkelmand-actie>
+            </li>
+          {%- endif -%}
+        {%- endif -%}
+      {%- endfor -%}
+    {%- endif -%}
+  {%- endcapture -%}
+
+  {%- if proefset != blank or upgrades != blank -%}
+    <div class="lyse-aanvulling">
+      <p class="lyse-label">Maak het compleet</p>
+      <ul class="lyse-aanvulling__lijst" role="list">
+        {{ upgrades }}
+        {%- if proefset != blank -%}
+          <li class="lyse-aanvulling__item">
+            <div class="lyse-aanvulling__beeld" aria-hidden="true">
+              {%- if proefset.featured_media -%}
+                {{ proefset.featured_media | image_url: width: 160 | image_tag: loading: 'lazy', widths: '80, 160', sizes: '64px', alt: '' }}
+              {%- else -%}
+                {% render 'lyse-icoon', naam: 'flesje' %}
+              {%- endif -%}
+            </div>
+            <div class="lyse-aanvulling__tekst">
+              <p class="lyse-aanvulling__kop">{{ proefset.title }} · {{ proefset.price | money }}</p>
+              <p class="lyse-klein">
+                {%- if settings.verzendbalk_tonen and rest > 0 and proefset.price >= rest -%}
+                  Vier geuren om thuis te ruiken. Daarmee verzenden we je bestelling gratis.
+                {%- else -%}
+                  Vier geuren om thuis te ruiken, voor je volgende fles.
+                {%- endif -%}
+              </p>
+            </div>
+            <lyse-winkelmand-actie>
+              <button
+                type="button"
+                class="button button--secondary lyse-aanvulling__knop"
+                data-toevoegen="{{ proefset.selected_or_first_available_variant.id }}"
+                data-aantal="1"
+                aria-label="Voeg {{ proefset.title | escape }} toe"
+              >
+                Voeg toe
+              </button>
+            </lyse-winkelmand-actie>
+          </li>
+        {%- endif -%}
+      </ul>
+    </div>
+  {%- endif -%}
+{%- endif -%}

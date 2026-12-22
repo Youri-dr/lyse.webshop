@@ -1,43 +1,46 @@
 {% comment %}
-  Productblok: wanneer gaat je pakket op de post.
-  Rekent in Nederlandse tijd met de besteltijd en verzenddagen uit de editor.
+  Wanneer gaat je pakket op de post. Rekent in Nederlandse tijd met de besteltijd en verzenddagen
+  uit Thema-instellingen > lyse studio > Verzendmoment.
   Zonder JavaScript blijft het blok verborgen, zodat er nooit een verkeerde belofte staat.
-  Parameters: block
+  Parameters: block (optioneel, voor de editor), klasse (optioneel)
 {% endcomment %}
 {%- liquid
   assign dagen = ''
-  if block.settings.zo
+  if settings.verzend_zo
     assign dagen = dagen | append: '0,'
   endif
-  if block.settings.ma
+  if settings.verzend_ma
     assign dagen = dagen | append: '1,'
   endif
-  if block.settings.di
+  if settings.verzend_di
     assign dagen = dagen | append: '2,'
   endif
-  if block.settings.wo
+  if settings.verzend_wo
     assign dagen = dagen | append: '3,'
   endif
-  if block.settings.do
+  if settings.verzend_do
     assign dagen = dagen | append: '4,'
   endif
-  if block.settings.vr
+  if settings.verzend_vr
     assign dagen = dagen | append: '5,'
   endif
-  if block.settings.za
+  if settings.verzend_za
     assign dagen = dagen | append: '6,'
   endif
+  unless settings.verzend_tonen
+    assign dagen = ''
+  endunless
 -%}
 {%- if dagen != blank -%}
   <p
-    class="lyse-verzend"
+    class="lyse-verzend {{ klasse }}"
     data-lyse-verzend
-    data-tijd="{{ block.settings.tijd }}"
-    data-modus="{{ block.settings.modus }}"
+    data-tijd="{{ settings.verzend_tijd }}"
+    data-modus="{{ settings.verzend_modus }}"
     data-dagen="{{ dagen }}"
-    data-aftellen="{{ block.settings.aftellen }}"
+    data-aftellen="{{ settings.verzend_aftellen }}"
     hidden
-    {{ block.shopify_attributes }}
+    {% if block %}{{ block.shopify_attributes }}{% endif %}
   >
     {% render 'lyse-icoon', naam: 'pakket' %}
     <span class="lyse-verzend__tekst"></span>
@@ -96,6 +99,10 @@
       };
       window.lyseVerzend();
       setInterval(window.lyseVerzend, 60000);
+      /* De winkelmand ververst zijn HTML zonder scripts opnieuw te draaien: vul nieuwe blokken direct in */
+      new MutationObserver(function () {
+        if (document.querySelector('[data-lyse-verzend][hidden]')) window.lyseVerzend();
+      }).observe(document.body, { childList: true, subtree: true });
     })();
   </script>
 {%- endif -%}
