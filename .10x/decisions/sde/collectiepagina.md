@@ -5,5 +5,5 @@
 - Op aanraakschermen staan de geurtonen vast onder de sfeerzin (`tonen_vast` op de productkaart), want hoveren kan daar niet.
 - Proefset (tag `proefset`) staat niet meer tussen de geuren. Het proefsetblok eronder had geen product gekoppeld en toonde dus geen knop; nu gekoppeld.
 - Homepage ("Kies je geur") toont nu ook 500 ml, gelijk aan collectie, quiz en productpagina.
-- Geen zandvlak op de collectiepagina, koopknop in lavendel-diep, fles 20% groter in beeld.
+- Homepage en collectiepagina delen de kaartstijl (`.lyse-geuren`): geen zandvlak, koopknop in lavendel-diep, fles 20% groter in beeld.
 - Kleur per geurfamilie achter de fles: bewust nog niet (keuze Youri).
