@@ -76,6 +76,7 @@ Favicon-SVG (dikkere lijnen voor 16–64 px):
 | `lavendel-zacht` | `#E6E0F3` | meldingen, badges |
 
 - **Verdeling:** ±70% gebroken wit (met zand voor kaarten), ±20% antraciet (tekst en donkere vlakken zoals proefset en footer), ±10% lavendel (knoppen en accenten).
+- **Kleurritme van blokken:** de achtergrond verandert alleen als het onderwerp verandert. Verwante blokken delen wit of ivoor, met halve tussenruimte. Lavendel voor het keuzeblok (quiz), donker voor de proefset. Staat de proefset direct boven de donkere footer, dan lavendel. Zand alleen voor kaarten, niet als achtergrond van een blok.
 - **Contrast:** `lavendel` op ivoor is 3,1:1. Alleen voor het beeldmerk, iconen en tekst vanaf 24 px. Knoppen en links in `lavendel-diep` (5,8:1) met ivoor tekst.
 
 ### Typografie

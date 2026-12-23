@@ -228,7 +228,7 @@
       "settings": {
         "label": "Ervaringen",
         "kop": "Wat anderen ruiken",
-        "color_scheme": "scheme-6"
+        "color_scheme": "scheme-1"
       }
     },
     "proefset": {
@@ -324,7 +324,7 @@
         "label": "Zo werkt het",
         "kop": "Hoe gebruik je wasparfum?",
         "verhouding": "9 / 16",
-        "color_scheme": "scheme-1"
+        "color_scheme": "scheme-6"
       }
     },
     "rekenhulp": {
@@ -390,7 +390,7 @@
         "label": "Vragen",
         "kop": "Veelgestelde vragen",
         "structuurdata": true,
-        "color_scheme": "scheme-2"
+        "color_scheme": "scheme-6"
       }
     },
     "geuren": {

@@ -196,7 +196,7 @@
       "settings": {
         "label": "Ervaringen",
         "kop": "Wat anderen ruiken",
-        "color_scheme": "scheme-3"
+        "color_scheme": "scheme-6"
       }
     },
     "gebruik": {
@@ -255,7 +255,7 @@
         "tekst": "<p>Vier flesjes, vier families. Ruik eerst, kies daarna.</p>",
         "korting_tekst": "Met korting op je eerste grote fles.",
         "direct_in_winkelmand": true,
-        "color_scheme": "scheme-1"
+        "color_scheme": "scheme-3"
       }
     },
     "faq": {
@@ -338,7 +338,7 @@
         "show_secondary_image": false,
         "show_vendor": false,
         "show_rating": false,
-        "padding_top": 36,
+        "padding_top": 0,
         "padding_bottom": 28
       }
     }
