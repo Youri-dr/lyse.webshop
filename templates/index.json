@@ -46,7 +46,11 @@
             "optie_4_label": "Warm",
             "optie_4_uitleg": "Een wollen deken in de avond",
             "optie_4_tag": "familie:haard",
-            "optie_4_icoon": "vuur"
+            "optie_4_icoon": "vuur",
+            "optie_1_kleur": "#E6E0F3",
+            "optie_2_kleur": "#EFE3E1",
+            "optie_3_kleur": "#DFE2D3",
+            "optie_4_kleur": "#EAE0CF"
           }
         },
         "vraag-2": {
@@ -68,7 +72,9 @@
             "optie_4_label": "",
             "optie_4_uitleg": "",
             "optie_4_tag": "",
-            "optie_4_icoon": "geen"
+            "optie_4_icoon": "geen",
+            "optie_1_kleur": "#F4EEE3",
+            "optie_2_kleur": "#E6E0F3"
           }
         },
         "vraag-3": {
@@ -90,7 +96,10 @@
             "optie_4_label": "",
             "optie_4_uitleg": "",
             "optie_4_tag": "",
-            "optie_4_icoon": "geen"
+            "optie_4_icoon": "geen",
+            "optie_1_kleur": "#F4EEE3",
+            "optie_2_kleur": "#E6E0F3",
+            "optie_3_kleur": "#EAE0CF"
           }
         }
       },

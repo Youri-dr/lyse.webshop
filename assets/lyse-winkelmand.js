@@ -29,6 +29,9 @@
         connectedCallback() {
           this.addEventListener('change', (e) => {
             if (e.target.type !== 'radio') return;
+            /* Niet doorgeven aan <cart-items>: Dawn ziet elke 'change' als een aantal-wijziging
+               en toont dan 'alleen toevoegen in stappen van'. */
+            e.stopPropagation();
             post('cart/update.js', { attributes: { Proefflesje: e.target.value } }).catch(() => {});
           });
         }
