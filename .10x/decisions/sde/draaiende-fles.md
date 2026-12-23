@@ -12,3 +12,4 @@
 - De draaivideo staat niet meer als los beeld met speler in de galerij, de miniaturen of de vergroting. Hij ligt over de eerste foto en draait één keer bij hoveren.
 - Voorwaarde: het eerste beeld van het product is een foto. Die foto hoort gelijk te zijn aan het eerste beeld van de video, anders verspringt de fles.
 - Op aanraakschermen draait de eerste foto één keer vanzelf, zodra hij in beeld is. Productkaarten staan daar stil.
+- Desktop: de foto schaalt mee met de schermhoogte (30 tot 52rem), miniaturen zijn 64 px en nootbeelden lager, zodat "Wat je ruikt" zonder scrollen in beeld staat vanaf ongeveer 780 px vensterhoogte.

@@ -2104,3 +2104,25 @@ cart-remove-button .button { color: var(--inkt-zacht); }
 @media screen and (max-width: 749px) {
   .lyse-collectie__kop { margin-bottom: var(--ruimte-3); }
 }
+
+/* ---------- Productpagina op desktop: foto schaalt mee met de schermhoogte, zodat de geurtonen direct in beeld staan ---------- */
+@media screen and (min-width: 990px) {
+  .lyse-product--geur {
+    /* 40rem = header, aankondiging en geurtonen; met miniaturen 8rem extra */
+    --lyse-foto: clamp(30rem, calc(100vh - 40rem), 52rem);
+  }
+  .lyse-product--geur:has(.thumbnail-slider) { --lyse-foto: clamp(30rem, calc(100vh - 48rem), 52rem); }
+
+  .lyse-product--geur .product__media-wrapper .product-media-container { width: min(var(--lyse-foto), 100%); margin-inline: auto; }
+  /* Alleen de fles met draaivideo heeft ruime marge: inzoomen houdt hem goed zichtbaar */
+  .lyse-product--geur .product-media-container .product__media { overflow: hidden; }
+  .lyse-product--geur .product-media-container .lyse-draai { transform: scale(1.18); }
+
+  .lyse-product--geur .thumbnail-slider { margin-top: var(--ruimte-2); }
+  .lyse-product--geur .thumbnail-slider .thumbnail-list.slider--tablet-up { justify-content: center; padding: 0.4rem; }
+  .lyse-product--geur .thumbnail-list.slider--tablet-up .thumbnail-list__item.slider__slide { width: 6.4rem; }
+
+  .lyse-product--geur .lyse-geurprofiel { margin-top: var(--ruimte-3); }
+  .lyse-product--geur .lyse-geurprofiel .lyse-kop-2 { margin-bottom: 1.2rem; }
+  .lyse-product--geur .lyse-noot__beeld { aspect-ratio: auto; height: clamp(9rem, 14vh, 14rem); }
+}
