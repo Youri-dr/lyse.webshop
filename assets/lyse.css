@@ -1926,6 +1926,9 @@ cart-remove-button .button { color: var(--inkt-zacht); }
 .product-form__input--pill input:checked + label .lyse-wasbeurten { color: var(--ivoor); }
 
 /* ---------- Productpagina: wat je ruikt (onder de foto) ---------- */
+/* De galerij plakt niet mee bij het scrollen: anders schuift de foto over de geurnoten */
+.lyse-product--geur media-gallery.product__column-sticky { position: static; }
+
 .lyse-geurprofiel { margin-top: var(--ruimte-5); }
 .lyse-geurprofiel .lyse-kop-2 { margin: 0 0 var(--ruimte-3); }
 
