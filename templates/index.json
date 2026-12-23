@@ -59,6 +59,7 @@
         },
         "vraag_j4FUTb": {
           "type": "vraag",
+          "disabled": true,
           "settings": {
             "vraag": "Waar word je blij van?",
             "optie_1_label": "",
