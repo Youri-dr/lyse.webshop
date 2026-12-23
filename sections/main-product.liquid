@@ -72,21 +72,14 @@
     >
   {%- endif -%}
 
-  {%- liquid
-    assign heeft_video_kolom = false
-    for block in section.blocks
-      if block.type == 'lyse_video'
-        if block.settings.video != blank or request.design_mode
-          assign heeft_video_kolom = true
-          break
-        endif
-      endif
-    endfor
-  -%}
+  {%- capture geurprofiel -%}
+    {% render 'lyse-geurprofiel', blocks: section.blocks, instellingen: section.settings, product: product %}
+  {%- endcapture -%}
+  {%- assign geurprofiel = geurprofiel | strip -%}
   {% assign variant_images = product.images | where: 'attached_to_variant?', true | map: 'src' %}
   <product-component view-event-payload="{{ product | standard_event_data: 'view', context: 'page' | escape }}">
     <div class="page-width">
-      <div class="product{% if heeft_video_kolom %} lyse-product--videos{% endif %} product--{{ section.settings.media_size }} product--{{ section.settings.media_position }} product--{{ section.settings.gallery_layout }} product--mobile-{{ section.settings.mobile_thumbnails }} grid grid--1-col grid--2-col-tablet">
+      <div class="product{% if geurprofiel != blank %} lyse-product--geur{% endif %} product--{{ section.settings.media_size }} product--{{ section.settings.media_position }} product--{{ section.settings.gallery_layout }} product--mobile-{{ section.settings.mobile_thumbnails }} grid grid--1-col grid--2-col-tablet">
         <div class="grid__item product__media-wrapper">
           {%- if product.media.size > 0 -%}
             {% render 'product-media-gallery', variant_images: variant_images %}
@@ -96,15 +89,8 @@
               {% render 'lyse-icoon', naam: 'flesje' %}
             </div>
           {%- endif -%}
-          {%- comment -%} lyse: video's onder de foto (desktop); op mobiel onder de koopknop via CSS-volgorde {%- endcomment -%}
-          {%- if heeft_video_kolom -%}
-            <div class="lyse-productvideos">
-              {%- if section.settings.lyse_videos_kop != blank -%}
-                <p class="lyse-label lyse-productvideos__kop">{{ section.settings.lyse_videos_kop }}</p>
-              {%- endif -%}
-              {% render 'lyse-video-rij', blocks: section.blocks, type: 'lyse_video', verhouding: section.settings.lyse_videos_verhouding, naam: section.settings.lyse_videos_kop %}
-            </div>
-          {%- endif -%}
+          {%- comment -%} lyse: geurnoten onder de foto (desktop); op mobiel onder de koopknop via CSS-volgorde {%- endcomment -%}
+          {{ geurprofiel }}
         </div>
         <div class="product__info-wrapper grid__item{% if settings.page_width > 1400 and section.settings.media_size == "small" %} product__info-wrapper--extra-padding{% endif %}{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}">
           <section
@@ -800,24 +786,31 @@
       "type": "@app"
     },
     {
-      "type": "lyse_video",
-      "name": "lyse: video",
-      "limit": 12,
+      "type": "lyse_noot",
+      "name": "lyse: geurnoot",
+      "limit": 30,
       "settings": [
         {
           "type": "paragraph",
-          "content": "Komt onder de productfoto (op mobiel onder de koopknop). Positie in deze lijst maakt niet uit."
+          "content": "Komt onder de productfoto (op mobiel onder de koopknop), bij producten met deze tag. Bijvoorbeeld noot:pioenroos. Kies er 3 tot 5 per product."
         },
+        { "type": "text", "id": "naam", "label": "Naam", "default": "Pioenroos" },
+        { "type": "text", "id": "tag", "label": "Tag (zonder 'noot:')", "default": "pioenroos", "info": "Kleine letters, zonder spaties." },
+        { "type": "text", "id": "woorden", "label": "Zo ruikt het", "default": "Zacht en bloemig" },
+        { "type": "image_picker", "id": "beeld", "label": "Beeld", "info": "Vierkant, bijv. 1024 × 1024. Leeg = lijnicoon." },
         {
-          "type": "video",
-          "id": "video",
-          "label": "Video",
-          "info": "Kort (5 tot 15 seconden), zonder geluid. Wordt stil afgespeeld."
-        },
-        {
-          "type": "text",
-          "id": "bijschrift",
-          "label": "Bijschrift (optioneel)"
+          "type": "select",
+          "id": "icoon",
+          "label": "Icoon zonder beeld",
+          "options": [
+            { "value": "bloem", "label": "Bloem" },
+            { "value": "blad", "label": "Blad" },
+            { "value": "druppel", "label": "Druppel" },
+            { "value": "vuur", "label": "Vuur" },
+            { "value": "zon", "label": "Zon" },
+            { "value": "lakens", "label": "Lakens" }
+          ],
+          "default": "bloem"
         }
       ]
     },
@@ -2718,31 +2711,24 @@
       "label": "t:sections.main-product.settings.hide_variants.label"
     },
     {
-      "type": "header",
-      "content": "lyse: video's onder de foto"
-    },
-    {
-      "type": "text",
-      "id": "lyse_videos_kop",
-      "label": "Kop boven de video's",
-      "default": "Zo gebruiken anderen het"
-    },
-    {
-      "type": "select",
-      "id": "lyse_videos_verhouding",
-      "label": "Vorm van de video's",
-      "options": [
-        { "value": "9 / 16", "label": "Staand (9:16, zoals Reels)" },
-        { "value": "4 / 5", "label": "Iets staand (4:5)" },
-        { "value": "1 / 1", "label": "Vierkant (1:1)" }
-      ],
-      "default": "9 / 16"
-    },
-    {
       "type": "checkbox",
       "id": "enable_video_looping",
       "default": false,
       "label": "t:sections.main-product.settings.enable_video_looping.label"
+    },
+    {
+      "type": "header",
+      "content": "lyse: wat je ruikt"
+    },
+    { "type": "text", "id": "lyse_geur_kop", "label": "Kop", "default": "Wat je ruikt" },
+    { "type": "text", "id": "lyse_geur_linnen", "label": "Past bij: tekst voor gebruik:linnen", "default": "Bed- en badlinnen" },
+    { "type": "text", "id": "lyse_geur_kleding", "label": "Past bij: tekst voor gebruik:kleding", "default": "Kleding" },
+    {
+      "type": "checkbox",
+      "id": "lyse_geur_voorbeeld",
+      "label": "Dit zijn voorbeeldgeuren",
+      "info": "Toont een regel onder de noten. Zet uit zodra de echte geuren erin staan.",
+      "default": true
     },
     {
       "type": "header",

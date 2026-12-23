@@ -87,30 +87,6 @@
             "color_scheme": "scheme-1"
           }
         },
-        "video-1": {
-          "type": "lyse_video",
-          "settings": {
-            "bijschrift": ""
-          }
-        },
-        "video-2": {
-          "type": "lyse_video",
-          "settings": {
-            "bijschrift": ""
-          }
-        },
-        "video-3": {
-          "type": "lyse_video",
-          "settings": {
-            "bijschrift": ""
-          }
-        },
-        "video-4": {
-          "type": "lyse_video",
-          "settings": {
-            "bijschrift": ""
-          }
-        },
         "verzend": {
           "type": "lyse_verzend",
           "settings": {}
@@ -121,6 +97,114 @@
             "voordeel_1": "Dagen later nog fris, ook in de kast",
             "voordeel_2": "Voor beddengoed, handdoeken en kleding",
             "voordeel_3": "Gewoon naast je eigen wasmiddel"
+          }
+        },
+        "noot-katoen": {
+          "type": "lyse_noot",
+          "settings": {
+            "naam": "Schone katoen",
+            "tag": "katoen",
+            "woorden": "Fris en luchtig",
+            "icoon": "lakens"
+          }
+        },
+        "noot-citroen": {
+          "type": "lyse_noot",
+          "settings": {
+            "naam": "Citroenschil",
+            "tag": "citroen",
+            "woorden": "Helder en sprankelend",
+            "icoon": "zon"
+          }
+        },
+        "noot-witte-thee": {
+          "type": "lyse_noot",
+          "settings": {
+            "naam": "Witte thee",
+            "tag": "witte-thee",
+            "woorden": "Zacht en stil",
+            "icoon": "druppel"
+          }
+        },
+        "noot-pioenroos": {
+          "type": "lyse_noot",
+          "settings": {
+            "naam": "Pioenroos",
+            "tag": "pioenroos",
+            "woorden": "Zacht en bloemig",
+            "icoon": "bloem"
+          }
+        },
+        "noot-framboos": {
+          "type": "lyse_noot",
+          "settings": {
+            "naam": "Framboos",
+            "tag": "framboos",
+            "woorden": "Zoet en speels",
+            "icoon": "druppel"
+          }
+        },
+        "noot-witte-roos": {
+          "type": "lyse_noot",
+          "settings": {
+            "naam": "Witte roos",
+            "tag": "witte-roos",
+            "woorden": "Licht en poederig",
+            "icoon": "bloem"
+          }
+        },
+        "noot-dennennaald": {
+          "type": "lyse_noot",
+          "settings": {
+            "naam": "Dennennaald",
+            "tag": "dennennaald",
+            "woorden": "Groen en kruidig",
+            "icoon": "blad"
+          }
+        },
+        "noot-mos": {
+          "type": "lyse_noot",
+          "settings": {
+            "naam": "Mos",
+            "tag": "mos",
+            "woorden": "Aards en vochtig",
+            "icoon": "blad"
+          }
+        },
+        "noot-eucalyptus": {
+          "type": "lyse_noot",
+          "settings": {
+            "naam": "Eucalyptus",
+            "tag": "eucalyptus",
+            "woorden": "Koel en helder",
+            "icoon": "blad"
+          }
+        },
+        "noot-cederhout": {
+          "type": "lyse_noot",
+          "settings": {
+            "naam": "Cederhout",
+            "tag": "cederhout",
+            "woorden": "Droog en houtig",
+            "icoon": "vuur"
+          }
+        },
+        "noot-vanille": {
+          "type": "lyse_noot",
+          "settings": {
+            "naam": "Vanille",
+            "tag": "vanille",
+            "woorden": "Romig en warm",
+            "icoon": "bloem"
+          }
+        },
+        "noot-amber": {
+          "type": "lyse_noot",
+          "settings": {
+            "naam": "Amber",
+            "tag": "amber",
+            "woorden": "Diep en zacht",
+            "icoon": "zon"
           }
         }
       },
@@ -137,10 +221,18 @@
         "vertrouwen",
         "details",
         "koopbalk",
-        "video-1",
-        "video-2",
-        "video-3",
-        "video-4"
+        "noot-katoen",
+        "noot-citroen",
+        "noot-witte-thee",
+        "noot-pioenroos",
+        "noot-framboos",
+        "noot-witte-roos",
+        "noot-dennennaald",
+        "noot-mos",
+        "noot-eucalyptus",
+        "noot-cederhout",
+        "noot-vanille",
+        "noot-amber"
       ],
       "settings": {
         "enable_sticky_info": true,
@@ -153,11 +245,13 @@
         "media_position": "left",
         "image_zoom": "lightbox",
         "hide_variants": true,
-        "lyse_videos_kop": "Zo gebruiken anderen het",
-        "lyse_videos_verhouding": "9 / 16",
         "enable_video_looping": false,
         "padding_top": 24,
-        "padding_bottom": 40
+        "padding_bottom": 40,
+        "lyse_geur_kop": "Wat je ruikt",
+        "lyse_geur_linnen": "Bed- en badlinnen",
+        "lyse_geur_kleding": "Kleding",
+        "lyse_geur_voorbeeld": true
       }
     },
     "testimonials": {
@@ -351,146 +445,52 @@
         "padding_bottom": 28
       }
     },
-    "geurprofiel": {
-      "type": "lyse-geurprofiel",
+    "videos": {
+      "type": "lyse-video-carrousel",
       "blocks": {
-        "noot-katoen": {
-          "type": "noot",
+        "video-1": {
+          "type": "video",
           "settings": {
-            "naam": "Schone katoen",
-            "tag": "katoen",
-            "woorden": "Fris en luchtig",
-            "icoon": "lakens"
+            "bijschrift": ""
           }
         },
-        "noot-citroen": {
-          "type": "noot",
+        "video-2": {
+          "type": "video",
           "settings": {
-            "naam": "Citroenschil",
-            "tag": "citroen",
-            "woorden": "Helder en sprankelend",
-            "icoon": "zon"
+            "bijschrift": ""
           }
         },
-        "noot-witte-thee": {
-          "type": "noot",
+        "video-3": {
+          "type": "video",
           "settings": {
-            "naam": "Witte thee",
-            "tag": "witte-thee",
-            "woorden": "Zacht en stil",
-            "icoon": "druppel"
+            "bijschrift": ""
           }
         },
-        "noot-pioenroos": {
-          "type": "noot",
+        "video-4": {
+          "type": "video",
           "settings": {
-            "naam": "Pioenroos",
-            "tag": "pioenroos",
-            "woorden": "Zacht en bloemig",
-            "icoon": "bloem"
-          }
-        },
-        "noot-framboos": {
-          "type": "noot",
-          "settings": {
-            "naam": "Framboos",
-            "tag": "framboos",
-            "woorden": "Zoet en speels",
-            "icoon": "druppel"
-          }
-        },
-        "noot-witte-roos": {
-          "type": "noot",
-          "settings": {
-            "naam": "Witte roos",
-            "tag": "witte-roos",
-            "woorden": "Licht en poederig",
-            "icoon": "bloem"
-          }
-        },
-        "noot-dennennaald": {
-          "type": "noot",
-          "settings": {
-            "naam": "Dennennaald",
-            "tag": "dennennaald",
-            "woorden": "Groen en kruidig",
-            "icoon": "blad"
-          }
-        },
-        "noot-mos": {
-          "type": "noot",
-          "settings": {
-            "naam": "Mos",
-            "tag": "mos",
-            "woorden": "Aards en vochtig",
-            "icoon": "blad"
-          }
-        },
-        "noot-eucalyptus": {
-          "type": "noot",
-          "settings": {
-            "naam": "Eucalyptus",
-            "tag": "eucalyptus",
-            "woorden": "Koel en helder",
-            "icoon": "blad"
-          }
-        },
-        "noot-cederhout": {
-          "type": "noot",
-          "settings": {
-            "naam": "Cederhout",
-            "tag": "cederhout",
-            "woorden": "Droog en houtig",
-            "icoon": "vuur"
-          }
-        },
-        "noot-vanille": {
-          "type": "noot",
-          "settings": {
-            "naam": "Vanille",
-            "tag": "vanille",
-            "woorden": "Romig en warm",
-            "icoon": "bloem"
-          }
-        },
-        "noot-amber": {
-          "type": "noot",
-          "settings": {
-            "naam": "Amber",
-            "tag": "amber",
-            "woorden": "Diep en zacht",
-            "icoon": "zon"
+            "bijschrift": ""
           }
         }
       },
       "block_order": [
-        "noot-katoen",
-        "noot-citroen",
-        "noot-witte-thee",
-        "noot-pioenroos",
-        "noot-framboos",
-        "noot-witte-roos",
-        "noot-dennennaald",
-        "noot-mos",
-        "noot-eucalyptus",
-        "noot-cederhout",
-        "noot-vanille",
-        "noot-amber"
+        "video-1",
+        "video-2",
+        "video-3",
+        "video-4"
       ],
       "settings": {
-        "label": "De geur",
-        "kop": "Wat je ruikt",
-        "toon_sfeer": false,
-        "gebruik_linnen": "Bed- en badlinnen",
-        "gebruik_kleding": "Kleding",
-        "voorbeeld": true,
-        "color_scheme": "scheme-1"
+        "label": "In gebruik",
+        "kop": "Zo gebruiken anderen het",
+        "tekst": "",
+        "verhouding": "9 / 16",
+        "color_scheme": "scheme-6"
       }
     }
   },
   "order": [
     "main",
-    "geurprofiel",
+    "videos",
     "testimonials",
     "gebruik",
     "reviews",
