@@ -105,6 +105,7 @@
             "naam": "Schone katoen",
             "tag": "katoen",
             "woorden": "Fris en luchtig",
+            "beeld": "shopify://shop_images/01_schone_katoen.png",
             "icoon": "lakens"
           }
         },
@@ -114,6 +115,7 @@
             "naam": "Citroenschil",
             "tag": "citroen",
             "woorden": "Helder en sprankelend",
+            "beeld": "shopify://shop_images/02_citroenschil.png",
             "icoon": "zon"
           }
         },
@@ -123,6 +125,7 @@
             "naam": "Witte thee",
             "tag": "witte-thee",
             "woorden": "Zacht en stil",
+            "beeld": "shopify://shop_images/03_witte_thee.png",
             "icoon": "druppel"
           }
         },
@@ -132,6 +135,7 @@
             "naam": "Pioenroos",
             "tag": "pioenroos",
             "woorden": "Zacht en bloemig",
+            "beeld": "shopify://shop_images/04_pioenroos.png",
             "icoon": "bloem"
           }
         },
@@ -141,6 +145,7 @@
             "naam": "Framboos",
             "tag": "framboos",
             "woorden": "Zoet en speels",
+            "beeld": "shopify://shop_images/05_framboos.png",
             "icoon": "druppel"
           }
         },
@@ -150,6 +155,7 @@
             "naam": "Witte roos",
             "tag": "witte-roos",
             "woorden": "Licht en poederig",
+            "beeld": "shopify://shop_images/06_witte_roos.png",
             "icoon": "bloem"
           }
         },
@@ -189,6 +195,7 @@
             "naam": "Cederhout",
             "tag": "cederhout",
             "woorden": "Droog en houtig",
+            "beeld": "shopify://shop_images/10_cederhout.png",
             "icoon": "vuur"
           }
         },
@@ -198,6 +205,7 @@
             "naam": "Vanille",
             "tag": "vanille",
             "woorden": "Romig en warm",
+            "beeld": "shopify://shop_images/11_vanille.png",
             "icoon": "bloem"
           }
         },
@@ -207,6 +215,7 @@
             "naam": "Amber",
             "tag": "amber",
             "woorden": "Diep en zacht",
+            "beeld": "shopify://shop_images/12_amber.png",
             "icoon": "zon"
           }
         }
