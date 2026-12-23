@@ -711,6 +711,8 @@
                   {% render 'icon-with-text', block: block %}
                 {%- when 'lyse_sfeer' -%}
                   {% render 'lyse-product-sfeer', block: block, product: product %}
+                {%- when 'lyse_voordelen' -%}
+                  {% render 'lyse-voordelen', block: block %}
                 {%- when 'lyse_bewijs' -%}
                   {% render 'lyse-bewijs', block: block, product: product %}
                 {%- when 'lyse_vertrouwen' -%}
@@ -887,6 +889,35 @@
           "id": "toon_familie",
           "label": "Toon geurfamilie als label",
           "default": false
+        }
+      ]
+    },
+    {
+      "type": "lyse_voordelen",
+      "name": "lyse: voordelen",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "paragraph",
+          "content": "Drie korte voordelen met een vinkje. Zet dit blok boven de maatkeuze. Leeg = niet tonen."
+        },
+        {
+          "type": "text",
+          "id": "voordeel_1",
+          "label": "Voordeel 1",
+          "default": "Dagen later nog fris, ook in de kast"
+        },
+        {
+          "type": "text",
+          "id": "voordeel_2",
+          "label": "Voordeel 2",
+          "default": "Voor beddengoed, handdoeken en kleding"
+        },
+        {
+          "type": "text",
+          "id": "voordeel_3",
+          "label": "Voordeel 3",
+          "default": "Gewoon naast je eigen wasmiddel"
         }
       ]
     },

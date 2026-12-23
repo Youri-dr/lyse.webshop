@@ -1,0 +1,31 @@
+{%- comment -%}
+  lyse studio: aantal wasbeurten voor een maat, bijv. '25 tot 50 wasbeurten' voor '500 ml'.
+  Dosering: Thema-instellingen > lyse studio > Wasbeurten per maat.
+  Geeft niets terug bij sets ('4 × 20 ml'), andere maten, of als de instelling uit staat.
+  Parameters:
+  - maat: tekst van de maat
+{%- endcomment -%}
+{%- liquid
+  assign waarde = maat | append: '' | downcase | strip
+  assign minst = settings.dosering_min | plus: 0
+  assign meest = settings.dosering_max | plus: 0
+  assign geldig = false
+  if settings.wasbeurten_tonen and minst > 0 and meest >= minst and waarde contains 'ml'
+    assign geldig = true
+  endif
+  if waarde contains '×' or waarde contains ' x '
+    assign geldig = false
+  endif
+  if geldig
+    assign ml = waarde | remove: 'ml' | strip | replace: ',', '.' | plus: 0
+    assign laag = ml | divided_by: meest | floor
+    assign hoog = ml | divided_by: minst | floor
+    if laag > 0
+      if laag == hoog
+        echo hoog | append: ' wasbeurten'
+      else
+        echo laag | append: ' tot ' | append: hoog | append: ' wasbeurten'
+      endif
+    endif
+  endif
+-%}

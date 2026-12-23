@@ -1898,3 +1898,83 @@ cart-remove-button .button { color: var(--inkt-zacht); }
 
 /* Melding op een lavendel achtergrond: lichter vlak, anders valt hij weg */
 .color-scheme-4 .lyse-melding { background: var(--wit); }
+
+/* ---------- Productpagina: voordelen boven de maatkeuze ---------- */
+.lyse-voordelen {
+  list-style: none;
+  margin: var(--ruimte-3) 0;
+  padding: 0;
+  display: grid;
+  gap: var(--ruimte-2);
+}
+
+.lyse-voordelen li {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--ruimte-2);
+  font-size: 1.6rem;
+  line-height: 1.4;
+}
+
+.lyse-voordelen svg { color: var(--lavendel-diep); flex-shrink: 0; margin-top: 0.1rem; }
+
+/* ---------- Productpagina: wasbeurten in de maatknop ---------- */
+.product-form__input--pill input[type='radio'] + label.lyse-voordeel-optie {
+  justify-content: center;
+  vertical-align: top;
+  gap: 0.4rem;
+  line-height: 1.2;
+}
+.product-form__input--pill label.lyse-voordeel-optie:has(.lyse-wasbeurten) { min-height: 7.6rem; }
+.lyse-wasbeurten { display: block; font-size: 1.3rem; letter-spacing: 0; color: var(--inkt-zacht); }
+.product-form__input--pill input:checked + label .lyse-wasbeurten { color: var(--ivoor); }
+
+/* ---------- Productpagina: wat je ruikt ---------- */
+.lyse-geurprofiel { display: grid; gap: var(--ruimte-4); }
+.lyse-geurprofiel__intro .lyse-kop-1 { margin: 0; }
+.lyse-geurprofiel__sfeer { font-size: 2rem; line-height: 1.4; font-weight: 300; margin: var(--ruimte-2) 0 0; }
+
+.lyse-geurprofiel__feiten { margin: var(--ruimte-3) 0 0; display: grid; gap: var(--ruimte-2); }
+.lyse-geurprofiel__feiten > div { display: flex; gap: var(--ruimte-3); align-items: baseline; }
+.lyse-geurprofiel__feiten dt { min-width: 7rem; color: var(--inkt-zacht); }
+.lyse-geurprofiel__feiten dd { margin: 0; display: inline-flex; align-items: center; gap: var(--ruimte-2); }
+
+.lyse-sterkte { display: inline-flex; gap: var(--ruimte-1); }
+.lyse-sterkte span { width: 2rem; height: 0.6rem; border-radius: var(--radius-pil); background: var(--lijn); }
+.lyse-sterkte .is-vol { background: var(--lavendel); }
+
+.lyse-noten { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--ruimte-3); }
+.lyse-noot { display: flex; align-items: center; gap: var(--ruimte-3); }
+
+.lyse-noot__beeld {
+  flex: 0 0 9.6rem;
+  aspect-ratio: 1 / 1;
+  border-radius: var(--radius-l);
+  overflow: hidden;
+  background: var(--zand);
+  color: var(--antraciet);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lyse-noot__beeld img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.lyse-noot__beeld .lyse-icoon { width: 4rem; height: 4rem; }
+.lyse-noot__beeld .lyse-icoon * { vector-effect: non-scaling-stroke; }
+.lyse-noot__naam { font-size: 2rem; line-height: 1.3; font-weight: 400; margin: 0; }
+.lyse-noot__tekst p { margin: 0.2rem 0 0; color: var(--inkt-zacht); }
+.lyse-geurprofiel__voorbeeld { margin: var(--ruimte-3) 0 0; color: var(--inkt-zacht); }
+
+/* Direct onder het productblok (dezelfde achtergrond): geen dubbele ruimte */
+.shopify-section:has(> product-info) + .lyse-sectie--geur > .color-scheme-1 { padding-top: 0; }
+
+@media screen and (min-width: 750px) {
+  .lyse-noten { grid-template-columns: repeat(var(--noten), minmax(0, 1fr)); }
+  .lyse-noot { flex-direction: column; align-items: stretch; }
+  .lyse-noot__beeld { flex: none; }
+  .lyse-noot__beeld .lyse-icoon { width: 6.4rem; height: 6.4rem; }
+}
+
+@media screen and (min-width: 990px) {
+  .lyse-geurprofiel { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: var(--ruimte-6); align-items: center; }
+}

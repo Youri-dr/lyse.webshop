@@ -295,6 +295,32 @@
         "label": "Gemiddeld aantal ml per was",
         "default": 15,
         "info": "Advies is 10 tot 20 ml per wasbeurt."
+      },
+      {
+        "type": "header",
+        "content": "Wasbeurten per maat"
+      },
+      {
+        "type": "paragraph",
+        "content": "Staat in de maatknoppen op de productpagina, bijvoorbeeld '25 tot 50 wasbeurten' bij 500 ml. Neem de dosering over van het etiket. Pas dan ook de teksten aan bij 'Zo gebruik je het' en de veelgestelde vragen."
+      },
+      {
+        "type": "checkbox",
+        "id": "wasbeurten_tonen",
+        "label": "Toon het aantal wasbeurten",
+        "default": true
+      },
+      {
+        "type": "number",
+        "id": "dosering_min",
+        "label": "Laagste dosering per was (ml)",
+        "default": 10
+      },
+      {
+        "type": "number",
+        "id": "dosering_max",
+        "label": "Hoogste dosering per was (ml)",
+        "default": 20
       }
     ]
   },

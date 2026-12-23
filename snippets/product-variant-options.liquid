@@ -90,8 +90,11 @@
       {% endif %}
       {{ input_dataset }}
     >
-    <label for="{{ input_id }}"{% if voordeel_waarde != blank and value.name == voordeel_waarde %} class="lyse-voordeel-optie"{% endif %}>
+    {%- capture wasbeurten -%}{% render 'lyse-wasbeurten', maat: value.name %}{%- endcapture -%}
+    {%- assign wasbeurten = wasbeurten | strip -%}
+    <label for="{{ input_id }}"{% if wasbeurten != blank or voordeel_waarde != blank and value.name == voordeel_waarde %} class="lyse-voordeel-optie"{% endif %}>
       {{ value -}}
+      {%- if wasbeurten != blank %} <span class="lyse-wasbeurten">{{ wasbeurten }}</span>{% endif -%}
       {%- if voordeel_waarde != blank and value.name == voordeel_waarde -%}
         <span class="lyse-voordeel">bespaar {{ voordeel_pct }}% per was</span>
       {%- endif -%}
