@@ -3,7 +3,7 @@
   Parameters:
   - product
   - sizes: optioneel, standaard voor 2 kolommen mobiel / 3 desktop
-  - snel_toevoegen: optioneel, standaard true. Knop 'In winkelmand' voor de eerste beschikbare maat.
+  - snel_toevoegen: optioneel, standaard true. Knop 'In winkelmand' voor de laagst geprijsde beschikbare maat, zodat hij past bij de 'vanaf'-prijs.
   - rang: optioneel, regel boven de naam (bijv. 'Beste match' in de quizuitslag)
 {% endcomment %}
 {%- liquid
@@ -42,7 +42,10 @@
       </p>
     </div>
   </a>
-  {%- assign variant = product.selected_or_first_available_variant -%}
+  {%- liquid
+    assign beschikbaar = product.variants | where: 'available', true | sort: 'price'
+    assign variant = beschikbaar | first
+  -%}
   {%- unless snel_toevoegen == false or variant == blank or variant.available == false -%}
     <product-form class="lyse-kaart__koop" data-section-id="lyse-kaart">
       <div class="product-form__error-message-wrapper" role="alert" hidden>
