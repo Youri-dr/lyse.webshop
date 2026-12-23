@@ -9,22 +9,10 @@
  */
 {
   "sections": {
-    "banner": {
-      "type": "lyse-collectiebanner",
-      "settings": {
-        "afbeelding": "shopify://shop_images/Zacht_ochtendlicht_op_linnen_en_lavendel.png",
-        "label": "Wasparfum",
-        "kop": "Kies je geur",
-        "zin": "Vier geuren, elk een eigen moment in huis.",
-        "link_intro": "Weet je het nog niet?",
-        "link_label": "Doe de geurquiz",
-        "link": "/#geurquiz",
-        "color_scheme": "scheme-6"
-      }
-    },
     "product-grid": {
       "type": "lyse-collectie",
       "settings": {
+        "kop": "Kies je geur",
         "toon_filters": true,
         "verberg_proefset": true,
         "color_scheme": "scheme-1"
@@ -45,7 +33,6 @@
     }
   },
   "order": [
-    "banner",
     "product-grid",
     "proefset"
   ]
