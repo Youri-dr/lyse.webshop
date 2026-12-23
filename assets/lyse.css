@@ -1890,3 +1890,11 @@ cart-remove-button .button { color: var(--inkt-zacht); }
 @media screen and (min-width: 750px) {
   .lyse-quiz__antwoord { flex-basis: calc((100% - 3 * var(--ruimte-3)) / 4); }
 }
+
+/* Kleurritme: twee opeenvolgende blokken met dezelfde achtergrond lezen als één geheel (halve tussenruimte) */
+.lyse-sectie:has(> .color-scheme-1) + .lyse-sectie > .color-scheme-1,
+.lyse-sectie:has(> .color-scheme-2) + .lyse-sectie > .color-scheme-2,
+.lyse-sectie:has(> .color-scheme-6) + .lyse-sectie > .color-scheme-6 { padding-top: 0; }
+
+/* Melding op een lavendel achtergrond: lichter vlak, anders valt hij weg */
+.color-scheme-4 .lyse-melding { background: var(--wit); }
