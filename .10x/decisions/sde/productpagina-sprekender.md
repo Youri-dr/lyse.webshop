@@ -5,3 +5,4 @@
 - `lyse-voordelen`: productblok, drie teksten. 'Je was ruikt er dagen naar' onder de koopknop is weg, want dubbel.
 - `lyse-wasbeurten`: maat gedeeld door dosering (thema-instelling, nu 10 tot 20 ml). Geen euro's per was, op verzoek van Youri.
 - Open voor livegang: echte noten, vinkje voorbeeldgeuren uit, dosering van het etiket overnemen (ook in de losse teksten).
+- Daarna omgewisseld, omdat foto, video's en geurnoten onder elkaar druk oogden: geurnoten staan nu als blokken (`lyse_noot`) in de productsectie onder de foto, video's in een eigen carrousel op ivoor vóór de ervaringen.

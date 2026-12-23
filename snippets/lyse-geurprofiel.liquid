@@ -1,0 +1,110 @@
+{% comment %}
+  lyse studio: wat je ruikt. Compacte rij geurnoten onder de productfoto, met sterkte en 'past bij'.
+
+  De blokken 'lyse: geurnoot' zijn een bibliotheek: elke noot staat er één keer in.
+  Een product toont de noten waarvan het de tag heeft, bijv. noot:pioenroos.
+  Sterkte en 'past bij' komen uit de tags intensiteit:... en gebruik:... (dezelfde als in de geurquiz).
+  Zonder passende noten geeft dit niets terug.
+
+  Parameters:
+  - blocks: de blokken van de productsectie
+  - instellingen: de instellingen van de productsectie
+  - product
+{% endcomment %}
+{%- liquid
+  assign tags_tekst = product.tags | join: '|' | downcase | prepend: '|' | append: '|'
+
+  assign aantal = 0
+  for block in blocks
+    if block.type != 'lyse_noot' or block.settings.tag == blank
+      continue
+    endif
+    assign zoek = block.settings.tag | downcase | strip | prepend: '|noot:' | append: '|'
+    if tags_tekst contains zoek
+      assign aantal = aantal | plus: 1
+    endif
+  endfor
+
+  assign sterkte = 0
+  if tags_tekst contains '|intensiteit:licht|'
+    assign sterkte = 1
+    assign sterkte_naam = 'Licht'
+  elsif tags_tekst contains '|intensiteit:gemiddeld|'
+    assign sterkte = 2
+    assign sterkte_naam = 'Gemiddeld'
+  elsif tags_tekst contains '|intensiteit:uitgesproken|'
+    assign sterkte = 3
+    assign sterkte_naam = 'Uitgesproken'
+  endif
+
+  assign past_bij = ''
+  if tags_tekst contains '|gebruik:linnen|'
+    assign past_bij = instellingen.lyse_geur_linnen
+  endif
+  if tags_tekst contains '|gebruik:kleding|'
+    if past_bij != blank
+      assign past_bij = past_bij | append: ', '
+    endif
+    assign past_bij = past_bij | append: instellingen.lyse_geur_kleding
+  endif
+-%}
+{%- if aantal > 0 -%}
+  <div class="lyse-geurprofiel">
+    {%- if instellingen.lyse_geur_kop != blank -%}<h2 class="lyse-kop-2">{{ instellingen.lyse_geur_kop }}</h2>{%- endif -%}
+
+    <ul class="lyse-noten" role="list" style="--noten: {{ aantal | at_least: 3 | at_most: 5 }};">
+      {%- for block in blocks -%}
+        {%- liquid
+          if block.type != 'lyse_noot' or block.settings.tag == blank
+            continue
+          endif
+          assign zoek = block.settings.tag | downcase | strip | prepend: '|noot:' | append: '|'
+          unless tags_tekst contains zoek
+            continue
+          endunless
+        -%}
+        <li class="lyse-noot" {{ block.shopify_attributes }}>
+          <div class="lyse-noot__beeld">
+            {%- if block.settings.beeld != blank -%}
+              {{
+                block.settings.beeld
+                | image_url: width: 480
+                | image_tag: widths: '120, 240, 360, 480', sizes: '(min-width: 750px) 200px, 30vw', loading: 'lazy', alt: ''
+              }}
+            {%- else -%}
+              {% render 'lyse-icoon', naam: block.settings.icoon %}
+            {%- endif -%}
+          </div>
+          <h3 class="lyse-noot__naam">{{ block.settings.naam }}</h3>
+          {%- if block.settings.woorden != blank -%}<p class="lyse-klein">{{ block.settings.woorden }}</p>{%- endif -%}
+        </li>
+      {%- endfor -%}
+    </ul>
+
+    {%- if sterkte > 0 or past_bij != blank -%}
+      <dl class="lyse-geurprofiel__feiten">
+        {%- if sterkte > 0 -%}
+          <div>
+            <dt>Sterkte</dt>
+            <dd>
+              <span class="lyse-sterkte" aria-hidden="true">
+                {%- for i in (1..3) -%}<span{% if i <= sterkte %} class="is-vol"{% endif %}></span>{%- endfor -%}
+              </span>
+              {{ sterkte_naam }}
+            </dd>
+          </div>
+        {%- endif -%}
+        {%- if past_bij != blank -%}
+          <div>
+            <dt>Past bij</dt>
+            <dd>{{ past_bij }}</dd>
+          </div>
+        {%- endif -%}
+      </dl>
+    {%- endif -%}
+
+    {%- if instellingen.lyse_geur_voorbeeld -%}
+      <p class="lyse-klein lyse-geurprofiel__voorbeeld">Voorbeeldgeuren. De echte geuren volgen met het assortiment.</p>
+    {%- endif -%}
+  </div>
+{%- endif -%}
