@@ -4,6 +4,7 @@
   - product
   - sizes: optioneel, standaard voor 2 kolommen mobiel / 3 desktop
   - snel_toevoegen: optioneel, standaard true. Knop 'In winkelmand' voor de eerste beschikbare maat.
+  - rang: optioneel, regel boven de naam (bijv. 'Beste match' in de quizuitslag)
 {% endcomment %}
 {%- liquid
   assign sizes = sizes | default: '(min-width: 990px) 360px, (min-width: 750px) 33vw, 50vw'
@@ -31,6 +32,7 @@
       {%- endif -%}
     </div>
     <div class="lyse-kaart__info">
+      {%- if rang != blank -%}<p class="lyse-kaart__rang">{{ rang }}</p>{%- endif -%}
       {%- if familie != blank -%}<p class="lyse-label">{{ familie }}</p>{%- endif -%}
       <h3 class="lyse-kaart__naam">{{ product.title }}</h3>
       {%- if sfeer != blank -%}<p class="lyse-kaart__sfeer">{{ sfeer }}</p>{%- endif -%}

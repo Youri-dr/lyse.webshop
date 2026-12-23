@@ -164,6 +164,13 @@
         "default": 50
       },
       {
+        "type": "text",
+        "id": "verzendkosten",
+        "label": "Verzendkosten onder die grens (€)",
+        "info": "Zelfde bedrag als je verzendtarief in Shopify. Leeg = alleen een subtotaal tonen.",
+        "default": "6,95"
+      },
+      {
         "type": "checkbox",
         "id": "winkelmand_proefset_tonen",
         "label": "Bied de proefset aan in de winkelmand",

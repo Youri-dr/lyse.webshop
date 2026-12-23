@@ -1,6 +1,6 @@
 // lyse studio: geurquiz.
 // Eén vraag tegelijk. Na de laatste vraag krijgt elk product punten voor elke gekozen tag
-// (eerdere vragen wegen zwaarder) en tonen we de best passende producten.
+// (eerdere vragen wegen zwaarder) en tonen we één beste match en één alternatief.
 if (!customElements.get('lyse-geurquiz')) {
   customElements.define(
     'lyse-geurquiz',
@@ -11,7 +11,7 @@ if (!customElements.get('lyse-geurquiz')) {
         this.producten = Array.from(this.querySelectorAll('.lyse-quiz__product'));
         this.lijst = this.querySelector('.lyse-quiz__producten');
         this.geen = this.querySelector('.lyse-quiz__geen');
-        this.aantal = parseInt(this.dataset.aantal, 10) || 3;
+        this.proefset = this.querySelector('.lyse-quiz__proefset');
         this.keuzes = [];
 
         this.vragen.forEach((vraag, index) => {
@@ -59,9 +59,15 @@ if (!customElements.get('lyse-geurquiz')) {
         if (this.geen) this.geen.hidden = passend;
 
         this.producten.forEach((p) => (p.hidden = true));
-        scores.slice(0, this.aantal).forEach((s) => {
+        scores.slice(0, 2).forEach((s, plek) => {
+          const beste = plek === 0;
           s.product.hidden = false;
-          this.lijst.appendChild(s.product);
+          s.product.classList.toggle('lyse-quiz__product--beste', beste);
+          const rang = s.product.querySelector('.lyse-kaart__rang');
+          if (rang) rang.textContent = beste ? (passend ? 'Beste match' : 'Goed begin') : 'Alternatief';
+          const knop = s.product.querySelector('.lyse-kaart__knop');
+          if (knop) knop.classList.toggle('button--secondary', !beste);
+          this.lijst.insertBefore(s.product, this.proefset);
         });
 
         this.vragen.forEach((vraag) => (vraag.hidden = true));

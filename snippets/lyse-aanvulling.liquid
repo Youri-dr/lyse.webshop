@@ -1,12 +1,12 @@
 {% comment %}
-  lyse studio: aanvullingen in de winkelmand, met één klik toe te voegen.
+  lyse studio: één aanvulling tegelijk in de winkelmand, met één klik toe te voegen.
   - de voordeligste maat in plaats van de huidige (alleen bij meerdere maten in ml)
-  - de proefset, als die nog niet in de mand zit
+  - anders de proefset, als die nog niet in de mand zit
   Instellingen: Thema-instellingen > lyse studio > Winkelmand.
 {% endcomment %}
 {%- if cart.item_count > 0 -%}
   {%- liquid
-    assign proefset = blank
+    assign proefset = nil
     if settings.winkelmand_proefset_tonen
       assign proefset = settings.winkelmand_proefset
       if proefset == blank
@@ -20,13 +20,13 @@
       if proefset != blank
         for item in cart.items
           if item.product_id == proefset.id
-            assign proefset = blank
+            assign proefset = nil
             break
           endif
         endfor
       endif
       if proefset != blank and proefset.available == false
-        assign proefset = blank
+        assign proefset = nil
       endif
     endif
 
@@ -49,7 +49,7 @@
             <li class="lyse-aanvulling__item">
               <div class="lyse-aanvulling__tekst">
                 <p class="lyse-aanvulling__kop">Neem {{ delen[0] }} {{ item.product.title }}</p>
-                <p class="lyse-klein">Bespaar {{ delen[1] }}% per was · {{ beste.price | times: item.quantity | money }} in plaats van {{ item.final_line_price | money }}</p>
+                <p class="lyse-klein">{{ delen[1] }}% voordeliger per was · {{ beste.price | times: item.quantity | minus: item.final_line_price | money }} extra</p>
               </div>
               <lyse-winkelmand-actie>
                 <button
@@ -60,19 +60,26 @@
                   data-aantal="{{ item.quantity }}"
                   aria-label="Wissel {{ item.product.title | escape }} naar {{ delen[0] }}"
                 >
-                  Wissel
+                  Kies {{ delen[0] }}
                 </button>
               </lyse-winkelmand-actie>
             </li>
+            {%- break -%}
           {%- endif -%}
         {%- endif -%}
       {%- endfor -%}
     {%- endif -%}
   {%- endcapture -%}
+  {%- liquid
+    assign upgrades = upgrades | strip
+    if upgrades != blank
+      assign proefset = nil
+    endif
+  -%}
 
   {%- if proefset != blank or upgrades != blank -%}
     <div class="lyse-aanvulling">
-      <p class="lyse-label">Maak het compleet</p>
+      <p class="lyse-label">{% if upgrades != blank %}Voordeliger{% else %}Ontdek meer geuren{% endif %}</p>
       <ul class="lyse-aanvulling__lijst" role="list">
         {{ upgrades }}
         {%- if proefset != blank -%}
