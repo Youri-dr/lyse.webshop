@@ -2072,12 +2072,12 @@ cart-remove-button .button { color: var(--inkt-zacht); }
 @media screen and (max-width: 749px) {
   .lyse-collectie__filters { gap: 0.6rem; }
   .lyse-collectie__filter { padding: 0 1.3rem; font-size: 1.4rem; }
-  .lyse-collectie .lyse-kaart__info { padding: 1.2rem; }
-  .lyse-collectie .lyse-kaart__koop { padding: 0 1.2rem 1.2rem; }
-  .lyse-collectie .button.lyse-kaart__knop { padding: 0 0.4rem; font-size: 1.3rem; letter-spacing: 0; white-space: nowrap; }
+  .lyse-geuren .lyse-kaart__info { padding: 1.2rem; }
+  .lyse-geuren .lyse-kaart__koop { padding: 0 1.2rem 1.2rem; }
+  .lyse-geuren .button.lyse-kaart__knop { padding: 0 0.4rem; font-size: 1.3rem; letter-spacing: 0; white-space: nowrap; }
 }
 @media screen and (max-width: 379px) {
-  .lyse-collectie .button.lyse-kaart__knop { font-size: 1.2rem; }
+  .lyse-geuren .button.lyse-kaart__knop { font-size: 1.2rem; }
 }
 
 /* Knoppen op één lijn, ook als een sfeerzin langer is */
