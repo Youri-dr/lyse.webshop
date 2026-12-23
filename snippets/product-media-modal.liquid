@@ -39,7 +39,26 @@
         endif
       -%}
 
+      {%- liquid
+        comment
+          lyse studio: de draaivideo is geen eigen beeld met speler, maar draait bij hoveren over de eerste foto
+        endcomment
+        assign draaivideo = nil
+        if product.media.first.media_type == 'image'
+          for media in product.media
+            if media.media_type != 'video'
+              continue
+            endif
+            assign media_alt = media.alt | downcase
+            if media_alt contains 'draai'
+              assign draaivideo = media
+              break
+            endif
+          endfor
+        endif
+      -%}
       {%- for media in product.media -%}
+        {%- if draaivideo != nil and media.id == draaivideo.id -%}{%- continue -%}{%- endif -%}
         {%- liquid
           if section.settings.hide_variants and variant_images contains media.src or variant_images contains media.id
             assign variant_image = true

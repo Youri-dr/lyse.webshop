@@ -20,7 +20,27 @@
     assign single_media_visible = true
   endif
 
+  comment
+    lyse studio: de draaivideo is geen eigen beeld met speler, maar draait bij hoveren over de eerste foto
+  endcomment
+  assign draaivideo = nil
+  if product.media.first.media_type == 'image'
+    for media in product.media
+      if media.media_type != 'video'
+        continue
+      endif
+      assign media_alt = media.alt | downcase
+      if media_alt contains 'draai'
+        assign draaivideo = media
+        break
+      endif
+    endfor
+  endif
+
   assign media_count = product.media.size
+  if draaivideo != nil
+    assign media_count = media_count | minus: 1
+  endif
   if section.settings.hide_variants and media_count > 1 and variant_images.size > 0
     assign media_count = media_count | minus: variant_images.size | plus: 1
   endif
@@ -81,11 +101,13 @@
             media_width: media_width,
             media_fit: section.settings.media_fit,
             constrain_to_viewport: section.settings.constrain_to_viewport,
-            lazy_load: false
+            lazy_load: false,
+            draaivideo: draaivideo
           %}
         </li>
       {%- endif -%}
       {%- for media in product.media -%}
+        {%- if draaivideo != nil and media.id == draaivideo.id -%}{%- continue -%}{%- endif -%}
         {% if media_position >= limit
           or media_position >= 1
           and section.settings.hide_variants
@@ -103,8 +125,10 @@
             {%- liquid
               assign media_position = media_position | default: 0 | plus: 1
               assign lazy_load = false
+              assign draai_op_foto = draaivideo
               if media_position > 1
                 assign lazy_load = true
+                assign draai_op_foto = nil
               endif
             -%}
             {% render 'product-thumbnail',
@@ -119,7 +143,8 @@
               media_width: media_width,
               media_fit: section.settings.media_fit,
               constrain_to_viewport: section.settings.constrain_to_viewport,
-              lazy_load: lazy_load
+              lazy_load: lazy_load,
+              draaivideo: draai_op_foto
             %}
           </li>
         {%- endunless -%}
@@ -252,6 +277,7 @@
           </li>
         {%- endif -%}
         {%- for media in product.media -%}
+          {%- if draaivideo != nil and media.id == draaivideo.id -%}{%- continue -%}{%- endif -%}
           {%- unless media.id == product.selected_or_first_available_variant.featured_media.id -%}
             {%- liquid
               capture media_index

@@ -13,6 +13,7 @@
   @param {boolean} [xr_button] - Whether to show the Shopify XR button for 3D models. Defaults to false.
   @param {boolean} [constrain_to_viewport] - Whether to constrain the media height to the viewport. Defaults to false.
   @param {boolean} [lazy_load] - Whether to lazy-load the preview image. Defaults to true.
+  @param {video} [draaivideo] - lyse studio: video die bij hoveren over deze foto één keer draait.
   @param {object} [section] - The current product section context, supplied implicitly when rendered from that section and used for its image zoom setting.
 
   @example
@@ -73,6 +74,9 @@
     </span>
     {%- render 'loading-spinner' -%}
     <div class="product__media media media--transparent">
+      {%- if draaivideo != nil and media.media_type == 'image' -%}
+        {% render 'lyse-draai', video: draaivideo, foto: media, sizes: sizes, alt: media.alt, lazy_load: lazy_load, hoogte: 1000, vanzelf: true %}
+      {%- else -%}
       {{
         media.preview_image
         | image_url: width: 1946
@@ -82,6 +86,7 @@
           sizes: sizes,
           widths: '246, 493, 600, 713, 823, 990, 1100, 1206, 1346, 1426, 1646, 1946'
       }}
+      {%- endif -%}
     </div>
     <button
       class="product__media-toggle quick-add-hidden product__media-zoom-{{ section.settings.image_zoom }}"

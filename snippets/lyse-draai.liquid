@@ -1,15 +1,20 @@
 {% comment %}
-  lyse studio: draaiende fles op een productkaart. Stilstaand beeld; bij hoveren of focus één keer rond.
+  lyse studio: draaiende fles op een productkaart en op de eerste productfoto. Stilstaand beeld; bij hoveren of focus één keer rond.
   Gebruikt de eerste video bij het product met 'draai' in de alt-tekst. Het stilstaande beeld is het
   voorbeeldbeeld van die video, zodat de fles niet verspringt.
 
   Parameters:
   - video: de video (media-object)
+  - foto: optioneel, eigen stilstaand beeld in plaats van het voorbeeldbeeld van de video
+  - hoogte: optioneel, gewenste videohoogte in pixels, standaard 700
   - sizes
   - alt
   - lazy_load: optioneel, standaard true
+  - vanzelf: optioneel, op aanraakschermen één keer draaien zodra het beeld zichtbaar is
 {% endcomment %}
 {%- liquid
+  assign stil = foto | default: video.preview_image
+  assign doel = hoogte | default: 700
   assign bron = nil
   for source in video.sources
     if source.format != 'mp4'
@@ -17,9 +22,9 @@
     endif
     if bron == nil
       assign bron = source
-    elsif source.height >= 700 and source.height < bron.height
+    elsif source.height >= doel and source.height < bron.height
       assign bron = source
-    elsif bron.height < 700 and source.height > bron.height
+    elsif bron.height < doel and source.height > bron.height
       assign bron = source
     endif
   endfor
@@ -28,11 +33,11 @@
     assign laden = 'eager'
   endif
 -%}
-<lyse-draai class="lyse-draai">
+<lyse-draai class="lyse-draai"{% if vanzelf %} data-vanzelf{% endif %}>
   {{
-    video.preview_image
-    | image_url: width: 1080
-    | image_tag: widths: '240, 360, 480, 720, 900, 1080', sizes: sizes, loading: laden, alt: alt
+    stil
+    | image_url: width: 1440
+    | image_tag: widths: '240, 360, 480, 720, 900, 1080, 1440', sizes: sizes, loading: laden, alt: alt
   }}
   {%- if bron != nil -%}
     <video class="lyse-draai__video" src="{{ bron.url }}" muted playsinline preload="none" tabindex="-1" aria-hidden="true" disablepictureinpicture></video>
