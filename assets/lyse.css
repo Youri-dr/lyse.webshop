@@ -2029,28 +2029,9 @@ cart-remove-button .button { color: var(--inkt-zacht); }
 /* In de kleine beelden van de quizuitslag is er geen ruimte voor geurtonen */
 .lyse-quiz__uitslag .lyse-geurtonen { display: none; }
 
-/* ---------- Collectiepagina: banner over de volle breedte ---------- */
-.lyse-banner { position: relative; display: flex; align-items: flex-end; min-height: 40rem; overflow: hidden; }
-.lyse-banner__beeld { position: absolute; inset: 0; }
-.lyse-banner__beeld img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 100% 0; }
-.lyse-banner__binnen { position: relative; width: 100%; padding-top: var(--ruimte-5); padding-bottom: var(--ruimte-5); }
-.lyse-banner__tekst { max-width: 44rem; color: var(--antraciet); }
-.lyse-banner__tekst p { margin: 0; }
-.lyse-banner__tekst .lyse-label { color: var(--antraciet); }
-.lyse-banner__kop { font-size: 4rem; line-height: 1.1; font-weight: 300; margin: var(--ruimte-2) 0 var(--ruimte-3); }
-.lyse-banner__zin { font-size: 1.7rem; line-height: 1.5; }
-.lyse-banner__tekst .lyse-banner__quiz { margin-top: var(--ruimte-4); }
-.lyse-banner__quiz .link { font-size: inherit; color: var(--antraciet); }
-
-@media screen and (min-width: 750px) {
-  .lyse-banner { align-items: center; min-height: 44rem; }
-  .lyse-banner__beeld img { object-position: 50% 0; }
-  .lyse-banner__kop { font-size: 5.6rem; line-height: calc(60 / 56); }
-}
-
 /* ---------- Collectiepagina: filterknoppen per geurfamilie ---------- */
 .lyse-collectie { display: block; }
-.lyse-collectie__filters { display: flex; flex-wrap: wrap; gap: var(--ruimte-2); margin-bottom: var(--ruimte-4); }
+.lyse-collectie__filters { display: flex; flex-wrap: wrap; gap: var(--ruimte-2); }
 .lyse-collectie__filters[hidden],
 .lyse-collectie li[hidden] { display: none; }
 .lyse-collectie__filter {
@@ -2101,4 +2082,27 @@ cart-remove-button .button { color: var(--inkt-zacht); }
     border: 0;
     justify-content: flex-start;
   }
+}
+
+/* ---------- Collectiepagina: de fles centraal, geen vlak eronder, paarse koopknop ---------- */
+.lyse-collectie__kop {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ruimte-3);
+  margin-bottom: var(--ruimte-4);
+}
+.lyse-collectie .lyse-geuren { row-gap: var(--ruimte-5); }
+.lyse-collectie .lyse-kaart { background: transparent; border-radius: 0; text-align: center; }
+.lyse-collectie .lyse-kaart__beeld { background: transparent; overflow: hidden; }
+/* De draaibeelden hebben ruime marge rond de fles: inzoomen maakt de fles groter zonder iets af te snijden */
+.lyse-collectie .lyse-draai { transform: scale(1.2); }
+.lyse-collectie .lyse-kaart__info { padding: var(--ruimte-3) 0; }
+.lyse-collectie .lyse-kaart__koop { padding: 0; }
+.lyse-collectie .lyse-kaart__tonen .lyse-geurtonen { justify-content: center; }
+.lyse-collectie .button.lyse-kaart__knop { background: var(--lavendel-diep); color: var(--ivoor); box-shadow: none; }
+.lyse-collectie .button.lyse-kaart__knop:hover { background: var(--antraciet); }
+@media screen and (max-width: 749px) {
+  .lyse-collectie__kop { margin-bottom: var(--ruimte-3); }
 }

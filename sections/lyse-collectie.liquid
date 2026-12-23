@@ -28,11 +28,9 @@
       {%- endcapture -%}
 
       <lyse-collectie class="lyse-collectie">
-        <h2 class="visually-hidden">Geuren</h2>
-        {%- if kaarten == blank -%}
-          <p>Hier staan nog geen geuren.</p>
-        {%- else -%}
-          {%- if section.settings.toon_filters -%}
+        <div class="lyse-collectie__kop">
+          <h1 class="lyse-kop-1">{{ section.settings.kop | default: collection.title | escape }}</h1>
+          {%- if section.settings.toon_filters and kaarten != blank -%}
             <div class="lyse-collectie__filters" role="group" aria-label="Filter op geurfamilie" hidden>
               <button type="button" class="lyse-collectie__filter" data-filter="" aria-pressed="true">Alles</button>
               {%- for i in (1..4) -%}
@@ -50,6 +48,10 @@
               {%- endfor -%}
             </div>
           {%- endif -%}
+        </div>
+        {%- if kaarten == blank -%}
+          <p>Hier staan nog geen geuren.</p>
+        {%- else -%}
           <ul class="lyse-geuren" role="list">{{ kaarten }}</ul>
           <p class="visually-hidden" role="status" data-status></p>
         {%- endif -%}
@@ -71,6 +73,7 @@
   "class": "section lyse-sectie",
   "enabled_on": { "templates": ["collection"] },
   "settings": [
+    { "type": "text", "id": "kop", "label": "Kop", "info": "Leeg = de titel van de collectie." },
     { "type": "checkbox", "id": "toon_filters", "label": "Filterknoppen per geurfamilie", "default": true, "info": "De namen komen uit Thema-instellingen > lyse studio." },
     { "type": "checkbox", "id": "verberg_proefset", "label": "Proefset niet tussen de geuren tonen", "default": true, "info": "Herkend aan de producttag 'proefset'." },
     { "type": "color_scheme", "id": "color_scheme", "label": "Kleurschema", "default": "scheme-1" }
