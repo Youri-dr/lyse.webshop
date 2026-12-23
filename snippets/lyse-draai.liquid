@@ -10,6 +10,7 @@
   - sizes
   - alt
   - lazy_load: optioneel, standaard true
+  - vanzelf: optioneel, op aanraakschermen één keer draaien zodra het beeld zichtbaar is
 {% endcomment %}
 {%- liquid
   assign stil = foto | default: video.preview_image
@@ -32,7 +33,7 @@
     assign laden = 'eager'
   endif
 -%}
-<lyse-draai class="lyse-draai">
+<lyse-draai class="lyse-draai"{% if vanzelf %} data-vanzelf{% endif %}>
   {{
     stil
     | image_url: width: 1440

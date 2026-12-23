@@ -75,7 +75,7 @@
     {%- render 'loading-spinner' -%}
     <div class="product__media media media--transparent">
       {%- if draaivideo != nil and media.media_type == 'image' -%}
-        {% render 'lyse-draai', video: draaivideo, foto: media, sizes: sizes, alt: media.alt, lazy_load: lazy_load, hoogte: 1000 %}
+        {% render 'lyse-draai', video: draaivideo, foto: media, sizes: sizes, alt: media.alt, lazy_load: lazy_load, hoogte: 1000, vanzelf: true %}
       {%- else -%}
       {{
         media.preview_image

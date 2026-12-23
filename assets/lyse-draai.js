@@ -1,6 +1,7 @@
 // lyse studio: draaiende fles op een productkaart en op de eerste productfoto.
 // Bij hoveren (muis) of toetsenbordfocus draait de fles één keer rond. Daarna staat het stilstaande beeld er weer.
-// Op aanraakschermen en bij 'minder beweging' gebeurt er niets en wordt de video niet geladen.
+// Op aanraakschermen draait alleen de eerste productfoto (data-vanzelf): één keer, zodra hij in beeld is.
+// Productkaarten staan daar stil. Bij 'minder beweging' gebeurt er niets en wordt de video niet geladen.
 if (!customElements.get('lyse-draai')) {
   customElements.define(
     'lyse-draai',
@@ -30,9 +31,23 @@ if (!customElements.get('lyse-draai')) {
         // 'pause' komt ook vóór 'ended', en als het thema alle video's stilzet
         this.video.addEventListener('pause', this.stop);
         this.video.addEventListener('error', this.stop);
+
+        if (this.hasAttribute('data-vanzelf') && window.matchMedia('(hover: none)').matches) {
+          this.kijker = new IntersectionObserver(
+            (items) => {
+              if (!items.some((item) => item.isIntersecting)) return;
+              this.kijker.disconnect();
+              this.wacht = setTimeout(() => this.start({ type: 'vanzelf' }), 600);
+            },
+            { threshold: 0.6 }
+          );
+          this.kijker.observe(this);
+        }
       }
 
       disconnectedCallback() {
+        this.kijker?.disconnect();
+        clearTimeout(this.wacht);
         if (!this.kaart || !this.start) return;
         this.kaart.removeEventListener('pointerenter', this.start);
         this.kaart.removeEventListener('focusin', this.start);
