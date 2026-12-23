@@ -21,11 +21,26 @@
     assign beschikbaar = product.variants | where: 'available', true | sort: 'price'
     assign variant = beschikbaar | first
   endif
+
+  assign draaivideo = nil
+  for media in product.media
+    if media.media_type != 'video'
+      continue
+    endif
+    assign media_alt = media.alt | downcase
+    if media_alt contains 'draai'
+      assign draaivideo = media
+      break
+    endif
+  endfor
 -%}
 <article class="lyse-kaart">
   <a href="{{ product.url }}" class="lyse-kaart__link">
     <div class="lyse-kaart__beeld">
-      {%- if product.featured_media -%}
+      {%- if draaivideo != nil -%}
+        {%- assign kaart_alt = product.title -%}
+        {% render 'lyse-draai', video: draaivideo, sizes: sizes, alt: kaart_alt %}
+      {%- elsif product.featured_media -%}
         {{
           product.featured_media
           | image_url: width: 900
@@ -38,6 +53,7 @@
       {%- else -%}
         {{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}
       {%- endif -%}
+      {% render 'lyse-geurtonen', product: product %}
     </div>
     <div class="lyse-kaart__info">
       {%- if rang != blank -%}<p class="lyse-kaart__rang">{{ rang }}</p>{%- endif -%}

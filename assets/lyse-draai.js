@@ -1,0 +1,41 @@
+// lyse studio: draaiende fles op een productkaart.
+// Bij hoveren (muis) of toetsenbordfocus draait de fles één keer rond. Daarna staat het stilstaande beeld er weer.
+// Op aanraakschermen en bij 'minder beweging' gebeurt er niets en wordt de video niet geladen.
+if (!customElements.get('lyse-draai')) {
+  customElements.define(
+    'lyse-draai',
+    class LyseDraai extends HTMLElement {
+      connectedCallback() {
+        this.video = this.querySelector('video');
+        if (!this.video || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        this.kaart = this.closest('.lyse-kaart, .card-wrapper') || this;
+        this.video.muted = true;
+
+        this.start = (event) => {
+          if (event.type === 'pointerenter' && event.pointerType !== 'mouse') return;
+          if (event.type === 'focusin' && !event.target.matches(':focus-visible')) return;
+          if (this.bezig) return;
+          this.bezig = true;
+          this.video.currentTime = 0;
+          this.video.play().catch(() => this.stop());
+        };
+        this.stop = () => {
+          this.bezig = false;
+          this.classList.remove('is-draaiend');
+        };
+
+        this.kaart.addEventListener('pointerenter', this.start);
+        this.kaart.addEventListener('focusin', this.start);
+        this.video.addEventListener('playing', () => this.classList.add('is-draaiend'));
+        this.video.addEventListener('ended', this.stop);
+        this.video.addEventListener('error', this.stop);
+      }
+
+      disconnectedCallback() {
+        if (!this.kaart || !this.start) return;
+        this.kaart.removeEventListener('pointerenter', this.start);
+        this.kaart.removeEventListener('focusin', this.start);
+      }
+    }
+  );
+}

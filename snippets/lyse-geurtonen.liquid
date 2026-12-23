@@ -1,0 +1,52 @@
+{% comment %}
+  lyse studio: geurtonen klein in het beeld van een productkaart, zichtbaar bij hoveren of focus.
+  Een kleurblokje met de naam, uit de tags noot:... van het product (bijv. noot:witte-thee wordt 'Witte thee').
+  Nieuwe geurnoot: voeg hieronder een kleur toe. Zonder kleur wordt het blokje taupe.
+
+  Parameters:
+  - product
+{% endcomment %}
+{%- capture tonen -%}
+  {%- for tag in product.tags -%}
+    {%- liquid
+      assign kleine_tag = tag | downcase
+      assign begin = kleine_tag | slice: 0, 5
+      if begin != 'noot:'
+        continue
+      endif
+      assign noot = kleine_tag | remove_first: 'noot:' | strip
+      case noot
+        when 'katoen'
+          assign kleur = '#FFFFFF'
+        when 'citroen'
+          assign kleur = '#EFD24A'
+        when 'witte-thee'
+          assign kleur = '#D9CF9C'
+        when 'pioenroos'
+          assign kleur = '#E9A3B4'
+        when 'framboos'
+          assign kleur = '#B83A58'
+        when 'witte-roos'
+          assign kleur = '#F6E9E2'
+        when 'dennennaald'
+          assign kleur = '#4F6B4A'
+        when 'mos'
+          assign kleur = '#8A9A55'
+        when 'eucalyptus'
+          assign kleur = '#A3B8AC'
+        when 'cederhout'
+          assign kleur = '#A9764F'
+        when 'vanille'
+          assign kleur = '#EBD9AE'
+        when 'amber'
+          assign kleur = '#CF8A35'
+        else
+          assign kleur = '#9E8D7F'
+      endcase
+    -%}
+    <li><span class="lyse-geurtonen__kleur" style="background: {{ kleur }};"></span>{{ noot | replace: '-', ' ' | capitalize | escape }}</li>
+  {%- endfor -%}
+{%- endcapture -%}
+{%- if tonen != blank -%}
+  <ul class="lyse-geurtonen" role="list" aria-label="Geurtonen">{{ tonen }}</ul>
+{%- endif -%}
