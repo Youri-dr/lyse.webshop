@@ -2028,3 +2028,77 @@ cart-remove-button .button { color: var(--inkt-zacht); }
 
 /* In de kleine beelden van de quizuitslag is er geen ruimte voor geurtonen */
 .lyse-quiz__uitslag .lyse-geurtonen { display: none; }
+
+/* ---------- Collectiepagina: banner over de volle breedte ---------- */
+.lyse-banner { position: relative; display: flex; align-items: flex-end; min-height: 40rem; overflow: hidden; }
+.lyse-banner__beeld { position: absolute; inset: 0; }
+.lyse-banner__beeld img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 100% 0; }
+.lyse-banner__binnen { position: relative; width: 100%; padding-top: var(--ruimte-5); padding-bottom: var(--ruimte-5); }
+.lyse-banner__tekst { max-width: 44rem; color: var(--antraciet); }
+.lyse-banner__tekst p { margin: 0; }
+.lyse-banner__tekst .lyse-label { color: var(--antraciet); }
+.lyse-banner__kop { font-size: 4rem; line-height: 1.1; font-weight: 300; margin: var(--ruimte-2) 0 var(--ruimte-3); }
+.lyse-banner__zin { font-size: 1.7rem; line-height: 1.5; }
+.lyse-banner__tekst .lyse-banner__quiz { margin-top: var(--ruimte-4); }
+.lyse-banner__quiz .link { font-size: inherit; color: var(--antraciet); }
+
+@media screen and (min-width: 750px) {
+  .lyse-banner { align-items: center; min-height: 44rem; }
+  .lyse-banner__beeld img { object-position: 50% 0; }
+  .lyse-banner__kop { font-size: 5.6rem; line-height: calc(60 / 56); }
+}
+
+/* ---------- Collectiepagina: filterknoppen per geurfamilie ---------- */
+.lyse-collectie { display: block; }
+.lyse-collectie__filters { display: flex; flex-wrap: wrap; gap: var(--ruimte-2); margin-bottom: var(--ruimte-4); }
+.lyse-collectie__filters[hidden],
+.lyse-collectie li[hidden] { display: none; }
+.lyse-collectie__filter {
+  display: inline-flex;
+  align-items: center;
+  min-height: 4.4rem;
+  padding: 0 1.8rem;
+  border: 1px solid var(--taupe);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--antraciet);
+  font: inherit;
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+.lyse-collectie__filter:hover { border-color: var(--antraciet); }
+.lyse-collectie__filter[aria-pressed='true'] { background: var(--antraciet); border-color: var(--antraciet); color: var(--ivoor); }
+
+@media screen and (max-width: 749px) {
+  .lyse-collectie__filters { gap: 0.6rem; }
+  .lyse-collectie__filter { padding: 0 1.3rem; font-size: 1.4rem; }
+  .lyse-collectie .lyse-kaart__info { padding: 1.2rem; }
+  .lyse-collectie .lyse-kaart__koop { padding: 0 1.2rem 1.2rem; }
+  .lyse-collectie .button.lyse-kaart__knop { padding: 0 0.4rem; font-size: 1.3rem; letter-spacing: 0; white-space: nowrap; }
+}
+@media screen and (max-width: 379px) {
+  .lyse-collectie .button.lyse-kaart__knop { font-size: 1.2rem; }
+}
+
+/* Knoppen op één lijn, ook als een sfeerzin langer is */
+.lyse-collectie .lyse-kaart { display: flex; flex-direction: column; }
+.lyse-collectie .lyse-kaart__link { flex: 1; height: auto; }
+.lyse-collectie .lyse-kaart__info { flex: 1; display: flex; flex-direction: column; }
+.lyse-collectie .lyse-kaart__prijs { margin-top: auto; padding-top: var(--ruimte-2); }
+
+/* Aanraakschermen: geurtonen vast onder de sfeerzin in plaats van bij hoveren in het beeld */
+.lyse-kaart__tonen { display: none; }
+@media (hover: none) {
+  .lyse-kaart__tonen { display: block; margin-top: var(--ruimte-2); }
+  .lyse-kaart__tonen .lyse-geurtonen {
+    position: static;
+    transform: none;
+    opacity: 1;
+    width: auto;
+    max-width: none;
+    padding: 0;
+    background: none;
+    border: 0;
+    justify-content: flex-start;
+  }
+}

@@ -5,6 +5,7 @@
   - sizes: optioneel, standaard voor 2 kolommen mobiel / 3 desktop
   - snel_toevoegen: optioneel, standaard true. Knop 'In winkelmand' voor de laagst geprijsde beschikbare maat, zodat hij past bij de 'vanaf'-prijs.
   - standaardmaat: optioneel, true = knop en prijs volgen de eerste beschikbare maat uit Shopify (500 ml), zoals op de productpagina
+  - tonen_vast: optioneel, true = op aanraakschermen staan de geurtonen altijd onder de sfeerzin (daar kun je niet hoveren)
   - rang: optioneel, regel boven de naam (bijv. 'Beste match' in de quizuitslag)
 {% endcomment %}
 {%- liquid
@@ -60,6 +61,9 @@
       {%- if familie != blank -%}<p class="lyse-label">{{ familie }}</p>{%- endif -%}
       <h3 class="lyse-kaart__naam">{{ product.title }}</h3>
       {%- if sfeer != blank -%}<p class="lyse-kaart__sfeer">{{ sfeer }}</p>{%- endif -%}
+      {%- if tonen_vast -%}
+        <div class="lyse-kaart__tonen">{% render 'lyse-geurtonen', product: product %}</div>
+      {%- endif -%}
       <p class="lyse-kaart__prijs">
         {%- if standaardmaat and variant != blank -%}
           {{ variant.price | money }}

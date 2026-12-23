@@ -1,0 +1,80 @@
+{% comment %}
+  lyse studio: de geuren van een collectie, met filterknoppen per geurfamilie.
+  Families zonder product krijgen geen knop. De proefset (tag 'proefset') staat niet tussen de geuren,
+  die heeft een eigen blok. Zonder JavaScript zijn alle geuren zichtbaar en de knoppen verborgen.
+{% endcomment %}
+<div class="color-{{ section.settings.color_scheme }} gradient">
+  <div class="page-width">
+    {%- paginate collection.products by 48 -%}
+      {%- capture kaarten -%}
+        {%- for product in collection.products -%}
+          {%- liquid
+            if section.settings.verberg_proefset and product.tags contains 'proefset'
+              continue
+            endif
+            capture familie_tag
+              render 'lyse-familie', product: product, veld: 'tag'
+            endcapture
+          -%}
+          <li data-familie="{{ familie_tag | strip | downcase | escape }}">
+            {% render 'lyse-productkaart',
+              product: product,
+              sizes: '(min-width: 990px) 320px, 50vw',
+              standaardmaat: true,
+              tonen_vast: true
+            %}
+          </li>
+        {%- endfor -%}
+      {%- endcapture -%}
+
+      <lyse-collectie class="lyse-collectie">
+        <h2 class="visually-hidden">Geuren</h2>
+        {%- if kaarten == blank -%}
+          <p>Hier staan nog geen geuren.</p>
+        {%- else -%}
+          {%- if section.settings.toon_filters -%}
+            <div class="lyse-collectie__filters" role="group" aria-label="Filter op geurfamilie" hidden>
+              <button type="button" class="lyse-collectie__filter" data-filter="" aria-pressed="true">Alles</button>
+              {%- for i in (1..4) -%}
+                {%- liquid
+                  assign key_tag = 'familie_' | append: i | append: '_tag'
+                  assign key_naam = 'familie_' | append: i | append: '_naam'
+                  assign f_tag = settings[key_tag] | downcase | strip
+                  assign zoek = 'data-familie="' | append: f_tag | append: '"'
+                -%}
+                {%- if f_tag != blank and kaarten contains zoek -%}
+                  <button type="button" class="lyse-collectie__filter" data-filter="{{ f_tag | escape }}" aria-pressed="false">
+                    {{- settings[key_naam] | escape -}}
+                  </button>
+                {%- endif -%}
+              {%- endfor -%}
+            </div>
+          {%- endif -%}
+          <ul class="lyse-geuren" role="list">{{ kaarten }}</ul>
+          <p class="visually-hidden" role="status" data-status></p>
+        {%- endif -%}
+      </lyse-collectie>
+
+      {%- if paginate.pages > 1 -%}
+        {% render 'pagination', paginate: paginate, anchor: '' %}
+      {%- endif -%}
+    {%- endpaginate -%}
+  </div>
+</div>
+
+<script src="{{ 'lyse-collectie.js' | asset_url }}" defer="defer"></script>
+
+{% schema %}
+{
+  "name": "lyse: geuren in collectie",
+  "tag": "section",
+  "class": "section lyse-sectie",
+  "enabled_on": { "templates": ["collection"] },
+  "settings": [
+    { "type": "checkbox", "id": "toon_filters", "label": "Filterknoppen per geurfamilie", "default": true, "info": "De namen komen uit Thema-instellingen > lyse studio." },
+    { "type": "checkbox", "id": "verberg_proefset", "label": "Proefset niet tussen de geuren tonen", "default": true, "info": "Herkend aan de producttag 'proefset'." },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Kleurschema", "default": "scheme-1" }
+  ],
+  "presets": [{ "name": "lyse: geuren in collectie" }]
+}
+{% endschema %}
