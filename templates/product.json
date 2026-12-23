@@ -35,6 +35,14 @@
           "type": "price",
           "settings": {}
         },
+        "voordelen": {
+          "type": "lyse_voordelen",
+          "settings": {
+            "voordeel_1": "Dagen later nog fris, ook in de kast",
+            "voordeel_2": "Voor beddengoed, handdoeken en kleding",
+            "voordeel_3": "Gewoon naast je eigen wasmiddel"
+          }
+        },
         "variant_picker": {
           "type": "variant_picker",
           "settings": {
@@ -57,6 +65,10 @@
             "show_gift_card_recipient": false,
             "show_physical_stores": true
           }
+        },
+        "verzend": {
+          "type": "lyse_verzend",
+          "settings": {}
         },
         "vertrouwen": {
           "type": "lyse_vertrouwen",
@@ -85,18 +97,6 @@
           "type": "lyse_koopbalk",
           "settings": {
             "color_scheme": "scheme-1"
-          }
-        },
-        "verzend": {
-          "type": "lyse_verzend",
-          "settings": {}
-        },
-        "voordelen": {
-          "type": "lyse_voordelen",
-          "settings": {
-            "voordeel_1": "Dagen later nog fris, ook in de kast",
-            "voordeel_2": "Voor beddengoed, handdoeken en kleding",
-            "voordeel_3": "Gewoon naast je eigen wasmiddel"
           }
         },
         "noot-katoen": {
@@ -159,6 +159,7 @@
             "naam": "Dennennaald",
             "tag": "dennennaald",
             "woorden": "Groen en kruidig",
+            "beeld": "shopify://shop_images/07_dennennaald.png",
             "icoon": "blad"
           }
         },
@@ -168,6 +169,7 @@
             "naam": "Mos",
             "tag": "mos",
             "woorden": "Aards en vochtig",
+            "beeld": "shopify://shop_images/08_mos.png",
             "icoon": "blad"
           }
         },
@@ -177,6 +179,7 @@
             "naam": "Eucalyptus",
             "tag": "eucalyptus",
             "woorden": "Koel en helder",
+            "beeld": "shopify://shop_images/09_eucalyptus.png",
             "icoon": "blad"
           }
         },
@@ -246,12 +249,54 @@
         "image_zoom": "lightbox",
         "hide_variants": true,
         "enable_video_looping": false,
-        "padding_top": 24,
-        "padding_bottom": 40,
         "lyse_geur_kop": "Wat je ruikt",
         "lyse_geur_linnen": "Bed- en badlinnen",
         "lyse_geur_kleding": "Kleding",
-        "lyse_geur_voorbeeld": true
+        "lyse_geur_voorbeeld": true,
+        "padding_top": 24,
+        "padding_bottom": 40
+      }
+    },
+    "videos": {
+      "type": "lyse-video-carrousel",
+      "blocks": {
+        "video-1": {
+          "type": "video",
+          "settings": {
+            "bijschrift": ""
+          }
+        },
+        "video-2": {
+          "type": "video",
+          "settings": {
+            "bijschrift": ""
+          }
+        },
+        "video-3": {
+          "type": "video",
+          "settings": {
+            "bijschrift": ""
+          }
+        },
+        "video-4": {
+          "type": "video",
+          "settings": {
+            "bijschrift": ""
+          }
+        }
+      },
+      "block_order": [
+        "video-1",
+        "video-2",
+        "video-3",
+        "video-4"
+      ],
+      "settings": {
+        "label": "In gebruik",
+        "kop": "Zo gebruiken anderen het",
+        "tekst": "",
+        "verhouding": "9 / 16",
+        "color_scheme": "scheme-6"
       }
     },
     "testimonials": {
@@ -443,48 +488,6 @@
         "show_rating": false,
         "padding_top": 0,
         "padding_bottom": 28
-      }
-    },
-    "videos": {
-      "type": "lyse-video-carrousel",
-      "blocks": {
-        "video-1": {
-          "type": "video",
-          "settings": {
-            "bijschrift": ""
-          }
-        },
-        "video-2": {
-          "type": "video",
-          "settings": {
-            "bijschrift": ""
-          }
-        },
-        "video-3": {
-          "type": "video",
-          "settings": {
-            "bijschrift": ""
-          }
-        },
-        "video-4": {
-          "type": "video",
-          "settings": {
-            "bijschrift": ""
-          }
-        }
-      },
-      "block_order": [
-        "video-1",
-        "video-2",
-        "video-3",
-        "video-4"
-      ],
-      "settings": {
-        "label": "In gebruik",
-        "kop": "Zo gebruiken anderen het",
-        "tekst": "",
-        "verhouding": "9 / 16",
-        "color_scheme": "scheme-6"
       }
     }
   },
