@@ -4,6 +4,7 @@
   - product
   - sizes: optioneel, standaard voor 2 kolommen mobiel / 3 desktop
   - snel_toevoegen: optioneel, standaard true. Knop 'In winkelmand' voor de laagst geprijsde beschikbare maat, zodat hij past bij de 'vanaf'-prijs.
+  - standaardmaat: optioneel, true = knop en prijs volgen de eerste beschikbare maat uit Shopify (500 ml), zoals op de productpagina
   - rang: optioneel, regel boven de naam (bijv. 'Beste match' in de quizuitslag)
 {% endcomment %}
 {%- liquid
@@ -13,6 +14,13 @@
   endcapture
   assign familie = familie | strip
   assign sfeer = product.metafields.custom.sfeer.value
+
+  if standaardmaat
+    assign variant = product.selected_or_first_available_variant
+  else
+    assign beschikbaar = product.variants | where: 'available', true | sort: 'price'
+    assign variant = beschikbaar | first
+  endif
 -%}
 <article class="lyse-kaart">
   <a href="{{ product.url }}" class="lyse-kaart__link">
@@ -37,15 +45,15 @@
       <h3 class="lyse-kaart__naam">{{ product.title }}</h3>
       {%- if sfeer != blank -%}<p class="lyse-kaart__sfeer">{{ sfeer }}</p>{%- endif -%}
       <p class="lyse-kaart__prijs">
-        {%- if product.price_varies -%}vanaf {% endif -%}
-        {{ product.price_min | money }}
+        {%- if standaardmaat and variant != blank -%}
+          {{ variant.price | money }}
+        {%- else -%}
+          {%- if product.price_varies -%}vanaf {% endif -%}
+          {{ product.price_min | money }}
+        {%- endif -%}
       </p>
     </div>
   </a>
-  {%- liquid
-    assign beschikbaar = product.variants | where: 'available', true | sort: 'price'
-    assign variant = beschikbaar | first
-  -%}
   {%- unless snel_toevoegen == false or variant == blank or variant.available == false -%}
     <product-form class="lyse-kaart__koop" data-section-id="lyse-kaart">
       <div class="product-form__error-message-wrapper" role="alert" hidden>

@@ -98,7 +98,7 @@
             -%}
             {%- if product.id == section.settings.proefset.id -%}{%- continue -%}{%- endif -%}
             <li class="lyse-quiz__product" data-tags="|{{ tags_klein | escape }}|" hidden>
-              {% render 'lyse-productkaart', product: product, rang: 'Alternatief', sizes: '(min-width: 990px) 390px, (min-width: 750px) 33vw, 50vw' %}
+              {% render 'lyse-productkaart', product: product, standaardmaat: true, rang: 'Alternatief', sizes: '(min-width: 990px) 390px, (min-width: 750px) 33vw, 50vw' %}
             </li>
           {%- else -%}
             <li class="lyse-klein">Voeg producten toe aan de collectie om advies te kunnen geven.</li>
