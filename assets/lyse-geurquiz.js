@@ -68,7 +68,7 @@ if (!customElements.get('lyse-geurquiz')) {
         this.uitslag.hidden = false;
         this.uitslag.focus({ preventScroll: true });
         const rustig = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        this.uitslag.scrollIntoView({ block: 'start', behavior: rustig ? 'auto' : 'smooth' });
+        this.uitslag.scrollIntoView({ block: 'nearest', behavior: rustig ? 'auto' : 'smooth' });
       }
 
       opnieuw() {
