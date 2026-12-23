@@ -56,7 +56,9 @@
         >
           <span>
             In winkelmand
-            {%- unless product.has_only_default_variant %} · {{ variant.title | escape }}{% endunless -%}
+            {%- unless product.has_only_default_variant -%}
+              <span class="lyse-kaart__maat"> · {{ variant.title | escape }}</span>
+            {%- endunless -%}
           </span>
           {%- render 'loading-spinner' -%}
         </button>
