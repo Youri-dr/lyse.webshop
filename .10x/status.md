@@ -6,3 +6,4 @@
 - Beloftes blijven staan tijdens de testfase (keuze Youri). Kortingszin blijft ook staan.
 - Open voor livegang: gratis verzending in Shopify van €55 naar €50, zie `docs/beoordeling-conversie.md`.
 - Open voor livegang: voorbeeldgeuren vervangen en dosering van het etiket overnemen.
+- Collectiepagina: banner, filterknoppen, geurtonen op telefoon, proefset in eigen blok. Gebouwd, wacht op merge.
