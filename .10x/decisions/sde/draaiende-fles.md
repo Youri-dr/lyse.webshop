@@ -1,0 +1,9 @@
+# Draaiende fles en geurtonen op de productkaart
+
+- Bij hoveren (muis) of toetsenbordfocus draait de fles één keer rond. Geen effect op aanraakschermen of bij 'minder beweging'.
+- Koppeling: een video bij het product met `draai` in de alt-tekst. Geen video, dan de gewone foto.
+- Het voorbeeldbeeld van de video is ook het stilstaande kaartbeeld, zodat de fles niet verspringt.
+- Achtergrond van de video is `#FAF8F4`, gelijk aan de pagina.
+- Geurtonen komen uit de tags `noot:...`; de kleurblokjes staan in `snippets/lyse-geurtonen.liquid`.
+- Geldt voor `lyse-productkaart` (homepage) en `card-product` (collectie, zoeken, aanbevolen).
+- Open: de achterkant van de fles is leeg, omdat alleen de voorkant van het etiket beschikbaar is.

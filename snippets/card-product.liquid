@@ -41,6 +41,17 @@
     if ratio == 0 or ratio == null
       assign ratio = 1
     endif
+    assign draaivideo = nil
+    for media in card_product.media
+      if media.media_type != 'video'
+        continue
+      endif
+      assign media_alt = media.alt | downcase
+      if media_alt contains 'draai'
+        assign draaivideo = media
+        break
+      endif
+    endfor
   -%}
 
   <product-component view-event-payload="{{ card_product | standard_event_data: 'view', context: product_view_context | escape }}">
@@ -64,6 +75,12 @@
           {%- if card_product.featured_media -%}
             <div class="card__media{% if image_shape and image_shape != 'default' %} shape--{{ image_shape }} color-{{ settings.card_color_scheme }} gradient{% endif %}">
               <div class="media media--transparent media--hover-effect">
+                {%- if draaivideo != nil -%}
+                  {%- capture draai_sizes -%}
+                    (min-width: {{ settings.page_width }}px) {{ settings.page_width | minus: 130 | divided_by: 4 }}px, (min-width: 990px) calc((100vw - 130px) / 4), (min-width: 750px) calc((100vw - 120px) / 3), calc((100vw - 35px) / 2)
+                  {%- endcapture -%}
+                  {% render 'lyse-draai', video: draaivideo, sizes: draai_sizes, alt: card_product.title, lazy_load: lazy_load %}
+                {%- else -%}
                 {% comment %}theme-check-disable ImgLazyLoading{% endcomment %}
                 <img
                   srcset="
@@ -107,7 +124,9 @@
                     height="{{ card_product.media[1].height }}"
                   >
                 {%- endif -%}
+                {%- endif -%}
               </div>
+              {% render 'lyse-geurtonen', product: card_product %}
             </div>
           {%- endif -%}
           <div class="card__content">
