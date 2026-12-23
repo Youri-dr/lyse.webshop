@@ -1,0 +1,40 @@
+{% comment %}
+  lyse studio: subtotaal, verzending en totaal in de winkelmand.
+  Zo is het bedrag hier gelijk aan het bedrag bij het afrekenen.
+  Bedragen uit Thema-instellingen > lyse studio > Winkelmand. Moeten gelijk zijn aan de verzendregels in Shopify.
+  Zonder verzendkosten in de instellingen staat er alleen een subtotaal.
+{% endcomment %}
+{%- liquid
+  assign verzendkosten = settings.verzendkosten | remove: '€' | strip | replace: ',', '.'
+  assign bekend = false
+  if verzendkosten != blank
+    assign bekend = true
+  endif
+  assign kosten = verzendkosten | times: 100 | round
+  assign drempel = settings.gratis_verzending_vanaf | times: 100
+  if drempel > 0 and cart.total_price >= drempel
+    assign kosten = 0
+    assign bekend = true
+  endif
+  if cart.requires_shipping == false
+    assign kosten = 0
+  endif
+-%}
+<dl class="lyse-totalen">
+  <div class="lyse-totalen__rij{% unless bekend %} lyse-totalen__rij--totaal{% endunless %}">
+    <dt>Subtotaal</dt>
+    <dd>{{ cart.total_price | money }}</dd>
+  </div>
+  {%- if bekend -%}
+    {%- unless cart.requires_shipping == false -%}
+      <div class="lyse-totalen__rij">
+        <dt>Verzending</dt>
+        <dd>{% if kosten > 0 %}{{ kosten | money }}{% else %}Gratis{% endif %}</dd>
+      </div>
+    {%- endunless -%}
+    <div class="lyse-totalen__rij lyse-totalen__rij--totaal">
+      <dt>Totaal</dt>
+      <dd>{{ cart.total_price | plus: kosten | money }}</dd>
+    </div>
+  {%- endif -%}
+</dl>

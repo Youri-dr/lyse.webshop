@@ -2,7 +2,7 @@
   lyse studio: geurquiz.
   Elke vraag is een blok met tot 4 antwoorden. Elk antwoord hoort bij een producttag (bijv. familie:ochtend).
   De quiz telt per product hoeveel gekozen tags het heeft (eerdere vragen wegen zwaarder)
-  en toont de best passende producten. Producten komen uit de gekozen collectie (max. 50).
+  en toont één beste match, één alternatief en (als die gekozen is) de proefset. Producten komen uit de gekozen collectie (max. 50).
 {% endcomment %}
 {%- liquid
   assign bron = section.settings.collectie
@@ -22,7 +22,6 @@
 
     <lyse-geurquiz
       class="lyse-quiz__kader"
-      data-aantal="{{ section.settings.aantal_resultaten }}"
     >
       {%- for block in section.blocks -%}
         <fieldset
@@ -87,10 +86,9 @@
       {%- endfor -%}
 
       <div class="lyse-quiz__uitslag" hidden tabindex="-1">
-        <p class="lyse-label">Jouw geuren</p>
         <h3 class="lyse-kop-2">{{ section.settings.uitslag_kop }}</h3>
         <p class="lyse-quiz__geen" hidden>
-          We vonden geen geur die precies past. Deze zijn een goed begin.
+          Geen geur past precies. Dit is een goed begin.
         </p>
 
         <ul class="lyse-quiz__producten" role="list">
@@ -98,20 +96,21 @@
             {%- liquid
               assign tags_klein = product.tags | join: '|' | downcase
             -%}
+            {%- if product.id == section.settings.proefset.id -%}{%- continue -%}{%- endif -%}
             <li class="lyse-quiz__product" data-tags="|{{ tags_klein | escape }}|" hidden>
-              {% render 'lyse-productkaart', product: product %}
+              {% render 'lyse-productkaart', product: product, rang: 'Alternatief', sizes: '(min-width: 990px) 390px, (min-width: 750px) 33vw, 50vw' %}
             </li>
           {%- else -%}
             <li class="lyse-klein">Voeg producten toe aan de collectie om advies te kunnen geven.</li>
           {%- endfor -%}
+          {%- if section.settings.proefset != blank -%}
+            <li class="lyse-quiz__proefset">
+              {% render 'lyse-productkaart', product: section.settings.proefset, rang: 'Twijfel je nog?' %}
+            </li>
+          {%- endif -%}
         </ul>
 
         <div class="lyse-knoppen">
-          {%- if section.settings.proefset != blank -%}
-            <a href="{{ section.settings.proefset.url }}" class="button button--secondary">
-              Twijfel je nog? Probeer de proefset
-            </a>
-          {%- endif -%}
           <button type="button" class="lyse-tekstknop lyse-quiz__opnieuw">Opnieuw beginnen</button>
         </div>
       </div>
@@ -144,7 +143,7 @@
       "type": "richtext",
       "id": "intro",
       "label": "Intro",
-      "default": "<p>Online kun je niet ruiken. Drie korte vragen, en we raden je twee of drie geuren aan.</p>"
+      "default": "<p>Online kun je niet ruiken. Drie korte vragen, en je weet welke geur bij je past.</p>"
     },
     {
       "type": "collection",
@@ -153,32 +152,16 @@
       "info": "Leeg = alle producten. Geef producten tags zoals familie:ochtend, intensiteit:licht en gebruik:linnen."
     },
     {
-      "type": "select",
-      "id": "aantal_resultaten",
-      "label": "Aantal adviezen",
-      "options": [
-        {
-          "value": "2",
-          "label": "2 geuren"
-        },
-        {
-          "value": "3",
-          "label": "3 geuren"
-        }
-      ],
-      "default": "3"
-    },
-    {
       "type": "text",
       "id": "uitslag_kop",
       "label": "Kop boven de uitslag",
-      "default": "Deze geuren passen bij je"
+      "default": "Dit past bij jou"
     },
     {
       "type": "product",
       "id": "proefset",
       "label": "Proefset (optioneel)",
-      "info": "Wordt onder de uitslag als alternatief getoond."
+      "info": "Staat in de uitslag naast de beste match en het alternatief."
     },
     {
       "type": "color_scheme",

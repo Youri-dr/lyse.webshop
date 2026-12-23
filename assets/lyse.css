@@ -1704,6 +1704,18 @@ cart-remove-button .button { color: var(--inkt-zacht); }
 
 .cart__checkout-button.button:not([disabled]):hover { background-color: var(--antraciet); }
 
+/* Winkelmand: subtotaal, verzending, totaal, met ruimte tot de knop */
+.lyse-totalen { margin: 0; display: grid; gap: var(--ruimte-1); }
+.lyse-totalen__rij { display: flex; justify-content: space-between; align-items: baseline; gap: var(--ruimte-3); font-size: 1.4rem; line-height: 2rem; color: var(--inkt-zacht); }
+.lyse-totalen__rij dd { margin: 0; }
+.lyse-totalen__rij--totaal { font-size: 2rem; line-height: 2.8rem; color: var(--antraciet); }
+.lyse-totalen__rij:not(:first-child).lyse-totalen__rij--totaal { margin-top: var(--ruimte-1); padding-top: var(--ruimte-2); border-top: 1px solid var(--lijn); }
+.drawer__footer .cart__ctas,
+.cart__footer .cart__ctas { display: block; margin-top: var(--ruimte-3); }
+.cart__ctas .lyse-betalen { margin-top: 1.2rem; }
+/* De lade heeft één prijskolom: kolomkoppen alleen voor schermlezers */
+.cart-drawer .cart-items thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
 .lyse-leeg-hulp { margin-top: var(--ruimte-3); color: var(--inkt-zacht); }
 
 /* Verzendmoment: resterende tijd op een eigen regel (enige plek met gewicht 500) */
@@ -1819,33 +1831,52 @@ cart-remove-button .button { color: var(--inkt-zacht); }
 }
 .lyse-quiz__uitslag .lyse-knoppen { margin: 0; gap: var(--ruimte-2) var(--ruimte-3); }
 
-/* Compacte productkaart in de uitslag: mobiel een rij, desktop een lage kaart */
+/* Uitslag: één beste match (groter, paarse knop), één alternatief en de proefset */
 .lyse-quiz__uitslag .lyse-kaart .lyse-label,
 .lyse-quiz__uitslag .lyse-kaart__sfeer { display: none; }
 .lyse-quiz__uitslag .lyse-kaart__naam { font-size: 1.8rem; }
 .lyse-quiz__uitslag .lyse-kaart__prijs { margin: 0; font-size: 1.4rem; line-height: 2rem; }
 .lyse-quiz__uitslag .lyse-kaart__knop { white-space: nowrap; }
+.lyse-kaart__rang { margin: 0; font-size: 1.3rem; line-height: 2rem; color: var(--inkt-zacht); }
+
+.lyse-quiz__product--beste .lyse-kaart { box-shadow: inset 0 0 0 2px var(--lavendel-diep); }
+.lyse-quiz__product--beste .lyse-kaart__beeld { margin: 2px 2px 0; }
+.lyse-quiz__product--beste .lyse-kaart__rang { color: var(--lavendel-diep); }
+.lyse-quiz__uitslag .lyse-quiz__product--beste .lyse-kaart__sfeer { display: block; margin: 0; }
+.lyse-quiz__uitslag .lyse-quiz__product--beste .lyse-kaart__naam { font-size: 2.2rem; }
+.lyse-quiz__product--beste .button.lyse-kaart__knop { background: var(--lavendel-diep); color: var(--ivoor); }
+.lyse-quiz__product--beste .button.lyse-kaart__knop:hover { background: var(--antraciet); }
 
 @media screen and (max-width: 749px) {
-  .lyse-quiz__uitslag .lyse-kaart { flex-direction: row; align-items: center; }
-  .lyse-quiz__uitslag .lyse-kaart__link { flex-direction: row; align-items: center; min-width: 0; }
-  .lyse-quiz__uitslag .lyse-kaart__beeld { flex: 0 0 8.8rem; width: 8.8rem; }
+  .lyse-quiz__uitslag .lyse-kaart__link { flex-direction: row; align-items: center; min-width: 0; height: auto; }
   .lyse-quiz__uitslag .lyse-kaart__info { padding: var(--ruimte-2) 1.2rem; min-width: 0; }
-  .lyse-quiz__uitslag .lyse-kaart__koop { flex: 0 0 auto; padding: 0 1.2rem 0 0; }
-  .lyse-quiz__uitslag .lyse-kaart__maat { display: none; }
-  .lyse-quiz__uitslag .lyse-kaart__knop { padding: 0 1.2rem; }
+  .lyse-quiz__uitslag .lyse-kaart__beeld { flex: 0 0 7.2rem; width: 7.2rem; }
+  .lyse-quiz__product--beste .lyse-kaart__link { padding: 1.2rem 1.2rem 0; }
+  .lyse-quiz__uitslag .lyse-quiz__product--beste .lyse-kaart__beeld { flex-basis: 9.6rem; width: 9.6rem; margin: 0; border-radius: var(--radius-s); overflow: hidden; }
+  .lyse-quiz__product--beste .lyse-kaart__koop { padding: 1.2rem; }
+  .lyse-quiz__producten > li:not(.lyse-quiz__product--beste) .lyse-kaart { flex-direction: row; align-items: center; }
+  .lyse-quiz__producten > li:not(.lyse-quiz__product--beste) .lyse-kaart__link { flex: 1; }
+  .lyse-quiz__producten > li:not(.lyse-quiz__product--beste) .lyse-kaart__koop { flex: 0 0 auto; padding: 0 1.2rem 0 0; }
+  .lyse-quiz__producten > li:not(.lyse-quiz__product--beste) .lyse-kaart__maat { display: none; }
+  .lyse-quiz__producten > li:not(.lyse-quiz__product--beste) .lyse-kaart__knop { padding: 0 1.2rem; }
 }
 @media screen and (min-width: 750px) {
   .lyse-quiz__uitslag .lyse-quiz__producten {
     grid-template-columns: none;
     grid-auto-flow: column;
-    grid-auto-columns: minmax(0, 27rem);
-    justify-content: center;
+    grid-auto-columns: minmax(0, 1fr);
+    align-content: stretch;
     gap: var(--ruimte-3);
   }
-  .lyse-quiz__uitslag .lyse-kaart__beeld { aspect-ratio: auto; height: 10rem; }
-  .lyse-quiz__uitslag .lyse-kaart__info { padding: 1.2rem var(--ruimte-3); }
+  .lyse-quiz__uitslag .lyse-quiz__producten:has(.lyse-quiz__proefset) { grid-template-columns: minmax(0, 1.6fr); }
+  .lyse-quiz__uitslag .lyse-kaart__link { height: auto; flex: 1; }
+  .lyse-quiz__uitslag .lyse-kaart__beeld { aspect-ratio: auto; flex: 1 1 8rem; min-height: 8rem; position: relative; }
+  .lyse-quiz__uitslag .lyse-kaart__beeld > * { position: absolute; inset: 0; }
+  .lyse-quiz__uitslag .lyse-kaart__info { padding: var(--ruimte-2) var(--ruimte-3); }
   .lyse-quiz__uitslag .lyse-kaart__koop { padding: 0 var(--ruimte-3) var(--ruimte-3); }
+}
+@media screen and (min-width: 750px) and (max-width: 989px) {
+  .lyse-quiz__uitslag .lyse-kaart__maat { display: none; }
 }
 
 /* Alle antwoordkaarten even groot, ook bij 2 of 3 antwoorden; beelden vullen de kaart */

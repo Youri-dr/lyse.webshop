@@ -20,7 +20,7 @@
         "knop_1_label": "Kies je geur",
         "knop_1_link": "",
         "knop_2_label": "Ontdek de proefset",
-        "knop_2_link": "",
+        "knop_2_link": "shopify://products/test-proefset",
         "color_scheme": "scheme-6"
       }
     },
@@ -113,9 +113,8 @@
         "kop": "Welke geur past bij jou?",
         "intro": "<p>Drie vragen, en je weet welke geur bij je past.</p>",
         "collectie": "",
-        "aantal_resultaten": "3",
-        "uitslag_kop": "Deze geuren passen bij je",
-        "proefset": "",
+        "uitslag_kop": "Dit past bij jou",
+        "proefset": "test-proefset",
         "color_scheme": "scheme-4"
       }
     },
@@ -167,7 +166,8 @@
         "intro": "<p>Elke geur hoort bij een moment van de dag.</p>",
         "collectie": "",
         "color_scheme": "scheme-1"
-      }
+      },
+      "disabled": true
     },
     "sfeerbeeld": {
       "type": "lyse-sfeerbeeld",
@@ -180,7 +180,8 @@
         "link_label": "",
         "link": "",
         "color_scheme": "scheme-2"
-      }
+      },
+      "disabled": true
     },
     "testimonials": {
       "type": "lyse-testimonials",
@@ -233,7 +234,7 @@
     "proefset": {
       "type": "lyse-proefset",
       "settings": {
-        "product": "",
+        "product": "test-proefset",
         "afbeelding": "shopify://shop_images/Vier_lege_glazen_flesjes_op_linnen.png",
         "label": "Proefset",
         "kop": "Eerst ruiken, dan kiezen",
@@ -283,7 +284,8 @@
         "tekst": "",
         "verhouding": "9 / 16",
         "color_scheme": "scheme-6"
-      }
+      },
+      "disabled": true
     },
     "gebruik": {
       "type": "lyse-gebruik",
@@ -411,14 +413,14 @@
   "order": [
     "hero",
     "geurquiz",
+    "testimonials",
     "geuren",
+    "proefset",
+    "gebruik",
+    "faq",
     "sfeerbeeld",
     "geurfamilies",
-    "testimonials",
-    "proefset",
     "videos",
-    "gebruik",
-    "rekenhulp",
-    "faq"
+    "rekenhulp"
   ]
 }
