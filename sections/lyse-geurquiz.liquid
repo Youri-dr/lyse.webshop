@@ -43,20 +43,39 @@
                 assign key_uitleg = 'optie_' | append: i | append: '_uitleg'
                 assign key_tag = 'optie_' | append: i | append: '_tag'
                 assign key_icoon = 'optie_' | append: i | append: '_icoon'
+                assign key_beeld = 'optie_' | append: i | append: '_beeld'
+                assign key_kleur = 'optie_' | append: i | append: '_kleur'
+                assign beeld = block.settings[key_beeld]
+                assign kleur = block.settings[key_kleur]
               -%}
               {%- if block.settings[key_label] != blank -%}
                 <button
                   type="button"
-                  class="lyse-quiz__antwoord"
+                  class="lyse-quiz__antwoord{% if beeld != blank %} lyse-quiz__antwoord--beeld{% endif %}"
                   data-tag="{{ block.settings[key_tag] | downcase | strip | escape }}"
+                  {% if kleur != blank and beeld == blank %}style="--antwoord-kleur: {{ kleur }};"{% endif %}
                 >
-                  {%- if block.settings[key_icoon] != 'geen' -%}
-                    {% render 'lyse-icoon', naam: block.settings[key_icoon] %}
+                  {%- if beeld != blank -%}
+                    {{
+                      beeld
+                      | image_url: width: 800
+                      | image_tag:
+                        class: 'lyse-quiz__beeld',
+                        widths: '300, 400, 600, 800',
+                        sizes: '(min-width: 990px) 240px, 50vw',
+                        loading: 'lazy',
+                        alt: ''
+                    }}
                   {%- endif -%}
-                  <span class="lyse-quiz__antwoord-label">{{ block.settings[key_label] }}</span>
-                  {%- if block.settings[key_uitleg] != blank -%}
-                    <span class="lyse-quiz__antwoord-uitleg">{{ block.settings[key_uitleg] }}</span>
-                  {%- endif -%}
+                  <span class="lyse-quiz__antwoord-tekst">
+                    {%- if block.settings[key_icoon] != 'geen' and beeld == blank -%}
+                      {% render 'lyse-icoon', naam: block.settings[key_icoon] %}
+                    {%- endif -%}
+                    <span class="lyse-quiz__antwoord-label">{{ block.settings[key_label] }}</span>
+                    {%- if block.settings[key_uitleg] != blank -%}
+                      <span class="lyse-quiz__antwoord-uitleg">{{ block.settings[key_uitleg] }}</span>
+                    {%- endif -%}
+                  </span>
                 </button>
               {%- endif -%}
             {%- endfor -%}
@@ -244,6 +263,17 @@
           "default": "geen"
         },
         {
+          "type": "image_picker",
+          "id": "optie_1_beeld",
+          "label": "Achtergrondbeeld",
+          "info": "Liggend of vierkant, rustig beeld. Zonder beeld krijgt de kaart het kleurvlak."
+        },
+        {
+          "type": "color",
+          "id": "optie_1_kleur",
+          "label": "Kleurvlak zonder beeld"
+        },
+        {
           "type": "header",
           "content": "Antwoord 2"
         },
@@ -305,6 +335,17 @@
             }
           ],
           "default": "geen"
+        },
+        {
+          "type": "image_picker",
+          "id": "optie_2_beeld",
+          "label": "Achtergrondbeeld",
+          "info": "Liggend of vierkant, rustig beeld. Zonder beeld krijgt de kaart het kleurvlak."
+        },
+        {
+          "type": "color",
+          "id": "optie_2_kleur",
+          "label": "Kleurvlak zonder beeld"
         },
         {
           "type": "header",
@@ -370,6 +411,17 @@
           "default": "geen"
         },
         {
+          "type": "image_picker",
+          "id": "optie_3_beeld",
+          "label": "Achtergrondbeeld",
+          "info": "Liggend of vierkant, rustig beeld. Zonder beeld krijgt de kaart het kleurvlak."
+        },
+        {
+          "type": "color",
+          "id": "optie_3_kleur",
+          "label": "Kleurvlak zonder beeld"
+        },
+        {
           "type": "header",
           "content": "Antwoord 4"
         },
@@ -431,6 +483,17 @@
             }
           ],
           "default": "geen"
+        },
+        {
+          "type": "image_picker",
+          "id": "optie_4_beeld",
+          "label": "Achtergrondbeeld",
+          "info": "Liggend of vierkant, rustig beeld. Zonder beeld krijgt de kaart het kleurvlak."
+        },
+        {
+          "type": "color",
+          "id": "optie_4_kleur",
+          "label": "Kleurvlak zonder beeld"
         }
       ]
     }
