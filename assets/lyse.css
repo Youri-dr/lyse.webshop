@@ -1791,3 +1791,22 @@ cart-remove-button .button { color: var(--inkt-zacht); }
   .lyse-quiz__antwoord { aspect-ratio: 1 / 1; }
   .lyse-quiz__antwoord-uitleg { display: none; }
 }
+
+/* Geurquiz: kader houdt bij elke vraag dezelfde hoogte.
+   Alle vragen liggen op dezelfde plek; verborgen vragen tellen mee voor de hoogte maar zijn onzichtbaar. */
+.lyse-quiz__kader { display: grid; }
+.lyse-quiz__kader > .lyse-quiz__vraag { grid-area: 1 / 1; }
+.lyse-quiz__kader > .lyse-quiz__vraag[hidden] { display: block; visibility: hidden; }
+.lyse-quiz__kader:has(.lyse-quiz__uitslag:not([hidden])) > .lyse-quiz__vraag { display: none; }
+
+/* Alle antwoordkaarten even groot, ook bij 2 of 3 antwoorden; beelden vullen de kaart */
+.lyse-quiz__antwoorden {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--ruimte-3);
+}
+.lyse-quiz__antwoord { flex: 0 0 calc((100% - var(--ruimte-3)) / 2); }
+@media screen and (min-width: 750px) {
+  .lyse-quiz__antwoord { flex-basis: calc((100% - 3 * var(--ruimte-3)) / 4); }
+}
