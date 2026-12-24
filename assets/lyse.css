@@ -2029,30 +2029,17 @@ cart-remove-button .button { color: var(--inkt-zacht); }
 /* In de kleine beelden van de quizuitslag is er geen ruimte voor geurtonen */
 .lyse-quiz__uitslag .lyse-geurtonen { display: none; }
 
-/* ---------- Collectiepagina: filterknoppen per geurfamilie ---------- */
-.lyse-collectie { display: block; }
-.lyse-collectie__filters { display: flex; flex-wrap: wrap; gap: var(--ruimte-2); }
-.lyse-collectie__filters[hidden],
-.lyse-collectie li[hidden] { display: none; }
-.lyse-collectie__filter {
-  display: inline-flex;
-  align-items: center;
-  min-height: 4.4rem;
-  padding: 0 1.8rem;
-  border: 1px solid var(--taupe);
-  border-radius: 999px;
-  background: transparent;
-  color: var(--antraciet);
-  font: inherit;
-  font-size: 1.5rem;
-  cursor: pointer;
-}
-.lyse-collectie__filter:hover { border-color: var(--antraciet); }
-.lyse-collectie__filter[aria-pressed='true'] { background: var(--antraciet); border-color: var(--antraciet); color: var(--ivoor); }
+/* ---------- Collectiepagina: standaardfilters, daaronder veel lucht rond de flessen ---------- */
+.lyse-collectie { display: block; padding: var(--ruimte-4) 0 var(--ruimte-6); }
+/* Het aantal van Shopify telt de proefset mee, die hier niet tussen de geuren staat */
+.lyse-collectie .product-count,
+.lyse-collectie .mobile-facets__count { display: none; }
+.lyse-collectie .lyse-geuren { padding-top: var(--ruimte-4); row-gap: var(--ruimte-6); }
 
-@media screen and (max-width: 749px) {
-  .lyse-collectie__filters { gap: 0.6rem; }
-  .lyse-collectie__filter { padding: 0 1.3rem; font-size: 1.4rem; }
+@media screen and (min-width: 750px) {
+  .lyse-collectie { padding: var(--ruimte-5) 0 12rem; }
+  .lyse-collectie .lyse-geuren { padding-top: var(--ruimte-6); row-gap: 9.6rem; column-gap: var(--ruimte-5); }
+  .lyse-collectie .lyse-geuren .lyse-kaart__info { padding: var(--ruimte-5) 0 var(--ruimte-3); }
 }
 
 /* Prijsregels op één lijn, ook als een sfeerzin langer is */
@@ -2078,14 +2065,6 @@ cart-remove-button .button { color: var(--inkt-zacht); }
 }
 
 /* ---------- Productkaarten op homepage en collectiepagina: de fles centraal, geen vlak eronder ---------- */
-.lyse-collectie__kop {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--ruimte-3);
-  margin-bottom: var(--ruimte-4);
-}
 .lyse-geuren { row-gap: var(--ruimte-5); }
 .lyse-geuren .lyse-kaart { background: transparent; border-radius: 0; text-align: center; }
 .lyse-geuren .lyse-kaart__beeld { background: transparent; overflow: hidden; }
@@ -2093,9 +2072,6 @@ cart-remove-button .button { color: var(--inkt-zacht); }
 .lyse-geuren .lyse-draai { transform: scale(1.2); }
 .lyse-geuren .lyse-kaart__info { padding: var(--ruimte-3) 0 var(--ruimte-2); }
 .lyse-geuren .lyse-kaart__tonen .lyse-geurtonen { justify-content: center; }
-@media screen and (max-width: 749px) {
-  .lyse-collectie__kop { margin-bottom: var(--ruimte-3); }
-}
 
 /* ---------- Productpagina op desktop: foto schaalt mee met de schermhoogte, zodat de geurtonen direct in beeld staan ---------- */
 @media screen and (min-width: 990px) {

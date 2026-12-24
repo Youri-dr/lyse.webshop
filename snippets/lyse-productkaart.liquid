@@ -7,6 +7,7 @@
   - standaardmaat: optioneel, true = knop en prijs volgen de eerste beschikbare maat uit Shopify (500 ml), zoals op de productpagina
   - tonen_vast: optioneel, true = op aanraakschermen staan de geurtonen altijd onder de sfeerzin (daar kun je niet hoveren)
   - plusknop: optioneel, true = prijs en maat op één regel met een klein plusje, in plaats van de brede knop
+  - toon_familie: optioneel, false = geen familielabel boven de naam
   - rang: optioneel, regel boven de naam (bijv. 'Beste match' in de quizuitslag)
 {% endcomment %}
 {%- liquid
@@ -72,7 +73,7 @@
     </div>
     <div class="lyse-kaart__info">
       {%- if rang != blank -%}<p class="lyse-kaart__rang">{{ rang }}</p>{%- endif -%}
-      {%- if familie != blank -%}<p class="lyse-label">{{ familie }}</p>{%- endif -%}
+      {%- if familie != blank and toon_familie != false -%}<p class="lyse-label">{{ familie }}</p>{%- endif -%}
       <h3 class="lyse-kaart__naam">{{ product.title }}</h3>
       {%- if sfeer != blank -%}<p class="lyse-kaart__sfeer">{{ sfeer }}</p>{%- endif -%}
       {%- if tonen_vast -%}
