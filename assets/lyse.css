@@ -2442,3 +2442,32 @@ cart-remove-button .button { color: var(--inkt-zacht); }
   .cart-drawer .cart__ctas { margin-top: var(--ruimte-2); }
   .cart-drawer .cart__ctas .lyse-betalen { margin-top: var(--ruimte-2); }
 }
+
+/* ---------- Gratis proefflesje als cadeau ---------- */
+.lyse-cadeau {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  margin: var(--ruimte-3) 0 0;
+  padding: 1.2rem var(--ruimte-3);
+  background: var(--ivoor);
+  border-radius: var(--radius-m);
+  color: var(--antraciet);
+}
+.lyse-cadeau__beeld { display: grid; place-items: center; flex: none; width: 4.4rem; height: 4.4rem; border-radius: 999px; background: var(--lavendel-zacht); color: var(--lavendel-diep); }
+.lyse-cadeau p { margin: 0; }
+.lyse-cadeau__kop { font-size: 1.6rem; line-height: 1.4; }
+.lyse-cadeau .lyse-klein { color: var(--inkt-zacht); }
+
+.lyse-totalen__rij--cadeau { color: var(--lavendel-diep); }
+
+.lyse-quiz__cadeau:not([hidden]) { display: flex; align-items: center; gap: var(--ruimte-2); margin: var(--ruimte-2) 0 0; font-size: 1.4rem; line-height: 1.4; color: var(--antraciet); }
+.lyse-quiz__cadeau .lyse-icoon { flex: none; width: 2rem; height: 2rem; color: var(--lavendel-diep); }
+
+@media screen and (max-width: 749px) {
+  .product__info-container > .lyse-cadeau { order: -1; margin: var(--ruimte-2) 0; }
+  .cart-drawer .lyse-totalen__rij--cadeau { grid-column: 1 / -1; }
+  .cart-drawer .lyse-proefflesje { padding: 1.2rem; }
+  .cart-drawer .lyse-proefflesje .lyse-proefflesje__tekst { margin-bottom: 1rem; }
+  .cart-drawer .lyse-proefflesje__vlak { width: 4rem; height: 4rem; }
+}

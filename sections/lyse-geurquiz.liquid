@@ -131,6 +131,14 @@
           {%- endif -%}
         </ul>
 
+        {%- comment -%} lyse-geurquiz.js zet deze regel in de kaart van de beste match {%- endcomment -%}
+        {%- if settings.proefflesje_tonen and settings.proefflesje_quiz != blank -%}
+          <span class="lyse-quiz__cadeau" hidden>
+            {%- render 'lyse-icoon', naam: 'flesje' -%}
+            <span>{{ settings.proefflesje_quiz }}</span>
+          </span>
+        {%- endif -%}
+
         <div class="lyse-knoppen">
           <button type="button" class="lyse-tekstknop lyse-quiz__opnieuw">Opnieuw beginnen</button>
         </div>

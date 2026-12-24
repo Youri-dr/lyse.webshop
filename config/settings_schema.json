@@ -137,14 +137,33 @@
       {
         "type": "checkbox",
         "id": "proefflesje_tonen",
-        "label": "Laat klanten in de winkelmand een geurfamilie kiezen voor hun gratis proefflesje",
+        "label": "Geef bij elke bestelling een gratis proefflesje",
+        "info": "Te zien onder de koopknop, bij de uitslag van de geurquiz en in de winkelmand. Daar kiest de klant een geurfamilie.",
         "default": true
       },
       {
         "type": "text",
-        "id": "proefflesje_tekst",
-        "label": "Tekst",
-        "default": "Gratis proefflesje bij elke bestelling"
+        "id": "proefflesje_kop",
+        "label": "Productpagina: kop",
+        "default": "Je krijgt er een geur bij"
+      },
+      {
+        "type": "text",
+        "id": "proefflesje_uitleg",
+        "label": "Productpagina: uitleg",
+        "default": "Een gratis proefflesje naar keuze. Kies het in je winkelmand."
+      },
+      {
+        "type": "text",
+        "id": "proefflesje_quiz",
+        "label": "Geurquiz: regel bij de uitslag",
+        "default": "Met een gratis proefflesje van een andere geur."
+      },
+      {
+        "type": "text",
+        "id": "proefflesje_mand",
+        "label": "Winkelmand: kop",
+        "default": "Kies je cadeau: een gratis proefflesje"
       },
       {
         "type": "header",

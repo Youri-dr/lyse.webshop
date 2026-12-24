@@ -1,18 +1,12 @@
 {% comment %}
   Productblok: vertrouwen direct onder de koopknop.
-  - het gratis proefflesje (aanbod bij de knop)
+  (het gratis proefflesje staat in lyse-cadeau, vlak onder de koopknop)
   - tot drie korte beloftes met lijnicoon
   - een tweede, zachtere CTA naar de proefset
   Parameters: block, product
 {% endcomment %}
 <div class="lyse-vertrouwen" {{ block.shopify_attributes }}>
   <ul class="lyse-vertrouwen__lijst" role="list">
-    {%- if settings.proefflesje_tonen and block.settings.toon_proefflesje -%}
-      <li>
-        {% render 'lyse-icoon', naam: 'flesje' %}
-        <span>{{ settings.proefflesje_tekst }}</span>
-      </li>
-    {%- endif -%}
     {%- for i in (1..3) -%}
       {%- liquid
         assign key_tekst = 'belofte_' | append: i

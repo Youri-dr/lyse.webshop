@@ -81,7 +81,10 @@ if (!customElements.get('lyse-geurquiz')) {
           const knop = s.product.querySelector('.lyse-kaart__knop');
           if (knop) knop.classList.toggle('button--secondary', !beste);
           this.lijst.insertBefore(s.product, this.proefset);
-          if (beste) this.zetWaarom(s);
+          if (beste) {
+            this.zetWaarom(s);
+            this.zetCadeau(s);
+          }
         });
         this.lijst.querySelectorAll('li:not([hidden]) img').forEach((img) => (img.loading = 'eager'));
       }
@@ -96,6 +99,15 @@ if (!customElements.get('lyse-geurquiz')) {
           ? `Past bij jouw ${raak.length > 1 ? 'keuzes' : 'keuze'}: ${raak.map((k) => k.label.toLowerCase()).join(', ')}.`
           : 'Geen geur past precies. Dit is een goed begin.';
         (product.querySelector('.lyse-kaart__sfeer') || naam).after(zin);
+      }
+
+      // Het gratis proefflesje, onder de prijs van de beste match. Verhuist mee bij een nieuwe uitslag.
+      zetCadeau({ product }) {
+        const regel = this.querySelector('.lyse-quiz__cadeau');
+        const info = product.querySelector('.lyse-kaart__info');
+        if (!regel || !info) return;
+        info.append(regel);
+        regel.hidden = false;
       }
 
       toonLaden() {
