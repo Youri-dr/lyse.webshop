@@ -1,0 +1,15 @@
+{% comment %}
+  lyse studio: het gratis proefflesje als cadeau, direct onder de koopknop.
+  Teksten: Thema-instellingen > lyse studio > Gratis proefflesje.
+{% endcomment %}
+{%- if settings.proefflesje_tonen and settings.proefflesje_kop != blank -%}
+  <div class="lyse-cadeau">
+    <span class="lyse-cadeau__beeld">{% render 'lyse-icoon', naam: 'flesje' %}</span>
+    <div>
+      <p class="lyse-cadeau__kop">{{ settings.proefflesje_kop }}</p>
+      {%- if settings.proefflesje_uitleg != blank -%}
+        <p class="lyse-klein">{{ settings.proefflesje_uitleg }}</p>
+      {%- endif -%}
+    </div>
+  </div>
+{%- endif -%}

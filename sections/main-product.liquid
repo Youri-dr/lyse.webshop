@@ -499,13 +499,18 @@
                   {%- comment -%} lyse: betaalmethodes direct onder de betaalknop (aan/uit in blok 'lyse: vertrouwen') {%- endcomment -%}
                   {%- liquid
                     assign toon_betalen = false
+                    assign toon_cadeau = false
                     for b in section.blocks
+                      if b.type == 'lyse_vertrouwen' and b.settings.toon_proefflesje
+                        assign toon_cadeau = true
+                      endif
                       if b.type == 'lyse_vertrouwen' and b.settings.toon_betaalmethodes
                         assign toon_betalen = true
                       endif
                     endfor
                   -%}
                   {%- if toon_betalen -%}{% render 'lyse-betaalmethodes' %}{%- endif -%}
+                  {%- if toon_cadeau -%}{% render 'lyse-cadeau' %}{%- endif -%}
                 {%- when 'rating' -%}
                   {%- if product.metafields.reviews.rating.value != blank -%}
                     <div class="rating-wrapper">
@@ -966,7 +971,7 @@
         {
           "type": "checkbox",
           "id": "toon_proefflesje",
-          "label": "Toon het gratis proefflesje",
+          "label": "Toon het gratis proefflesje onder de koopknop",
           "default": true,
           "info": "Tekst pas je aan in Thema-instellingen > lyse studio."
         },

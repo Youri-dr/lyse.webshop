@@ -32,6 +32,11 @@
             /* Niet doorgeven aan <cart-items>: Dawn ziet elke 'change' als een aantal-wijziging
                en toont dan 'alleen toevoegen in stappen van'. */
             e.stopPropagation();
+            /* Laat de keuze meteen zien bij het totaal */
+            const keuze = e.target.value === 'Verras me' ? 'verrassing' : e.target.value;
+            document.querySelectorAll('[data-lyse-proefkeuze]').forEach((el) => {
+              el.textContent = keuze;
+            });
             post('cart/update.js', { attributes: { Proefflesje: e.target.value } }).catch(() => {});
           });
         }

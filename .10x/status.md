@@ -11,3 +11,4 @@
 - Geurquiz: grote uitslag klaar. Laadscherm met wasmachine klaar. Rustige groei en geurtonen klaar. Eerst groeien, dan uitslag tonen: wacht op merge.
 - Homepage: meer lucht, titel vragen in het midden, stappen compact op telefoon, eerste vraag vervangen. Ervaringen en sterren uit één lijst in Shopify (metaobject ervaring). Gebouwd, wacht op merge.
 - Winkelmand: tweede geur, meer ruimte op telefoon, twee fouten hersteld. Gebouwd, wacht op merge.
+- Proefflesje als cadeau op productpagina, quizuitslag en winkelmand. Gebouwd, wacht op merge.

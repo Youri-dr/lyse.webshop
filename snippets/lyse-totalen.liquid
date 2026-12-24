@@ -32,6 +32,18 @@
         <dd>{% if kosten > 0 %}{{ kosten | money }}{% else %}Gratis{% endif %}</dd>
       </div>
     {%- endunless -%}
+    {%- if settings.proefflesje_tonen -%}
+      {%- liquid
+        assign proef_keuze = cart.attributes['Proefflesje'] | default: 'Verras me'
+        if proef_keuze == 'Verras me'
+          assign proef_keuze = 'verrassing'
+        endif
+      -%}
+      <div class="lyse-totalen__rij lyse-totalen__rij--cadeau">
+        <dt>Proefflesje · <span data-lyse-proefkeuze>{{ proef_keuze | escape }}</span></dt>
+        <dd>Gratis</dd>
+      </div>
+    {%- endif -%}
     <div class="lyse-totalen__rij lyse-totalen__rij--totaal">
       <dt>Totaal</dt>
       <dd>{{ cart.total_price | plus: kosten | money }}</dd>
