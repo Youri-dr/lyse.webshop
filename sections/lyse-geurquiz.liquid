@@ -14,15 +14,15 @@
 
 <div class="color-{{ section.settings.color_scheme }} gradient">
   <div id="geurquiz" class="page-width lyse-quiz">
-    <div class="lyse-sectiekop lyse-sectiekop--midden">
-      {%- if section.settings.label != blank -%}<p class="lyse-label">{{ section.settings.label }}</p>{%- endif -%}
-      {%- if section.settings.kop != blank -%}<h2 class="lyse-kop-1">{{ section.settings.kop }}</h2>{%- endif -%}
-      {%- if section.settings.intro != blank -%}<div class="rte">{{ section.settings.intro }}</div>{%- endif -%}
-    </div>
-
     <lyse-geurquiz
       class="lyse-quiz__kader"
     >
+      <div class="lyse-sectiekop lyse-sectiekop--midden lyse-quiz__titel">
+        {%- if section.settings.label != blank -%}<p class="lyse-label">{{ section.settings.label }}</p>{%- endif -%}
+        {%- if section.settings.kop != blank -%}<h2 class="lyse-kop-1">{{ section.settings.kop }}</h2>{%- endif -%}
+        {%- if section.settings.intro != blank -%}<div class="rte">{{ section.settings.intro }}</div>{%- endif -%}
+      </div>
+
       {%- for block in section.blocks -%}
         <fieldset
           class="lyse-quiz__vraag"
@@ -85,11 +85,28 @@
         </fieldset>
       {%- endfor -%}
 
+      {%- comment -%} Kort laadscherm: de fles vult zich met één laag per antwoord. De lagen en labels maakt het script. {%- endcomment -%}
+      <div class="lyse-quiz__laden" hidden tabindex="-1">
+        <div class="lyse-quiz__mengen" aria-hidden="true">
+          <svg class="lyse-quiz__fles" viewBox="0 0 120 200" focusable="false">
+            <defs>
+              <clipPath id="lyse-fles-{{ section.id }}">
+                <path d="M44 40V50C44 58 14 60 14 88V176Q14 190 28 190H92Q106 190 106 176V88C106 60 76 58 76 50V40Z"/>
+              </clipPath>
+            </defs>
+            <path class="lyse-quiz__glas" d="M44 40V50C44 58 14 60 14 88V176Q14 190 28 190H92Q106 190 106 176V88C106 60 76 58 76 50V40Z"/>
+            <g class="lyse-quiz__lagen" clip-path="url(#lyse-fles-{{ section.id }})"></g>
+            <g class="lyse-quiz__druppels"></g>
+            <path class="lyse-quiz__omtrek" d="M44 40V50C44 58 14 60 14 88V176Q14 190 28 190H92Q106 190 106 176V88C106 60 76 58 76 50V40Z"/>
+            <rect class="lyse-quiz__dop" x="38" y="14" width="44" height="26" rx="4"/>
+          </svg>
+          <ul class="lyse-quiz__mix" role="list"></ul>
+        </div>
+        <p class="lyse-quiz__status" role="status" data-begin="We mengen jouw antwoorden" data-eind="Nog even schudden"></p>
+      </div>
+
       <div class="lyse-quiz__uitslag" hidden tabindex="-1">
-        <h3 class="lyse-kop-2">{{ section.settings.uitslag_kop }}</h3>
-        <p class="lyse-quiz__geen" hidden>
-          Geen geur past precies. Dit is een goed begin.
-        </p>
+        <h3 class="visually-hidden">{{ section.settings.uitslag_kop | default: 'Dit past bij jou' }}</h3>
 
         <ul class="lyse-quiz__producten" role="list">
           {%- for product in bron.products limit: 50 -%}
@@ -98,7 +115,7 @@
             -%}
             {%- if product.id == section.settings.proefset.id -%}{%- continue -%}{%- endif -%}
             <li class="lyse-quiz__product" data-tags="|{{ tags_klein | escape }}|" hidden>
-              {% render 'lyse-productkaart', product: product, standaardmaat: true, rang: 'Alternatief', sizes: '(min-width: 990px) 390px, (min-width: 750px) 33vw, 50vw' %}
+              {% render 'lyse-productkaart', product: product, standaardmaat: true, rang: 'Alternatief', sizes: '(min-width: 990px) 540px, (min-width: 750px) 50vw, 100vw' %}
             </li>
           {%- else -%}
             <li class="lyse-klein">Voeg producten toe aan de collectie om advies te kunnen geven.</li>
@@ -154,7 +171,8 @@
     {
       "type": "text",
       "id": "uitslag_kop",
-      "label": "Kop boven de uitslag",
+      "label": "Naam van de uitslag",
+      "info": "Niet zichtbaar. Voorleessoftware leest dit voor bij de uitslag.",
       "default": "Dit past bij jou"
     },
     {

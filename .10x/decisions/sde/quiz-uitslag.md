@@ -1,7 +1,10 @@
-# Quizuitslag in vast vak
+# Quizuitslag en laadscherm
 
-- De uitslag ligt in dezelfde rastercel als de vragen, met `contain: size`. De vragen bepalen de hoogte.
-- Compacte productkaarten: rij op mobiel, lage kaart vanaf 750 px. Past iets niet, dan scrolt alleen de uitslag.
-- Alternatief: vaste hoogte in pixels. Afgewezen, breekt bij langere vragen of andere beelden.
-- Gemeten bij 360, 390, 760, 820 en 1280 px: vak even hoog bij vraag 1-3, uitslag en opnieuw beginnen.
-- Beperking: lokale voorvertoning met nepproducten, niet in de echte winkel getest.
+- Titel, vragen, laadscherm en uitslag liggen in één raster. Titel is onzichtbaar bij laden en uitslag, zijn ruimte blijft.
+- Vanaf 990 px telt de uitslag niet mee voor de hoogte (`contain: size`): vak even hoog als bij de vragen.
+  Op telefoons groeit het vak mee (keuze Youri), zodat de beste match groot kan.
+- Laadscherm: fles vult zich met één laag per antwoord, ongeveer 3,5 seconden. Intussen laden de productfoto's.
+  Kleur aan het eind = familie van de beste match. Bij 'minder beweging' direct naar de uitslag.
+- 'Past bij jouw keuzes' noemt alleen antwoorden waarvan de tag echt bij het product staat.
+- Kaarten in gebroken wit, gelijk aan de achtergrond van de productfoto's.
+- Getest op 360, 390, 768, 1000 en 1440 px in een lokale voorvertoning, niet in Shopify zelf.
