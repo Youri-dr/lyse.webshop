@@ -9,6 +9,27 @@
  */
 {
   "sections": {
+    "plateau": {
+      "type": "lyse-plateau",
+      "settings": {
+        "label": "Wasparfum",
+        "kop": "Je was, als",
+        "tekst": "<p>Een geconcentreerde geur voor je wasmachine. Een scheutje in het bakje van de wasverzachter en je was ruikt er dagen naar.</p>",
+        "knop_1": "Bekijk",
+        "knop_2": "Doe de geurquiz",
+        "product_1": "test-ochtendlinnen",
+        "zin_1": "een zondagochtend",
+        "product_2": "test-pioentuin",
+        "zin_2": "een tuin vol pioenen",
+        "product_3": "test-bosregen",
+        "zin_3": "een bos na de regen",
+        "product_4": "test-haardgloed",
+        "zin_4": "een avond bij de haard",
+        "zelf_draaien": true,
+        "alt": "Vier flessen wasparfum op een rond plateau in ochtendlicht",
+        "color_scheme": "scheme-1"
+      }
+    },
     "hero": {
       "type": "lyse-hero",
       "settings": {
@@ -22,7 +43,8 @@
         "knop_2_label": "Ontdek de proefset",
         "knop_2_link": "shopify://products/test-proefset",
         "color_scheme": "scheme-6"
-      }
+      },
+      "disabled": true
     },
     "geurquiz": {
       "type": "lyse-geurquiz",
@@ -455,13 +477,14 @@
     }
   },
   "order": [
-    "hero",
+    "plateau",
     "geurquiz",
     "testimonials",
     "geuren",
     "proefset",
     "gebruik",
     "faq",
+    "hero",
     "sfeerbeeld",
     "geurfamilies",
     "videos",

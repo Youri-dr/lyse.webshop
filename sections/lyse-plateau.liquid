@@ -1,0 +1,143 @@
+{% comment %}
+  lyse studio: opening van de homepage met de vier flessen op een draaiend plateau.
+  Klik op een geur, klik op een fles of sleep: het plateau draait en de wand, de kop en de knop veranderen mee.
+
+  De beelden staan als bestanden in assets (lyse-plateau-*.webp) en horen bij een vaste volgorde:
+  geur 1 = blauwe wand, geur 2 = roze, geur 3 = groen, geur 4 = oranje. Een andere fles of een ander etiket
+  vraagt dus nieuwe beelden. Naam, prijs, maat en geurnoten komen uit het gekozen product.
+{% endcomment %}
+{%- liquid
+  assign s = section.settings
+  assign eerste = s.product_1
+-%}
+{%- capture beeldmaten -%}(min-width: 990px) 100vw, 206vw{%- endcapture -%}
+<lyse-plateau
+  class="lyse-plateau color-{{ s.color_scheme }}"
+  data-rust="{% for i in (0..3) %}{% assign klein = 'lyse-plateau-r' | append: i | append: '-1600.webp' %}{% assign groot = 'lyse-plateau-r' | append: i | append: '-2560.webp' %}{{ klein | asset_url }} 1600w, {{ groot | asset_url }} 2560w{% unless forloop.last %}|{% endunless %}{% endfor %}"
+  data-draai="{{ 'lyse-plateau-f001.webp' | asset_url }}"
+  data-wind="{{ 'lyse-plateau-w00.webp' | asset_url }}"
+  data-maten="{{ beeldmaten }}"
+  {% if s.zelf_draaien %}data-vanzelf{% endif %}
+>
+  <div class="lyse-plateau__beeld">
+    <img
+      src="{{ 'lyse-plateau-r0-1600.webp' | asset_url }}"
+      srcset="{{ 'lyse-plateau-r0-1600.webp' | asset_url }} 1600w, {{ 'lyse-plateau-r0-2560.webp' | asset_url }} 2560w"
+      sizes="{{ beeldmaten }}"
+      width="2560"
+      height="1067"
+      alt="{{ s.alt | escape }}"
+      loading="eager"
+      fetchpriority="high"
+      draggable="false"
+    >
+    <canvas aria-hidden="true"></canvas>
+  </div>
+
+  <div class="lyse-plateau__keuze">
+    <div class="page-width" role="group" aria-label="Kies een geur">
+      {%- for i in (1..4) -%}
+        {%- liquid
+          assign product_id = 'product_' | append: i
+          assign zin_id = 'zin_' | append: i
+          assign product = s[product_id]
+          assign naam = product.title
+          if product == blank
+            assign naam = 'Geur ' | append: i
+          endif
+          assign variant = product.selected_or_first_available_variant
+        -%}
+        {%- capture noten -%}
+          {%- for tag in product.tags -%}
+            {%- assign kleine_tag = tag | downcase -%}
+            {%- assign begin = kleine_tag | slice: 0, 5 -%}
+            {%- if begin == 'noot:' -%}{{ kleine_tag | remove_first: 'noot:' | strip | replace: '-', ' ' }}|{%- endif -%}
+          {%- endfor -%}
+        {%- endcapture -%}
+        {%- capture regel -%}
+          {%- assign noten_lijst = noten | strip | split: '|' -%}
+          {%- for noot in noten_lijst -%}
+            {%- if forloop.first -%}{{ noot | capitalize }}{%- elsif forloop.last %} en {{ noot }}{%- else -%}, {{ noot }}{%- endif -%}
+          {%- endfor -%}
+          {%- if variant != blank -%}
+            {%- if noten_lijst.size > 0 %} · {% endif -%}
+            {%- unless product.has_only_default_variant -%}{{ variant.title }} · {% endunless -%}
+            {{ variant.price | money }}
+          {%- endif -%}
+        {%- endcapture -%}
+        <button
+          type="button"
+          class="lyse-plateau__geur"
+          aria-pressed="{% if i == 1 %}true{% else %}false{% endif %}"
+          data-naam="{{ naam | escape }}"
+          data-zin="{{ s[zin_id] | escape }}"
+          data-link="{{ product.url | default: routes.all_products_collection_url }}"
+          data-regel="{{ regel | strip | strip_html | escape }}"
+        >
+          {{- naam | escape -}}
+        </button>
+        {%- if i == 1 -%}{%- assign eerste_regel = regel | strip -%}{%- assign eerste_naam = naam -%}{%- endif -%}
+      {%- endfor -%}
+    </div>
+  </div>
+
+  <div class="lyse-plateau__tekst">
+    <div class="page-width">
+      {%- if s.label != blank -%}<p class="lyse-label">{{ s.label }}</p>{%- endif -%}
+      <h1 class="lyse-plateau__kop">
+        {{ s.kop }}
+        <span class="lyse-plateau__wissel" data-doel="zin">{{ s.zin_1 }}</span>
+      </h1>
+      {%- if s.tekst != blank -%}<div class="lyse-plateau__intro">{{ s.tekst }}</div>{%- endif -%}
+      <div class="lyse-plateau__knoppen">
+        <a href="{{ eerste.url | default: routes.all_products_collection_url }}" class="button" data-doel="knop" data-voor="{{ s.knop_1 | escape }}">
+          {{- s.knop_1 }} {{ eerste_naam | escape -}}
+        </a>
+        {%- if s.knop_2 != blank -%}
+          <a href="{{ s.knop_2_link | default: '#geurquiz' }}" class="button button--secondary">{{ s.knop_2 }}</a>
+        {%- endif -%}
+      </div>
+      <p class="lyse-plateau__regel lyse-plateau__wissel" data-doel="regel">{{ eerste_regel }}</p>
+      <p class="visually-hidden" aria-live="polite" data-doel="melding"></p>
+    </div>
+  </div>
+
+  <button type="button" class="lyse-plateau__pauze" aria-pressed="false" aria-label="Beweging stilzetten" hidden>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false">
+      <path class="lyse-plateau__pauze-stil" d="M9.5 8v8M14.5 8v8"/>
+      <path class="lyse-plateau__pauze-speel" stroke-linejoin="round" d="M10 8l6 4-6 4z"/>
+    </svg>
+  </button>
+</lyse-plateau>
+<script src="{{ 'lyse-plateau.js' | asset_url }}" defer="defer"></script>
+
+{% schema %}
+{
+  "name": "lyse: draaiplateau",
+  "tag": "section",
+  "class": "section lyse-plateau-sectie",
+  "limit": 1,
+  "settings": [
+    { "type": "text", "id": "label", "label": "Label boven de kop", "default": "Wasparfum" },
+    { "type": "text", "id": "kop", "label": "Begin van de kop", "default": "Je was, als", "info": "De zin per geur komt erachter." },
+    { "type": "richtext", "id": "tekst", "label": "Tekst", "default": "<p>Een geconcentreerde geur voor je wasmachine. Een scheutje in het bakje van de wasverzachter en je was ruikt er dagen naar.</p>" },
+    { "type": "text", "id": "knop_1", "label": "Knop 1, begin", "default": "Bekijk", "info": "De naam van de gekozen geur komt erachter." },
+    { "type": "text", "id": "knop_2", "label": "Knop 2", "default": "Doe de geurquiz" },
+    { "type": "url", "id": "knop_2_link", "label": "Link knop 2", "info": "Leeg = naar de geurquiz op deze pagina." },
+    { "type": "header", "content": "Geuren", "info": "De volgorde hoort bij de beelden: 1 blauwe wand, 2 roze, 3 groen, 4 oranje. Prijs, maat en geurnoten komen uit het product." },
+    { "type": "product", "id": "product_1", "label": "Geur 1 (blauw)" },
+    { "type": "text", "id": "zin_1", "label": "Zin bij geur 1", "default": "een zondagochtend" },
+    { "type": "product", "id": "product_2", "label": "Geur 2 (roze)" },
+    { "type": "text", "id": "zin_2", "label": "Zin bij geur 2", "default": "een tuin vol pioenen" },
+    { "type": "product", "id": "product_3", "label": "Geur 3 (groen)" },
+    { "type": "text", "id": "zin_3", "label": "Zin bij geur 3", "default": "een bos na de regen" },
+    { "type": "product", "id": "product_4", "label": "Geur 4 (oranje)" },
+    { "type": "text", "id": "zin_4", "label": "Zin bij geur 4", "default": "een avond bij de haard" },
+    { "type": "header", "content": "Beeld" },
+    { "type": "checkbox", "id": "zelf_draaien", "label": "Eén keer vanzelf draaien", "default": true, "info": "Na een paar seconden, als de bezoeker nog niets heeft aangeraakt." },
+    { "type": "text", "id": "alt", "label": "Omschrijving van het beeld", "default": "Vier flessen wasparfum op een rond plateau in ochtendlicht" },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Kleurschema (tekstvlak op telefoon)", "default": "scheme-1" }
+  ],
+  "presets": [{ "name": "lyse: draaiplateau" }]
+}
+{% endschema %}

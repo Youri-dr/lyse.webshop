@@ -7,3 +7,4 @@
 - Open voor livegang: gratis verzending in Shopify van €55 naar €50, zie `docs/beoordeling-conversie.md`.
 - Open voor livegang: voorbeeldgeuren vervangen en dosering van het etiket overnemen.
 - Collectiepagina: banner, filterknoppen, geurtonen op telefoon, proefset in eigen blok. Gebouwd, wacht op merge.
+- Homepage: opening met draaiend plateau (vier geuren, klikbaar). Gebouwd, wacht op merge.

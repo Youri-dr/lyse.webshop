@@ -356,6 +356,168 @@ a:not(.button):not(.header__menu-item):not(.list-menu__item):not(.lyse-kaart__li
   .lyse-hero--beeld-links .lyse-hero__beeld { order: -1; }
 }
 
+/* ---------- Draaiplateau (opening van de homepage) ---------- */
+.lyse-plateau-sectie { margin-top: 0; }
+
+.lyse-plateau {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: rgb(var(--color-background));
+  color: rgb(var(--color-foreground));
+}
+
+.lyse-plateau__beeld {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 0.86;
+  max-height: 60vh;
+  min-height: 28rem;
+  overflow: hidden;
+  background: #B4CDE4; /* wandkleur, tot het beeld er is */
+  touch-action: pan-y;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.lyse-plateau__beeld img,
+.lyse-plateau__beeld canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.lyse-plateau__beeld img { object-fit: cover; object-position: 96.4% 100%; }
+.lyse-plateau__beeld canvas { opacity: 0; cursor: grab; }
+.lyse-plateau__beeld canvas.is-klaar { opacity: 1; }
+.lyse-plateau__beeld.is-gepakt canvas,
+.lyse-plateau__beeld.is-gepakt .lyse-plateau__fles { cursor: grabbing; }
+
+.lyse-plateau__fles {
+  position: absolute;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.lyse-plateau__fles span {
+  position: absolute;
+  left: 50%;
+  top: -1.4rem;
+  transform: translate(-50%, -50%);
+  padding: 0.3rem 1.3rem;
+  border-radius: 999px;
+  background: var(--wit);
+  color: var(--antraciet);
+  font-size: 1.4rem;
+  line-height: 2.4rem;
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 0.2s;
+  pointer-events: none;
+}
+
+@media (hover: hover) {
+  .lyse-plateau__beeld:not(.is-draaiend) .lyse-plateau__fles:hover span { opacity: 1; }
+}
+
+.lyse-plateau__keuze { padding-top: var(--ruimte-2); }
+
+.lyse-plateau__keuze .page-width {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--ruimte-2);
+}
+
+.lyse-plateau__geur {
+  border: 0;
+  border-bottom: 1px solid transparent;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 1.4rem;
+  line-height: 2.4rem;
+  padding: 1rem 0;
+  cursor: pointer;
+  transition: border-color 0.3s;
+}
+
+.lyse-plateau__geur[aria-pressed='true'] { border-bottom-color: currentColor; }
+
+.lyse-plateau__tekst .page-width { padding-top: var(--ruimte-3); padding-bottom: var(--ruimte-5); }
+
+.lyse-plateau__kop {
+  font-size: 3.4rem;
+  line-height: 1.1;
+  font-weight: 300;
+  margin: 0;
+}
+
+.lyse-plateau__kop span { display: block; }
+.lyse-plateau__wissel { transition: opacity 0.28s; }
+.lyse-plateau.is-wissel .lyse-plateau__wissel { opacity: 0; }
+.lyse-plateau__intro { margin: 1rem 0 1.8rem; line-height: 1.5; }
+.lyse-plateau__intro p { margin: 0; }
+.lyse-plateau__knoppen { display: flex; gap: 1.2rem; }
+.lyse-plateau__knoppen .button { flex: 1; min-width: 0; padding: 0 1rem; font-size: 1.5rem; }
+.lyse-plateau__regel { margin: 1.2rem 0 0; font-size: 1.4rem; line-height: 2.2rem; }
+.lyse-plateau__pauze { display: none; }
+
+@media screen and (min-width: 990px) {
+  .lyse-plateau__beeld {
+    aspect-ratio: auto;
+    height: clamp(50rem, 41.66vw, max(66rem, 34.4vw));
+    max-height: none;
+  }
+
+  .lyse-plateau__beeld img { object-position: 100% 75%; }
+
+  /* tekst op de wand, keuze op de tafel; alleen de knoppen vangen de muis */
+  .lyse-plateau__tekst,
+  .lyse-plateau__keuze { position: absolute; left: 0; right: 0; pointer-events: none; color: var(--antraciet); }
+  .lyse-plateau__tekst a,
+  .lyse-plateau__keuze button { pointer-events: auto; }
+  .lyse-plateau__tekst { top: 0; }
+  .lyse-plateau__tekst .page-width { padding-top: clamp(3.4rem, 3.6vw, 6.4rem); padding-bottom: 0; }
+  .lyse-plateau__keuze { bottom: 1.4rem; padding: 0; }
+  .lyse-plateau__keuze .page-width { justify-content: flex-start; gap: clamp(1.6rem, 1.8vw, 2.6rem); }
+  .lyse-plateau__geur { font-size: 1.5rem; padding: 0.8rem 0; }
+
+  .lyse-plateau__kop { font-size: clamp(4rem, 3.7vw, 5.6rem); }
+  .lyse-plateau__intro { max-width: min(46rem, 37vw); margin: var(--ruimte-3) 0 2.2rem; font-size: 1.7rem; }
+  .lyse-plateau__knoppen .button { flex: none; padding: 0 2.4rem; }
+
+  .lyse-plateau__pauze:not([hidden]) {
+    position: absolute;
+    right: 1.6rem;
+    bottom: 1.6rem;
+    display: block;
+    width: 3.2rem;
+    height: 3.2rem;
+    padding: 0;
+    border: 0;
+    border-radius: 999px;
+    background: var(--wit);
+    color: var(--antraciet);
+    cursor: pointer;
+  }
+
+  .lyse-plateau__pauze svg { display: block; width: 100%; height: 100%; }
+}
+
+.lyse-plateau__pauze[aria-pressed='false'] .lyse-plateau__pauze-speel,
+.lyse-plateau__pauze[aria-pressed='true'] .lyse-plateau__pauze-stil { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .lyse-plateau__wissel,
+  .lyse-plateau__fles span { transition: none; }
+}
+
 /* ---------- Productkaart ---------- */
 .lyse-kaart {
   background: var(--zand);
