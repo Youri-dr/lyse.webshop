@@ -1,0 +1,33 @@
+{% comment %}
+  lyse studio: gemiddelde en aantal reviews van een product, als tekst 'gemiddelde|aantal' (bijv. '4.8|24').
+  Geen reviews: lege tekst.
+
+  1. Uit de eigen lijst: Content > Metaobjecten > Ervaring, status Actief, met dit product bij 'Geur'.
+  2. Anders uit de standaardvelden van Shopify bij het product (reviews.rating en reviews.rating_count).
+
+  Shopify geeft hier hooguit 50 ervaringen tegelijk. Staan er meer in de lijst, dan zou het gemiddelde niet
+  meer kloppen: dan tellen alleen de velden bij het product.
+
+  Parameters:
+  - product
+{% endcomment %}
+{%- liquid
+  assign som = 0
+  assign aantal = 0
+  if metaobjects.ervaring.values_count <= 50
+    for ervaring in metaobjects.ervaring.values
+      if ervaring.product.value.id == product.id
+        assign sterren = ervaring.sterren.value | plus: 0
+        assign som = som | plus: sterren
+        assign aantal = aantal | plus: 1
+      endif
+    endfor
+  endif
+  if aantal > 0
+    assign cijfer = som | times: 1.0 | divided_by: aantal | round: 1
+  else
+    assign cijfer = product.metafields.reviews.rating.value.rating
+    assign aantal = product.metafields.reviews.rating_count.value | default: 0 | plus: 0
+  endif
+-%}
+{%- if cijfer != nil and aantal > 0 -%}{{ cijfer }}|{{ aantal }}{%- endif -%}

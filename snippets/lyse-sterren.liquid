@@ -1,8 +1,7 @@
 {% comment %}
   lyse studio: beoordeling op de productkaart, bijv. '★ 4,8 (24 reviews)'.
 
-  Echte cijfers komen uit de standaardvelden van Shopify bij het product:
-  reviews.rating (gemiddelde) en reviews.rating_count (aantal). Zonder echte cijfers staat er niets.
+  Echte cijfers komen uit de eigen lijst met ervaringen (zie lyse-reviewcijfer). Zonder echte cijfers staat er niets.
 
   Testcijfers: alleen als 'Testcijfers tonen' aanstaat in Thema-instellingen > lyse studio, het product nog
   geen echte cijfers heeft én het thema niet gepubliceerd is. In de live winkel verschijnen ze dus nooit.
@@ -10,9 +9,11 @@
   Parameters:
   - product
 {% endcomment %}
+{%- capture reviewcijfer -%}{% render 'lyse-reviewcijfer', product: product %}{%- endcapture -%}
 {%- liquid
-  assign cijfer = product.metafields.reviews.rating.value.rating
-  assign aantal = product.metafields.reviews.rating_count.value | default: 0 | plus: 0
+  assign delen = reviewcijfer | strip | split: '|'
+  assign cijfer = delen[0] | plus: 0
+  assign aantal = delen[1] | plus: 0
 
   if aantal == 0 and settings.sterren_test
     if theme.role == 'unpublished' or theme.role == 'development'
@@ -22,7 +23,7 @@
     endif
   endif
 -%}
-{%- if aantal > 0 and cijfer != nil -%}
+{%- if aantal > 0 -%}
   {%- assign cijfer_tekst = cijfer | round: 1 | append: '' | replace: '.', ',' -%}
   {%- unless cijfer_tekst contains ',' -%}{%- assign cijfer_tekst = cijfer_tekst | append: ',0' -%}{%- endunless -%}
   <p class="lyse-sterren">

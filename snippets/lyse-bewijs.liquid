@@ -4,13 +4,15 @@
 
   Alleen echte cijfers gebruiken.
   - Aantal: metaveld custom.gekozen_door van het product, anders het aantal in dit blok. Leeg = regel niet tonen.
-  - Sterren: metaveld reviews.rating (gevuld door een reviews-app), anders de keuze in dit blok. 'Geen' = geen sterren.
+  - Sterren: gemiddelde uit de eigen lijst met ervaringen (zie lyse-reviewcijfer), anders de keuze in dit blok. 'Geen' = geen sterren.
 
   Parameters: block, product
 {% endcomment %}
+{%- capture reviewcijfer -%}{% render 'lyse-reviewcijfer', product: product %}{%- endcapture -%}
 {%- liquid
+  assign delen = reviewcijfer | strip | split: '|'
   assign aantal = product.metafields.custom.gekozen_door.value | default: block.settings.aantal
-  assign rating = product.metafields.reviews.rating.value.rating | default: block.settings.sterren
+  assign rating = delen[0] | default: block.settings.sterren
   assign rating = rating | plus: 0
   assign procent = rating | times: 20
 -%}

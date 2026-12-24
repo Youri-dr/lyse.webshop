@@ -1,58 +1,96 @@
 {% comment %}
-  lyse studio: testimonials. Echte reacties van klanten of testers.
+  lyse studio: ervaringen. Echte reacties van klanten, zelf bijgehouden.
 
-  Voorbeeldblokken (vinkje 'Dit is een voorbeeld') zijn alleen in de thema-editor zichtbaar,
-  nooit voor bezoekers. Zo staat er nooit per ongeluk een verzonnen review live.
+  De ervaringen staan op één plek: Shopify-beheer > Content > Metaobjecten > Ervaring.
+  Alleen ervaringen met de status Actief verschijnen, op de homepage én op de productpagina.
+  Nieuwste eerst. Op een productpagina staan de ervaringen over dat product vooraan.
+
+  Zolang er nog geen actieve ervaring is, gelden de blokken in de thema-editor. Voorbeeldblokken
+  ziet alleen de editor, nooit een bezoeker. Zo staat er nooit per ongeluk een verzonnen review live.
 {% endcomment %}
-{%- liquid
-  assign zichtbaar = 0
-  for block in section.blocks
-    if block.settings.voorbeeld == false or request.design_mode
-      assign zichtbaar = zichtbaar | plus: 1
+{%- paginate metaobjects.ervaring.values by 250 -%}
+  {%- capture sleutels -%}
+    {%- for ervaring in metaobjects.ervaring.values -%}
+      {%- liquid
+        assign eigen = 0
+        if product != blank and ervaring.product.value.id == product.id
+          assign eigen = 1
+        endif
+        assign dag = ervaring.datum.value | date: '%Y%m%d' | default: '00000000'
+        assign nummer = forloop.index | plus: 1000
+      -%}
+      {{- eigen }}-{{ dag }}-{{ nummer }},
+    {%- endfor -%}
+  {%- endcapture -%}
+  {%- liquid
+    assign sleutels = sleutels | strip | split: ',' | sort | reverse
+    assign echt = sleutels.size
+    assign zichtbaar = echt
+    if echt == 0
+      for block in section.blocks
+        if block.settings.voorbeeld == false or request.design_mode
+          assign zichtbaar = zichtbaar | plus: 1
+        endif
+      endfor
     endif
-  endfor
--%}
-{%- if zichtbaar > 0 -%}
-  <div class="color-{{ section.settings.color_scheme }} gradient">
-    <div id="reviews" class="page-width">
-      <div class="lyse-sectiekop">
-        {%- if section.settings.label != blank -%}<p class="lyse-label">{{ section.settings.label }}</p>{%- endif -%}
-        {%- if section.settings.kop != blank -%}<h2 class="lyse-kop-1">{{ section.settings.kop }}</h2>{%- endif -%}
-      </div>
+  -%}
+  {%- if zichtbaar > 0 -%}
+    <div class="color-{{ section.settings.color_scheme }} gradient">
+      <div id="reviews" class="page-width">
+        <div class="lyse-sectiekop">
+          {%- if section.settings.label != blank -%}<p class="lyse-label">{{ section.settings.label }}</p>{%- endif -%}
+          {%- if section.settings.kop != blank -%}<h2 class="lyse-kop-1">{{ section.settings.kop }}</h2>{%- endif -%}
+        </div>
 
-      <ul class="lyse-quotes" role="list">
-        {%- for block in section.blocks -%}
-          {%- if block.settings.voorbeeld and request.design_mode == false -%}
-            {%- continue -%}
+        <ul class="lyse-quotes" role="list">
+          {%- if echt > 0 -%}
+            {%- for sleutel in sleutels limit: section.settings.aantal -%}
+              {%- assign plek = sleutel | split: '-' | last | minus: 1000 -%}
+              {%- for ervaring in metaobjects.ervaring.values -%}
+                {%- if forloop.index != plek -%}{%- continue -%}{%- endif -%}
+                {%- liquid
+                  assign sterren = ervaring.sterren.value | plus: 0
+                  assign tekst = ervaring.reactie.value | escape | newline_to_br
+                  assign datum = ervaring.datum.value | date: '%d-%m-%Y'
+                -%}
+                <li class="lyse-quote">
+                  {% render 'lyse-ervaring',
+                    sterren: sterren,
+                    tekst: tekst,
+                    naam: ervaring.naam.value,
+                    plaats: ervaring.plaats.value,
+                    over: ervaring.product.value.title,
+                    datum: datum
+                  %}
+                </li>
+              {%- endfor -%}
+            {%- endfor -%}
+          {%- else -%}
+            {%- for block in section.blocks -%}
+              {%- if block.settings.voorbeeld and request.design_mode == false -%}
+                {%- continue -%}
+              {%- endif -%}
+              {%- liquid
+                assign sterren = block.settings.sterren | plus: 0
+                assign tekst = block.settings.quote | escape
+              -%}
+              <li class="lyse-quote" {{ block.shopify_attributes }}>
+                {% render 'lyse-ervaring',
+                  sterren: sterren,
+                  tekst: tekst,
+                  naam: block.settings.naam,
+                  plaats: block.settings.plaats,
+                  over: block.settings.geur,
+                  voorbeeld: block.settings.voorbeeld
+                %}
+              </li>
+            {%- endfor -%}
           {%- endif -%}
-          <li class="lyse-quote" {{ block.shopify_attributes }}>
-            {%- if block.settings.voorbeeld -%}
-              <p class="lyse-quote__voorbeeld">Voorbeeld · alleen zichtbaar in de editor. Vervang door een echte reactie en zet het vinkje uit.</p>
-            {%- endif -%}
-            {%- assign sterren = block.settings.sterren | plus: 0 -%}
-            {%- if sterren > 0 -%}
-              <p class="lyse-quote__sterren" aria-label="{{ sterren }} van 5 sterren">
-                {%- for i in (1..5) -%}
-                  <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" fill="{% if i <= sterren %}currentColor{% else %}none{% endif %}" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9L12 3.5Z"/></svg>
-                {%- endfor -%}
-              </p>
-            {%- endif -%}
-            <blockquote class="lyse-quote__tekst">
-              <p>{{ block.settings.quote }}</p>
-            </blockquote>
-            <p class="lyse-quote__wie">
-              <span>{{ block.settings.naam }}</span>
-              {%- if block.settings.plaats != blank -%}<span class="lyse-klein"> · {{ block.settings.plaats }}</span>{%- endif -%}
-            </p>
-            {%- if block.settings.geur != blank -%}
-              <p class="lyse-quote__geur lyse-klein">Over {{ block.settings.geur }}</p>
-            {%- endif -%}
-          </li>
-        {%- endfor -%}
-      </ul>
+        </ul>
+      </div>
     </div>
-  </div>
-{%- endif -%}
+  {%- endif -%}
+{%- endpaginate -%}
 
 {% schema %}
 {
@@ -61,9 +99,10 @@
   "class": "section lyse-sectie",
   "max_blocks": 9,
   "settings": [
-    { "type": "paragraph", "content": "Gebruik alleen echte reacties, met toestemming. Voorbeeldblokken zijn alleen in de editor zichtbaar." },
+    { "type": "paragraph", "content": "Echte ervaringen vul je in bij Content > Metaobjecten > Ervaring. Ze verschijnen dan op de homepage en de productpagina, en de blokken hieronder vervallen. Gebruik alleen echte reacties, met toestemming." },
     { "type": "text", "id": "label", "label": "Label", "default": "Ervaringen" },
     { "type": "text", "id": "kop", "label": "Kop", "default": "Wat anderen ruiken" },
+    { "type": "range", "id": "aantal", "label": "Hoeveel ervaringen tonen", "min": 3, "max": 12, "step": 3, "default": 6 },
     { "type": "color_scheme", "id": "color_scheme", "label": "Kleurschema", "default": "scheme-1" }
   ],
   "blocks": [
@@ -82,6 +121,8 @@
           "label": "Sterren",
           "options": [
             { "value": "0", "label": "Geen sterren" },
+            { "value": "1", "label": "1" },
+            { "value": "2", "label": "2" },
             { "value": "3", "label": "3" },
             { "value": "4", "label": "4" },
             { "value": "5", "label": "5" }

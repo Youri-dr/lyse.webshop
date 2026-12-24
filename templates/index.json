@@ -306,8 +306,8 @@
         "vraag-1": {
           "type": "vraag",
           "settings": {
-            "vraag": "Hoe gebruik ik wasparfum?",
-            "antwoord": "<p>Doe 10 tot 20 ml in het bakje voor de wasverzachter en was zoals je gewend bent, met je eigen wasmiddel.</p>"
+            "vraag": "Welke geur past bij mij?",
+            "antwoord": "<p>Doe de <a href=\"#geurquiz\">geurquiz</a>. Na drie vragen weet je welke geur bij je past. Liever eerst ruiken? Begin met de proefset.</p>"
           }
         },
         "vraag-2": {
