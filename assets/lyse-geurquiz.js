@@ -118,7 +118,7 @@ if (!customElements.get('lyse-geurquiz')) {
         this.stand('laden');
         voorlezen.textContent = voorlezen.dataset.tekst;
         this.laden.focus({ preventScroll: true });
-        this.laden.scrollIntoView({ block: 'center', behavior: 'smooth' });
+        this.inBeeld();
 
         // om de 0,8 seconde een antwoord, daarna kleurt de trommel in de gevonden geur
         const stap = (i) => {
@@ -129,7 +129,7 @@ if (!customElements.get('lyse-geurquiz')) {
           } else {
             this.laden.classList.add('is-klaar');
             status.replaceChildren(Object.assign(document.createElement('span'), { textContent: 'Jouw geur is klaar' }));
-            this.wacht = setTimeout(() => this.toonUitslag(), 900);
+            this.wacht = setTimeout(() => this.fotosKlaar().then(() => this.vervaag(this.laden, () => this.toonUitslag())), 700);
           }
         };
         this.wacht = setTimeout(() => stap(0), 200);
@@ -154,8 +154,35 @@ if (!customElements.get('lyse-geurquiz')) {
       toonUitslag() {
         this.groeiMee(() => this.stand('uitslag'));
         this.uitslag.focus({ preventScroll: true });
+        this.inBeeld();
+      }
+
+      // Eén scrollbeweging, en alleen als het vak niet al goed in beeld staat.
+      inBeeld() {
+        const { top, bottom } = this.getBoundingClientRect();
         const smal = window.matchMedia('(max-width: 989px)').matches;
-        this.uitslag.scrollIntoView({ block: smal ? 'start' : 'nearest', behavior: this.rustig() ? 'auto' : 'smooth' });
+        const goed = smal ? top >= 0 && top < window.innerHeight * 0.25 : top >= 0 && bottom <= window.innerHeight;
+        if (goed) return;
+        this.scrollIntoView({ block: smal ? 'start' : 'nearest', behavior: this.rustig() ? 'auto' : 'smooth' });
+      }
+
+      // Wacht tot de foto's van de uitslag er echt zijn, maar nooit langer dan 1,5 seconde.
+      fotosKlaar() {
+        const fotos = [...this.lijst.querySelectorAll('li:not([hidden]) img')].map((img) => img.decode().catch(() => {}));
+        return Promise.race([Promise.all(fotos), new Promise((klaar) => setTimeout(klaar, 1500))]);
+      }
+
+      // Oude inhoud eerst zacht weg, dan pas de nieuwe.
+      vervaag(deel, daarna) {
+        if (this.rustig() || !deel.animate) {
+          daarna();
+          return;
+        }
+        const weg = deel.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 200, easing: 'ease', fill: 'forwards' });
+        weg.onfinish = () => {
+          daarna();
+          weg.cancel();
+        };
       }
 
       rustig() {
@@ -169,7 +196,7 @@ if (!customElements.get('lyse-geurquiz')) {
       opnieuw() {
         this.keuzes = [];
         this.querySelectorAll('.lyse-quiz__antwoord').forEach((k) => k.setAttribute('aria-pressed', 'false'));
-        this.groeiMee(() => this.toon(0));
+        this.vervaag(this.uitslag, () => this.groeiMee(() => this.toon(0)));
       }
     }
   );
