@@ -8,4 +8,4 @@
 - Open voor livegang: voorbeeldgeuren vervangen en dosering van het etiket overnemen.
 - Collectiepagina: banner, filterknoppen, geurtonen op telefoon, proefset in eigen blok. Gebouwd, wacht op merge.
 - Homepage: opening met draaiend plateau (vier geuren, klikbaar). Klaar.
-- Geurquiz: laadscherm en grote uitslag. Gebouwd, wacht op merge.
+- Geurquiz: grote uitslag klaar. Laadscherm met wasmachine in plaats van fles, wacht op merge.
