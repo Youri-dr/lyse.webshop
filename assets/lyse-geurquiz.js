@@ -143,12 +143,12 @@ if (!customElements.get('lyse-geurquiz')) {
         const naar = this.offsetHeight;
         if (this.rustig() || !this.animate || Math.abs(naar - van) < 2) return;
         this.classList.add('is-groeiend');
-        const groei = this.animate([{ height: `${van}px` }, { height: `${naar}px` }], { duration: 800, easing: 'cubic-bezier(0.45, 0, 0.2, 1)' });
+        const groei = this.animate([{ height: `${van}px` }, { height: `${naar}px` }], { duration: 600, easing: 'cubic-bezier(0.45, 0, 0.2, 1)' });
         this.groei = groei;
         const klaar = () => {
           if (this.groei === groei) this.classList.remove('is-groeiend');
         };
-        groei.finished.then(klaar, klaar);
+        groei.finished.then(() => setTimeout(klaar, 350), klaar);
       }
 
       toonUitslag() {
