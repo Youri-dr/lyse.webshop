@@ -2053,17 +2053,12 @@ cart-remove-button .button { color: var(--inkt-zacht); }
 @media screen and (max-width: 749px) {
   .lyse-collectie__filters { gap: 0.6rem; }
   .lyse-collectie__filter { padding: 0 1.3rem; font-size: 1.4rem; }
-  .lyse-geuren .button.lyse-kaart__knop { padding: 0 0.4rem; font-size: 1.3rem; letter-spacing: 0; white-space: nowrap; }
-}
-@media screen and (max-width: 379px) {
-  .lyse-geuren .button.lyse-kaart__knop { font-size: 1.2rem; }
 }
 
-/* Knoppen op één lijn, ook als een sfeerzin langer is */
+/* Prijsregels op één lijn, ook als een sfeerzin langer is */
 .lyse-geuren .lyse-kaart { display: flex; flex-direction: column; }
 .lyse-geuren .lyse-kaart__link { flex: 1; height: auto; }
 .lyse-geuren .lyse-kaart__info { flex: 1; display: flex; flex-direction: column; }
-.lyse-geuren .lyse-kaart__prijs { margin-top: auto; padding-top: var(--ruimte-2); }
 
 /* Aanraakschermen: geurtonen vast onder de sfeerzin in plaats van bij hoveren in het beeld */
 .lyse-kaart__tonen { display: none; }
@@ -2082,7 +2077,7 @@ cart-remove-button .button { color: var(--inkt-zacht); }
   }
 }
 
-/* ---------- Productkaarten op homepage en collectiepagina: de fles centraal, geen vlak eronder, paarse koopknop ---------- */
+/* ---------- Productkaarten op homepage en collectiepagina: de fles centraal, geen vlak eronder ---------- */
 .lyse-collectie__kop {
   display: flex;
   flex-wrap: wrap;
@@ -2096,11 +2091,8 @@ cart-remove-button .button { color: var(--inkt-zacht); }
 .lyse-geuren .lyse-kaart__beeld { background: transparent; overflow: hidden; }
 /* De draaibeelden hebben ruime marge rond de fles: inzoomen maakt de fles groter zonder iets af te snijden */
 .lyse-geuren .lyse-draai { transform: scale(1.2); }
-.lyse-geuren .lyse-kaart__info { padding: var(--ruimte-3) 0; }
-.lyse-geuren .lyse-kaart__koop { padding: 0; }
+.lyse-geuren .lyse-kaart__info { padding: var(--ruimte-3) 0 var(--ruimte-2); }
 .lyse-geuren .lyse-kaart__tonen .lyse-geurtonen { justify-content: center; }
-.lyse-geuren .button.lyse-kaart__knop { background: var(--lavendel-diep); color: var(--ivoor); box-shadow: none; }
-.lyse-geuren .button.lyse-kaart__knop:hover { background: var(--antraciet); }
 @media screen and (max-width: 749px) {
   .lyse-collectie__kop { margin-bottom: var(--ruimte-3); }
 }
@@ -2125,4 +2117,43 @@ cart-remove-button .button { color: var(--inkt-zacht); }
   .lyse-product--geur .lyse-geurprofiel { margin-top: var(--ruimte-3); }
   .lyse-product--geur .lyse-geurprofiel .lyse-kop-2 { margin-bottom: 1.2rem; }
   .lyse-product--geur .lyse-noot__beeld { aspect-ratio: auto; height: clamp(9rem, 14vh, 14rem); }
+}
+
+/* ---------- Productkaart met plusje: prijs | maat [+] op één rustige regel ---------- */
+.lyse-kaart__voet { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0 var(--ruimte-3); }
+.lyse-kaart__voet .lyse-kaart__prijs { margin: 0; }
+.lyse-kaart__inhoud { margin-left: 1rem; padding-left: 1rem; border-left: 1px solid var(--lijn); color: var(--inkt-zacht); }
+.lyse-kaart--plus .lyse-kaart__koop,
+.lyse-kaart--plus .lyse-kaart__koop form { display: contents; }
+.lyse-kaart--plus .product-form__error-message-wrapper { order: 1; flex-basis: 100%; justify-content: center; margin: var(--ruimte-2) 0 0; }
+.product-form__submit.lyse-kaart__plus {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 3.6rem;
+  height: 3.6rem;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--lijn);
+  border-radius: var(--radius-s);
+  background: transparent;
+  color: var(--antraciet);
+  cursor: pointer;
+}
+/* Raakvlak van 44 px, ook al is het vierkantje kleiner */
+.lyse-kaart__plus::after { content: ''; position: absolute; inset: -0.5rem; }
+.lyse-kaart__plus > span { display: flex; }
+.lyse-kaart__plus > span svg { width: 1.2rem; height: 1.2rem; }
+.product-form__submit.lyse-kaart__plus:hover { background: var(--lavendel-diep); border-color: var(--lavendel-diep); color: var(--ivoor); }
+.lyse-kaart__plus.loading > span { display: none; }
+.lyse-kaart__plus .loading__spinner { position: static; width: 1.6rem; margin: 0; }
+
+@media screen and (max-width: 749px) {
+  .lyse-geuren .lyse-kaart { text-align: left; }
+  .lyse-geuren .lyse-kaart__tonen .lyse-geurtonen { justify-content: flex-start; }
+  .lyse-kaart__voet { justify-content: space-between; gap: 0; }
+  .lyse-kaart--plus .product-form__error-message-wrapper { justify-content: flex-start; }
+  .lyse-kaart__inhoud { margin-left: 0.6rem; padding-left: 0.6rem; font-size: 1.4rem; }
 }

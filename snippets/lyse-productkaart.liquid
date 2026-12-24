@@ -6,6 +6,7 @@
   - snel_toevoegen: optioneel, standaard true. Knop 'In winkelmand' voor de laagst geprijsde beschikbare maat, zodat hij past bij de 'vanaf'-prijs.
   - standaardmaat: optioneel, true = knop en prijs volgen de eerste beschikbare maat uit Shopify (500 ml), zoals op de productpagina
   - tonen_vast: optioneel, true = op aanraakschermen staan de geurtonen altijd onder de sfeerzin (daar kun je niet hoveren)
+  - plusknop: optioneel, true = prijs en maat op één regel met een klein plusje, in plaats van de brede knop
   - rang: optioneel, regel boven de naam (bijv. 'Beste match' in de quizuitslag)
 {% endcomment %}
 {%- liquid
@@ -35,7 +36,20 @@
     endif
   endfor
 -%}
-<article class="lyse-kaart">
+{%- capture prijs -%}
+  <p class="lyse-kaart__prijs">
+    {%- if standaardmaat and variant != blank -%}
+      {{ variant.price | money }}
+      {%- if plusknop and product.has_only_default_variant != true -%}
+        <span class="lyse-kaart__inhoud">{{ variant.title | escape }}</span>
+      {%- endif -%}
+    {%- else -%}
+      {%- if product.price_varies -%}vanaf {% endif -%}
+      {{ product.price_min | money }}
+    {%- endif -%}
+  </p>
+{%- endcapture -%}
+<article class="lyse-kaart{% if plusknop %} lyse-kaart--plus{% endif %}">
   <a href="{{ product.url }}" class="lyse-kaart__link">
     <div class="lyse-kaart__beeld">
       {%- if draaivideo != nil -%}
@@ -64,16 +78,10 @@
       {%- if tonen_vast -%}
         <div class="lyse-kaart__tonen">{% render 'lyse-geurtonen', product: product %}</div>
       {%- endif -%}
-      <p class="lyse-kaart__prijs">
-        {%- if standaardmaat and variant != blank -%}
-          {{ variant.price | money }}
-        {%- else -%}
-          {%- if product.price_varies -%}vanaf {% endif -%}
-          {{ product.price_min | money }}
-        {%- endif -%}
-      </p>
+      {%- unless plusknop -%}{{ prijs }}{%- endunless -%}
     </div>
   </a>
+  {%- if plusknop -%}<div class="lyse-kaart__voet">{{ prijs }}{%- endif -%}
   {%- unless snel_toevoegen == false or variant == blank or variant.available == false -%}
     <product-form class="lyse-kaart__koop" data-section-id="lyse-kaart">
       <div class="product-form__error-message-wrapper" role="alert" hidden>
@@ -84,19 +92,24 @@
         <button
           type="submit"
           name="add"
-          class="product-form__submit button button--secondary lyse-kaart__knop"
+          class="product-form__submit {% if plusknop %}lyse-kaart__plus{% else %}button button--secondary lyse-kaart__knop{% endif %}"
           aria-label="{{ product.title | escape }}{% unless product.has_only_default_variant %}, {{ variant.title | escape }}{% endunless %} in winkelmand"
         >
-          <span>
-            In winkelmand
-            {%- unless product.has_only_default_variant -%}
-              <span class="lyse-kaart__maat"> · {{ variant.title | escape }}</span>
-            {%- endunless -%}
-          </span>
+          {%- if plusknop -%}
+            <span aria-hidden="true">{{ 'icon-plus.svg' | inline_asset_content }}</span>
+          {%- else -%}
+            <span>
+              In winkelmand
+              {%- unless product.has_only_default_variant -%}
+                <span class="lyse-kaart__maat"> · {{ variant.title | escape }}</span>
+              {%- endunless -%}
+            </span>
+          {%- endif -%}
           {%- render 'loading-spinner' -%}
         </button>
       {%- endform -%}
     </product-form>
     <script src="{{ 'product-form.js' | asset_url }}" defer="defer"></script>
   {%- endunless -%}
+  {%- if plusknop -%}</div>{%- endif -%}
 </article>
