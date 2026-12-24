@@ -4,6 +4,8 @@
   en de korting op een grote fles daarna.
 {% endcomment %}
 {%- assign proefset = section.settings.product -%}
+{%- comment -%} Niet op de pagina van de proefset zelf {%- endcomment -%}
+{%- if proefset == blank or product == blank or proefset.id != product.id -%}
 <div class="color-{{ section.settings.color_scheme }} gradient">
   <div class="page-width lyse-proefset">
     <div class="lyse-proefset__beeld">
@@ -73,6 +75,7 @@
     </div>
   </div>
 </div>
+{%- endif -%}
 
 {% schema %}
 {

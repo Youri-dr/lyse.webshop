@@ -1,6 +1,7 @@
 {% comment %}
   Productblok: de geur als sfeer (metaveld custom.sfeer) en de geurfamilie als label.
-  Parameters: block, product
+  Op de telefoon staan de geurnoten hier als korte regel, omdat het blok 'Wat je ruikt' daar pas onder de koopknop komt.
+  Parameters: block, product, blocks (de blokken van de productsectie, met de geurnoten)
 {% endcomment %}
 {%- liquid
   assign sfeer = product.metafields.custom.sfeer.value | default: block.settings.fallback
@@ -12,6 +13,19 @@
   endcapture
   assign familie = familie | strip
   assign familie_kleur = familie_kleur | strip
+
+  assign tags_tekst = product.tags | join: '|' | downcase | prepend: '|' | append: '|'
+  assign noten = ''
+  for noot in blocks
+    if noot.type != 'lyse_noot' or noot.settings.tag == blank
+      continue
+    endif
+    assign zoek = noot.settings.tag | downcase | strip | prepend: '|noot:' | append: '|'
+    if tags_tekst contains zoek
+      assign noten = noten | append: '|' | append: noot.settings.naam
+    endif
+  endfor
+  assign noten = noten | remove_first: '|' | split: '|'
 -%}
 <div class="lyse-sfeer" {{ block.shopify_attributes }}>
   {%- if block.settings.toon_familie and familie != blank -%}
@@ -21,5 +35,10 @@
   {%- endif -%}
   {%- if sfeer != blank -%}
     <p class="lyse-sfeer__tekst">{{ sfeer }}</p>
+  {%- endif -%}
+  {%- if noten.size > 0 -%}
+    <p class="lyse-sfeer__noten">
+      <span class="visually-hidden">Je ruikt: </span>{{ noten | join: ' · ' | escape }}
+    </p>
   {%- endif -%}
 </div>

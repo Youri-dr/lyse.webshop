@@ -10,3 +10,4 @@
 - Homepage: opening met draaiend plateau (vier geuren, klikbaar). Klaar.
 - Geurquiz: grote uitslag klaar. Laadscherm met wasmachine klaar. Rustige groei en geurtonen klaar. Eerst groeien, dan uitslag tonen: wacht op merge.
 - Homepage: meer lucht, titel vragen in het midden, stappen compact op telefoon, eerste vraag vervangen. Ervaringen en sterren uit één lijst in Shopify (metaobject ervaring). Gebouwd, wacht op merge.
+- Productpagina: koopknop hoger op telefoon, geurregel, minder herhaling, eigen kaarten bij Ook lekker. Gebouwd, wacht op merge.
