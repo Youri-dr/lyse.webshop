@@ -1978,7 +1978,7 @@ cart-remove-button .button { color: var(--inkt-zacht); }
 .lyse-quiz__laden,
 .lyse-quiz__uitslag { grid-area: 1 / 1 / 3 / 2; min-width: 0; scroll-margin-top: 9rem; }
 
-/* Laadscherm: per antwoord valt een druppel en komt er een laag bij, daarna de dop erop en even schudden */
+/* Laadscherm: een wasmachine die draait, met per antwoord een stuk was erbij */
 .lyse-quiz__laden {
   display: flex;
   flex-direction: column;
@@ -1988,54 +1988,21 @@ cart-remove-button .button { color: var(--inkt-zacht); }
   outline: none;
 }
 .lyse-quiz__laden[hidden] { display: none; }
-.lyse-quiz__mengen { display: grid; grid-template-columns: auto 15rem; gap: var(--ruimte-3); }
-.lyse-quiz__fles { display: block; width: 14.4rem; height: 24rem; overflow: visible; }
-.lyse-quiz__glas { fill: var(--wit); }
-.lyse-quiz__omtrek,
-.lyse-quiz__dop { fill: none; stroke: var(--antraciet); stroke-width: 1.5; stroke-linejoin: round; }
-.lyse-quiz__dop { fill: var(--wit); opacity: 0; transform: translateY(-2.4rem); transition: opacity 0.25s, transform 0.3s ease-in; }
-.lyse-quiz__laag { fill: #C9BEE6; transform: translateY(var(--h)); animation: lyse-laag 0.6s calc(0.5s + var(--i) * 0.7s) ease-out forwards; transition: fill 0.5s; }
-.lyse-quiz__laag:nth-last-child(2) { fill: #AC9DD7; }
-.lyse-quiz__laag:nth-last-child(n + 3) { fill: var(--lavendel); }
-.lyse-quiz__laag path { animation: lyse-golf 1.6s linear infinite; }
-.lyse-quiz__druppel { fill: var(--lavendel-diep); opacity: 0; animation: lyse-druppel 0.45s calc(0.1s + var(--i) * 0.7s) ease-in both; }
-.lyse-quiz__mix {
-  list-style: none;
-  display: flex;
-  flex-direction: column-reverse;
-  margin: 0;
-  padding: 9.84rem 0 1.2rem; /* even hoog als de vulling in de fles */
-}
-.lyse-quiz__mix li {
-  flex: 1 1 0;
-  display: flex;
-  align-items: center;
-  gap: var(--ruimte-2);
-  font-size: 1.5rem;
-  line-height: 1.25;
-  opacity: 0;
-  animation: lyse-verschijn 0.4s calc(0.6s + var(--i) * 0.7s) ease forwards;
-}
-.lyse-quiz__mix li::before { content: ''; flex: 0 0 1.6rem; border-top: 1px solid var(--antraciet); }
-.lyse-quiz__status { margin: 0; font-size: 2rem; line-height: 1.3; text-align: center; }
-.lyse-quiz__laden.is-klaar .lyse-quiz__laag { fill: var(--geur); }
-.lyse-quiz__laden.is-klaar .lyse-quiz__dop { opacity: 1; transform: none; }
-.lyse-quiz__laden.is-klaar .lyse-quiz__fles { animation: lyse-schud 0.6s 0.35s ease-in-out; transform-origin: 50% 90%; }
+.lyse-quiz__machine { display: block; width: 18rem; height: auto; }
+.lyse-quiz__kast { fill: var(--wit); stroke: var(--antraciet); stroke-width: 1.5; }
+.lyse-quiz__lijn { fill: none; stroke: var(--antraciet); stroke-width: 1.5; stroke-linecap: round; }
+.lyse-quiz__trommel { fill: var(--ivoor); transition: fill 0.5s; }
+.lyse-quiz__was { transform-origin: 80px 106px; animation: lyse-trommel 1.6s linear infinite; }
+.lyse-quiz__stuk { fill: var(--lavendel); opacity: 0; transition: opacity 0.4s, fill 0.5s; }
+.lyse-quiz__was > :nth-child(2) .lyse-quiz__stuk { fill: #B7A9DE; }
+.lyse-quiz__was > :nth-child(3) .lyse-quiz__stuk { fill: var(--lavendel-diep); }
+.lyse-quiz__stuk.is-erin { opacity: 1; }
+.lyse-quiz__laden.is-klaar .lyse-quiz__trommel { fill: var(--geur); }
+.lyse-quiz__laden.is-klaar .lyse-quiz__was .lyse-quiz__stuk { fill: var(--wit); }
+.lyse-quiz__status { min-height: 2.6rem; margin: 0; font-size: 2rem; line-height: 1.3; text-align: center; }
+.lyse-quiz__status span { display: block; animation: lyse-fade 0.3s ease; }
 
-@keyframes lyse-laag { to { transform: none; } }
-@keyframes lyse-golf { to { transform: translateX(60px); } }
-@keyframes lyse-verschijn { to { opacity: 1; } }
-@keyframes lyse-druppel {
-  0% { opacity: 0; transform: translateY(0); }
-  20% { opacity: 1; }
-  90% { opacity: 1; }
-  100% { opacity: 0; transform: translateY(var(--val)); }
-}
-@keyframes lyse-schud {
-  0%, 100% { transform: none; }
-  20%, 60% { transform: rotate(-6deg); }
-  40%, 80% { transform: rotate(6deg); }
-}
+@keyframes lyse-trommel { to { transform: rotate(360deg); } }
 
 /* Uitslag: de beste match groot, daarnaast (laptop) of eronder (telefoon) het alternatief en de proefset.
    Kaarten in de kleur van de productfoto, met de foto links en de knop altijd onder de tekst. */
@@ -2088,9 +2055,7 @@ cart-remove-button .button { color: var(--inkt-zacht); }
 /* Laptop: de uitslag telt niet mee voor de hoogte, dus het vak blijft gelijk aan de vragen */
 @media screen and (min-width: 990px) {
   .lyse-quiz__uitslag:not([hidden]) { contain: size; overflow-y: auto; }
-  .lyse-quiz__fles { width: 18.6rem; height: 31rem; }
-  .lyse-quiz__mix { padding: 12.7rem 0 1.5rem; }
-  .lyse-quiz__mix li { font-size: 1.7rem; }
+  .lyse-quiz__machine { width: 24rem; }
   .lyse-quiz__uitslag .lyse-kaart__beeld { min-height: 0; }
 }
 

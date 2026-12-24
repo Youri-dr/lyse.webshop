@@ -1,7 +1,7 @@
 // lyse studio: geurquiz.
 // Eén vraag tegelijk. Na de laatste vraag krijgt elk product punten voor elke gekozen tag
 // (eerdere vragen wegen zwaarder) en tonen we één beste match en één alternatief.
-// Tussen de laatste vraag en de uitslag vult een fles zich met de gekozen antwoorden. In die tijd laden de foto's.
+// Tussen de laatste vraag en de uitslag draait een wasmachine en komen de gekozen antwoorden langs. In die tijd laden de foto's.
 if (!customElements.get('lyse-geurquiz')) {
   customElements.define(
     'lyse-geurquiz',
@@ -104,46 +104,35 @@ if (!customElements.get('lyse-geurquiz')) {
           return;
         }
         const antwoorden = this.keuzes.filter(Boolean);
-        const n = antwoorden.length;
-        const hoogte = 108 / n; // de vulling loopt van y = 190 tot y = 82
-        const svg = (html) => new DOMParser().parseFromString(`<svg xmlns="http://www.w3.org/2000/svg">${html}</svg>`, 'image/svg+xml').documentElement.childNodes;
-
-        // bovenste laag eerst, zodat elke nieuwe laag achter de vorige omhoogkomt
-        const lagen = antwoorden.map((_, i) => {
-          const top = 190 - hoogte * (i + 1);
-          return `<g class="lyse-quiz__laag" style="--i:${i};--h:${hoogte + 8}px"><path d="M-60 ${top}q15 -5 30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0V200H-60Z"/></g>`;
-        });
-        this.querySelector('.lyse-quiz__lagen').replaceChildren(...svg(lagen.reverse().join('')));
-        this.querySelector('.lyse-quiz__druppels').replaceChildren(
-          ...svg(antwoorden.map((_, i) => `<path class="lyse-quiz__druppel" style="--i:${i};--val:${190 - hoogte * i}px" d="M60 -14c4 6 6 8.5 6 11.500a6 6 0 0 1-12 0c0-3 2-5.5 6-11.500z"/>`).join(''))
-        );
-        this.querySelector('.lyse-quiz__mix').replaceChildren(
-          ...antwoorden.map(({ label }, i) => {
-            const li = document.createElement('li');
-            li.style.setProperty('--i', i);
-            li.textContent = label;
-            return li;
-          })
-        );
-
         // kleur van de gevonden geur, gelijk aan de wand in de opening van de homepage
         const kleuren = { ochtend: '#A9C8E6', tuin: '#F0AEBB', bos: '#AFC79B', haard: '#EFB47E' };
         const familie = (this.beste?.product.dataset.tags || '').match(/\|familie:([^|]+)\|/)?.[1];
         this.laden.style.setProperty('--geur', kleuren[familie] || '#8C7BC4');
         this.laden.classList.remove('is-klaar');
 
-        const status = this.querySelector('.lyse-quiz__status');
+        const stukken = this.laden.querySelectorAll('.lyse-quiz__stuk');
+        const status = this.laden.querySelector('.lyse-quiz__status');
+        const voorlezen = this.laden.querySelector('[role="status"]');
+        stukken.forEach((stuk) => stuk.classList.remove('is-erin'));
+        status.textContent = '';
         this.stand('laden');
-        status.textContent = status.dataset.begin;
+        voorlezen.textContent = voorlezen.dataset.tekst;
         this.laden.focus({ preventScroll: true });
         this.laden.scrollIntoView({ block: 'center', behavior: 'smooth' });
 
-        const gevuld = 300 + n * 700;
-        this.wacht = setTimeout(() => {
-          this.laden.classList.add('is-klaar');
-          status.textContent = status.dataset.eind;
-          this.wacht = setTimeout(() => this.toonUitslag(), 1100);
-        }, gevuld);
+        // om de 0,8 seconde een antwoord, daarna kleurt de trommel in de gevonden geur
+        const stap = (i) => {
+          if (i < antwoorden.length) {
+            stukken[i]?.classList.add('is-erin');
+            status.replaceChildren(Object.assign(document.createElement('span'), { textContent: antwoorden[i].label }));
+            this.wacht = setTimeout(() => stap(i + 1), 800);
+          } else {
+            this.laden.classList.add('is-klaar');
+            status.replaceChildren(Object.assign(document.createElement('span'), { textContent: 'Jouw geur is klaar' }));
+            this.wacht = setTimeout(() => this.toonUitslag(), 900);
+          }
+        };
+        this.wacht = setTimeout(() => stap(0), 200);
       }
 
       toonUitslag() {

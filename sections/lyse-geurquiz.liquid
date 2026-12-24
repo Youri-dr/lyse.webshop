@@ -85,24 +85,28 @@
         </fieldset>
       {%- endfor -%}
 
-      {%- comment -%} Kort laadscherm: de fles vult zich met één laag per antwoord. De lagen en labels maakt het script. {%- endcomment -%}
+      {%- comment -%} Kort laadscherm: een wasmachine die draait. Per antwoord komt er een stuk was bij en verschijnt het antwoord eronder. {%- endcomment -%}
       <div class="lyse-quiz__laden" hidden tabindex="-1">
-        <div class="lyse-quiz__mengen" aria-hidden="true">
-          <svg class="lyse-quiz__fles" viewBox="0 0 120 200" focusable="false">
-            <defs>
-              <clipPath id="lyse-fles-{{ section.id }}">
-                <path d="M44 40V50C44 58 14 60 14 88V176Q14 190 28 190H92Q106 190 106 176V88C106 60 76 58 76 50V40Z"/>
-              </clipPath>
-            </defs>
-            <path class="lyse-quiz__glas" d="M44 40V50C44 58 14 60 14 88V176Q14 190 28 190H92Q106 190 106 176V88C106 60 76 58 76 50V40Z"/>
-            <g class="lyse-quiz__lagen" clip-path="url(#lyse-fles-{{ section.id }})"></g>
-            <g class="lyse-quiz__druppels"></g>
-            <path class="lyse-quiz__omtrek" d="M44 40V50C44 58 14 60 14 88V176Q14 190 28 190H92Q106 190 106 176V88C106 60 76 58 76 50V40Z"/>
-            <rect class="lyse-quiz__dop" x="38" y="14" width="44" height="26" rx="4"/>
-          </svg>
-          <ul class="lyse-quiz__mix" role="list"></ul>
-        </div>
-        <p class="lyse-quiz__status" role="status" data-begin="We mengen jouw antwoorden" data-eind="Nog even schudden"></p>
+        <svg class="lyse-quiz__machine" viewBox="0 0 160 180" aria-hidden="true" focusable="false">
+          <defs>
+            <clipPath id="lyse-trommel-{{ section.id }}"><circle cx="80" cy="106" r="43"/></clipPath>
+          </defs>
+          <rect class="lyse-quiz__kast" x="10" y="8" width="140" height="164" rx="12"/>
+          <path class="lyse-quiz__lijn" d="M10 40H150M24 24H52"/>
+          <circle class="lyse-quiz__lijn" cx="132" cy="24" r="6"/>
+          <circle class="lyse-quiz__lijn" cx="80" cy="106" r="52"/>
+          <circle class="lyse-quiz__trommel" cx="80" cy="106" r="43"/>
+          <g clip-path="url(#lyse-trommel-{{ section.id }})">
+            <g class="lyse-quiz__was">
+              {%- for hoek in (0..3) -%}
+                <g transform="rotate({{ hoek | times: 90 }} 80 106)"><path class="lyse-quiz__stuk" d="M80 100C66 92 56 80 62 68C68 58 82 64 92 60C104 57 110 70 104 80C99 89 90 92 80 100Z"/></g>
+              {%- endfor -%}
+            </g>
+          </g>
+          <circle class="lyse-quiz__lijn" cx="80" cy="106" r="43"/>
+        </svg>
+        <p class="lyse-quiz__status" aria-hidden="true"></p>
+        <p class="visually-hidden" role="status" data-tekst="We zoeken de geur die bij je past"></p>
       </div>
 
       <div class="lyse-quiz__uitslag" hidden tabindex="-1">
