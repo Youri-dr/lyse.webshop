@@ -8,4 +8,4 @@
 - Homepage ("Kies je geur") toont nu ook 500 ml, gelijk aan collectie, quiz en productpagina.
 - Homepage en collectiepagina delen de kaartstijl (`.lyse-geuren`): geen zandvlak, prijs en maat op één regel met een klein plusje (`plusknop`, naar voorbeeld van Upfront; brede paarse knoppen waren te druk), fles 20% groter in beeld.
 - Kleur per geurfamilie achter de fles: bewust nog niet (keuze Youri).
-- Beoordeling boven de naam (`lyse-sterren`, homepage en collectie): echte cijfers uit de Shopify-velden `reviews.rating` en `reviews.rating_count`. Testcijfers alleen in een niet-gepubliceerd thema (`theme.role`) en uit te zetten met `sterren_test`. Velden zijn nog niet aangemaakt in Shopify.
+- Beoordeling boven de naam (`lyse-sterren`, homepage en collectie): echte cijfers uit de Shopify-velden `reviews.rating` en `reviews.rating_count`. Testcijfers alleen in een niet-gepubliceerd thema (`theme.role`) en uit te zetten met `sterren_test`. Beide velden zijn aangemaakt in Shopify (24 december 2026) en nog leeg.
