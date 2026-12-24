@@ -1,0 +1,36 @@
+{% comment %}
+  lyse studio: één ervaring van een klant, als kaart in het blok 'Ervaringen'.
+
+  Parameters:
+  - sterren: 0 t/m 5 (0 = niet tonen)
+  - tekst: de reactie, al veilig gemaakt voor HTML
+  - naam
+  - plaats: optioneel
+  - over: optioneel, naam van de geur
+  - datum: optioneel, bijv. '14-02-2027'
+  - voorbeeld: optioneel, true = met de melding dat alleen de editor dit toont
+{% endcomment %}
+{%- if voorbeeld -%}
+  <p class="lyse-quote__voorbeeld">Voorbeeld · bezoekers zien dit niet. Verdwijnt zodra je eerste echte ervaring op Actief staat.</p>
+{%- endif -%}
+{%- if sterren > 0 -%}
+  <p class="lyse-quote__sterren" role="img" aria-label="{{ sterren }} van 5 sterren">
+    {%- for i in (1..5) -%}
+      <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" fill="{% if i <= sterren %}currentColor{% else %}none{% endif %}" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9L12 3.5Z"/></svg>
+    {%- endfor -%}
+  </p>
+{%- endif -%}
+<blockquote class="lyse-quote__tekst">
+  <p>{{ tekst }}</p>
+</blockquote>
+<p class="lyse-quote__wie">
+  <span>{{ naam | escape }}</span>
+  {%- if plaats != blank -%}<span class="lyse-klein"> · {{ plaats | escape }}</span>{%- endif -%}
+</p>
+{%- if over != blank or datum != blank -%}
+  <p class="lyse-quote__geur lyse-klein">
+    {%- if over != blank -%}Over {{ over | escape }}{%- endif -%}
+    {%- if over != blank and datum != blank %} · {% endif -%}
+    {{- datum -}}
+  </p>
+{%- endif -%}

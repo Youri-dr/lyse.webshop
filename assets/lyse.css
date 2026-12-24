@@ -1295,6 +1295,14 @@ html { scroll-padding-top: 8rem; }
 }
 .lyse-stap__inhoud .lyse-kop-2 { margin: 0; }
 
+/* Telefoon: icoon links, tekst ernaast. Korter en makkelijker te scannen dan drie gestapelde stappen. */
+@media screen and (max-width: 749px) {
+  .lyse-stappen { gap: var(--ruimte-4); }
+  .lyse-stap { flex-direction: row; align-items: flex-start; text-align: left; gap: var(--ruimte-3); }
+  .lyse-stap__icoon { flex-shrink: 0; margin-bottom: 0; }
+  .lyse-stap__inhoud { align-items: flex-start; gap: var(--ruimte-1); }
+}
+
 /* ---------- Zo werkt het + video's ---------- */
 .lyse-gebruik--video { display: grid; gap: var(--ruimte-5); }
 .lyse-gebruik--video .lyse-gebruik__kop { margin-bottom: 0; }
