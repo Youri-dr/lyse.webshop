@@ -87,8 +87,8 @@ if (!customElements.get('lyse-plateau')) {
         window.addEventListener('pointermove', (e) => this.trek(e), opt);
         window.addEventListener('pointerup', () => this.los(), opt);
         window.addEventListener('pointercancel', () => this.los(), opt);
-        this.addEventListener('pointerenter', (e) => (this.boven = e.pointerType === 'mouse'), opt);
-        this.addEventListener('pointerleave', () => (this.boven = false), opt);
+        // een bewegende muis is iemand die kijkt of kiest; een muis die stilligt telt niet
+        this.addEventListener('pointermove', () => (this.bewogen = performance.now()), opt);
         this.pauzeknop.addEventListener(
           'click',
           () => {
@@ -282,7 +282,7 @@ if (!customElements.get('lyse-plateau')) {
 
       draaiVanzelf() {
         if (this.aangeraakt || this.weg) return;
-        if (this.boven || !this.zichtbaar || this.contains(document.activeElement) || !this.kanDraaien(0, PER_GEUR)) {
+        if (performance.now() - (this.bewogen ?? -Infinity) < 2000 || !this.zichtbaar || this.contains(document.activeElement) || !this.kanDraaien(0, PER_GEUR)) {
           this.vanzelf = setTimeout(() => this.draaiVanzelf(), 1500);
           return;
         }
