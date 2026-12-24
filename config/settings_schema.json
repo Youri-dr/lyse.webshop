@@ -321,6 +321,17 @@
         "id": "dosering_max",
         "label": "Hoogste dosering per was (ml)",
         "default": 20
+      },
+      {
+        "type": "header",
+        "content": "Beoordelingen op productkaarten"
+      },
+      {
+        "type": "checkbox",
+        "id": "sterren_test",
+        "label": "Testcijfers tonen",
+        "default": true,
+        "info": "Voorbeeldcijfers voor producten zonder echte beoordelingen. Alleen zichtbaar zolang dit thema niet gepubliceerd is."
       }
     ]
   },

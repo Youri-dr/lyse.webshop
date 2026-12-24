@@ -2133,3 +2133,10 @@ cart-remove-button .button { color: var(--inkt-zacht); }
   .lyse-kaart--plus .product-form__error-message-wrapper { justify-content: flex-start; }
   .lyse-kaart__inhoud { margin-left: 0.6rem; padding-left: 0.6rem; font-size: 1.4rem; }
 }
+
+/* ---------- Productkaart: beoordeling in paars boven de naam ---------- */
+.lyse-sterren { display: flex; align-items: center; justify-content: center; gap: 0.5rem; margin: 0 0 var(--ruimte-1); font-size: 1.3rem; line-height: calc(20 / 13); color: var(--lavendel-diep); }
+.lyse-sterren svg { flex: none; width: 1.3rem; height: 1.3rem; }
+@media screen and (max-width: 749px) {
+  .lyse-sterren { justify-content: flex-start; }
+}
