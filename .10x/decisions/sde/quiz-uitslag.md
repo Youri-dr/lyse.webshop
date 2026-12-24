@@ -10,3 +10,4 @@
 - Getest op 360, 390, 768, 1000 en 1440 px in een lokale voorvertoning, niet in Shopify zelf.
 - Verandert de hoogte (vooral telefoon), dan groeit of krimpt het vak in 0,8 seconde. Bij 'minder beweging' direct.
 - Geurtonen bij hoveren op alle drie de kaarten met noot-tags. Op aanraakschermen vast onder de tekst van de beste match.
+- Tegen onrust: vragen lopen in elkaar over, laadscherm vervaagt vóór de uitslag, foto's zijn eerst geladen, en de pagina scrollt hooguit één keer.

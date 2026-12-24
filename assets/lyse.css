@@ -269,7 +269,6 @@ a:not(.button):not(.header__menu-item):not(.list-menu__item):not(.lyse-kaart__li
 }
 
 .lyse-fade,
-.lyse-quiz__vraag:not([hidden]),
 .lyse-quiz__laden:not([hidden]),
 .lyse-quiz__uitslag:not([hidden]),
 .lyse-faq__antwoord {
@@ -1975,9 +1974,17 @@ cart-remove-button .button { color: var(--inkt-zacht); }
 .lyse-quiz__kader > .lyse-quiz__vraag { grid-area: 2 / 1; width: 100%; max-width: 88rem; margin: 0 auto; }
 .lyse-quiz__kader.is-laden > .lyse-quiz__titel,
 .lyse-quiz__kader.is-uitslag > .lyse-quiz__titel { visibility: hidden; }
+/* Titel en vragen lopen zacht in elkaar over, zonder leeg paars moment ertussen */
+.lyse-quiz__kader { scroll-margin-top: 9rem; overflow-anchor: none; }
+.lyse-quiz__kader > :is(.lyse-quiz__titel, .lyse-quiz__vraag) { transition: opacity 0.3s ease, visibility 0.3s; }
+.lyse-quiz__kader > .lyse-quiz__vraag[hidden],
+.lyse-quiz__kader:is(.is-laden, .is-uitslag) > .lyse-quiz__titel { opacity: 0; pointer-events: none; }
+@media (prefers-reduced-motion: reduce) {
+  .lyse-quiz__kader > :is(.lyse-quiz__titel, .lyse-quiz__vraag) { transition: none; }
+}
 .lyse-quiz__kader.is-groeiend { overflow: hidden; align-content: start; }
 .lyse-quiz__laden,
-.lyse-quiz__uitslag { grid-area: 1 / 1 / 3 / 2; min-width: 0; scroll-margin-top: 9rem; }
+.lyse-quiz__uitslag { grid-area: 1 / 1 / 3 / 2; min-width: 0; }
 
 /* Laadscherm: een wasmachine die draait, met per antwoord een stuk was erbij */
 .lyse-quiz__laden {
