@@ -2,7 +2,7 @@
   lyse studio: één aanvulling tegelijk in de winkelmand, met één klik toe te voegen.
   - de voordeligste maat in plaats van de huidige (alleen bij meerdere maten in ml)
   - anders een tweede geur, als de bestelling daarmee gratis verzonden wordt
-  - anders de proefset, als die nog niet in de mand zit
+  - anders de proefset, als die nog niet in de mand zit en er minder dan twee flessen in zitten
   Instellingen: Thema-instellingen > lyse studio > Winkelmand.
 {% endcomment %}
 {%- if cart.item_count > 0 -%}
@@ -19,12 +19,20 @@
         endfor
       endif
       if proefset != blank
+        assign aantal_flessen = 0
+        assign proefset_in_mand = false
         for item in cart.items
           if item.product_id == proefset.id
-            assign proefset = nil
-            break
+            assign proefset_in_mand = true
+          elsif item.product.handle contains 'proefset'
+            continue
+          else
+            assign aantal_flessen = aantal_flessen | plus: item.quantity
           endif
         endfor
+        if proefset_in_mand or aantal_flessen >= 2
+          assign proefset = nil
+        endif
       endif
       if proefset != blank and proefset.available == false
         assign proefset = nil
