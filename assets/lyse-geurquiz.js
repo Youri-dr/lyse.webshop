@@ -135,8 +135,24 @@ if (!customElements.get('lyse-geurquiz')) {
         this.wacht = setTimeout(() => stap(0), 200);
       }
 
+      // Verandert de inhoud van hoogte, dan groeit of krimpt het vak rustig mee in plaats van te verspringen.
+      groeiMee(wijzig) {
+        const van = this.offsetHeight;
+        this.groei?.cancel();
+        wijzig();
+        const naar = this.offsetHeight;
+        if (this.rustig() || !this.animate || Math.abs(naar - van) < 2) return;
+        this.classList.add('is-groeiend');
+        const groei = this.animate([{ height: `${van}px` }, { height: `${naar}px` }], { duration: 800, easing: 'cubic-bezier(0.45, 0, 0.2, 1)' });
+        this.groei = groei;
+        const klaar = () => {
+          if (this.groei === groei) this.classList.remove('is-groeiend');
+        };
+        groei.finished.then(klaar, klaar);
+      }
+
       toonUitslag() {
-        this.stand('uitslag');
+        this.groeiMee(() => this.stand('uitslag'));
         this.uitslag.focus({ preventScroll: true });
         const smal = window.matchMedia('(max-width: 989px)').matches;
         this.uitslag.scrollIntoView({ block: smal ? 'start' : 'nearest', behavior: this.rustig() ? 'auto' : 'smooth' });
@@ -153,7 +169,7 @@ if (!customElements.get('lyse-geurquiz')) {
       opnieuw() {
         this.keuzes = [];
         this.querySelectorAll('.lyse-quiz__antwoord').forEach((k) => k.setAttribute('aria-pressed', 'false'));
-        this.toon(0);
+        this.groeiMee(() => this.toon(0));
       }
     }
   );

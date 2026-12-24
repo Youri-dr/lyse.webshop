@@ -8,3 +8,5 @@
 - 'Past bij jouw keuzes' noemt alleen antwoorden waarvan de tag echt bij het product staat.
 - Kaarten in gebroken wit, gelijk aan de achtergrond van de productfoto's.
 - Getest op 360, 390, 768, 1000 en 1440 px in een lokale voorvertoning, niet in Shopify zelf.
+- Verandert de hoogte (vooral telefoon), dan groeit of krimpt het vak in 0,8 seconde. Bij 'minder beweging' direct.
+- Geurtonen bij hoveren op alle drie de kaarten met noot-tags. Op aanraakschermen vast onder de tekst van de beste match.
