@@ -9,3 +9,4 @@
 - Collectiepagina: banner, filterknoppen, geurtonen op telefoon, proefset in eigen blok. Gebouwd, wacht op merge.
 - Homepage: opening met draaiend plateau (vier geuren, klikbaar). Klaar.
 - Geurquiz: grote uitslag klaar. Laadscherm met wasmachine klaar. Rustige groei en geurtonen klaar. Eerst groeien, dan uitslag tonen: wacht op merge.
+- Homepage: meer lucht tussen "Hoe gebruik je" en "Veelgestelde vragen". Gebouwd, wacht op merge.
