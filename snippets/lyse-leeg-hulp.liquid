@@ -1,0 +1,18 @@
+{% comment %}
+  lyse studio: hulpregel in een lege winkelmand, met links naar de geurquiz en de proefset.
+{% endcomment %}
+{%- liquid
+  assign proefset = settings.winkelmand_proefset
+  if proefset == blank
+    for p in collections.all.products limit: 50
+      if p.handle contains 'proefset'
+        assign proefset = p
+        break
+      endif
+    endfor
+  endif
+-%}
+<p class="lyse-klein lyse-leeg-hulp">
+  Twijfel je? Doe de <a href="{{ routes.root_url }}#geurquiz" class="link">geurquiz</a> of begin met de
+  {% if proefset != blank %}<a href="{{ proefset.url }}" class="link">proefset</a>{% else %}proefset{% endif %}.
+</p>

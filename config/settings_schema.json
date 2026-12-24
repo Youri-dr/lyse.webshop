@@ -190,6 +190,13 @@
         "default": true
       },
       {
+        "type": "checkbox",
+        "id": "winkelmand_tweede_tonen",
+        "label": "Bied een tweede geur aan",
+        "info": "Alleen als de bestelling daarmee gratis verzonden wordt. Gaat dan vóór de proefset.",
+        "default": true
+      },
+      {
         "type": "header",
         "content": "Verzendmoment"
       },
