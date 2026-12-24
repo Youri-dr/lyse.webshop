@@ -4,4 +4,5 @@
 - Eén lijst voor homepage en productpagina. Nieuwste eerst; op een productpagina staat het eigen product vooraan.
 - Geen app of koppeling: Youri vult zelf in.
 - Zonder actieve ervaring gelden de oude blokken in de editor; voorbeelden zijn nooit zichtbaar voor bezoekers.
-- De sterren op productkaarten (reviews.rating) staan hier los van en worden nog apart ingevuld.
+- De sterren op productkaarten en boven de productnaam worden uit dezelfde lijst berekend (`lyse-reviewcijfer`).
+  Tot 50 ervaringen in totaal (grens van Shopify zonder pagina's). Daarboven tellen reviews.rating en rating_count bij het product.
