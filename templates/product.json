@@ -89,7 +89,7 @@
         "details": {
           "type": "lyse_details",
           "settings": {
-            "gebruik": "<p>Schud de fles. Doe 10 tot 20 ml in het bakje voor de wasverzachter. Was zoals altijd.</p>",
+            "gebruik": "",
             "verzending": ""
           }
         },
@@ -420,6 +420,7 @@
       "blocks": {
         "vraag-1": {
           "type": "vraag",
+          "disabled": true,
           "settings": {
             "vraag": "Hoe gebruik ik wasparfum?",
             "antwoord": "<p>Doe 10 tot 20 ml in het bakje voor de wasverzachter en was zoals je gewend bent, met je eigen wasmiddel.</p>"
@@ -448,6 +449,7 @@
         },
         "vraag-5": {
           "type": "vraag",
+          "disabled": true,
           "settings": {
             "vraag": "Hoe werkt het abonnement?",
             "antwoord": "<p>Je kiest hoe vaak. Pauzeren of opzeggen kan altijd.</p>"
@@ -481,22 +483,24 @@
         "color_scheme": "scheme-4"
       }
     },
-    "related-products": {
-      "type": "related-products",
+    "ook-lekker": {
+      "type": "lyse-geuren",
       "settings": {
-        "heading": "Ook lekker",
-        "heading_size": "h2",
-        "products_to_show": 3,
-        "columns_desktop": 3,
-        "columns_mobile": "2",
-        "color_scheme": "scheme-1",
-        "image_ratio": "square",
-        "image_shape": "default",
-        "show_secondary_image": false,
-        "show_vendor": false,
-        "show_rating": false,
-        "padding_top": 0,
-        "padding_bottom": 28
+        "label": "",
+        "kop": "Ook lekker",
+        "intro": "",
+        "producten": [
+          "test-ochtendlinnen",
+          "test-pioentuin",
+          "test-bosregen",
+          "test-haardgloed",
+          "test-proefset"
+        ],
+        "collectie": "",
+        "aantal": 4,
+        "link_label": "Alle geuren",
+        "link": "",
+        "color_scheme": "scheme-1"
       }
     }
   },
@@ -509,6 +513,6 @@
     "proefset",
     "faq",
     "rekenhulp",
-    "related-products"
+    "ook-lekker"
   ]
 }

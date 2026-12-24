@@ -1,9 +1,12 @@
 {% comment %}
   lyse studio: onze geuren. Een rij productkaarten (foto, beoordeling, naam, sfeer, prijs).
+  Op een productpagina slaat de rij het product zelf over.
   Kies de producten in de editor. Zonder keuze toont de rij de eerste producten uit de collectie.
 {% endcomment %}
 {%- liquid
   assign aantal = section.settings.aantal
+  assign huidig = product.id
+  assign getoond = 0
   if section.settings.producten != blank
     assign lijst = section.settings.producten
   else
@@ -27,7 +30,16 @@
     </div>
 
     <ul class="lyse-geuren" role="list">
-      {%- for product in lijst limit: aantal -%}
+      {%- for product in lijst -%}
+        {%- liquid
+          if huidig != blank and product.id == huidig
+            continue
+          endif
+          if getoond >= aantal
+            break
+          endif
+          assign getoond = getoond | plus: 1
+        -%}
         <li>{% render 'lyse-productkaart', product: product, sizes: '(min-width: 990px) 320px, 50vw', standaardmaat: true, tonen_vast: true, plusknop: true, toon_familie: false %}</li>
       {%- else -%}
         {%- for i in (1..4) -%}
