@@ -108,10 +108,9 @@
     {%- liquid
       assign tweede_variant = tweede.selected_or_first_available_variant
       assign verzendkosten = settings.verzendkosten | remove: '€' | strip | replace: ',', '.' | times: 100 | round
-      assign netto = tweede_variant.price | minus: verzendkosten
     -%}
     <div class="lyse-aanvulling">
-      <p class="lyse-label">Tweede geur erbij</p>
+      <p class="lyse-label">Tweede geur, gratis verzending</p>
       <ul class="lyse-aanvulling__lijst" role="list">
         <li class="lyse-aanvulling__item">
           <div class="lyse-aanvulling__beeld" aria-hidden="true">
@@ -126,10 +125,10 @@
               {{- tweede.title }}{% unless tweede.has_only_default_variant %} · {{ tweede_variant.title }}{% endunless -%}
             </p>
             <p class="lyse-klein">
-              {%- if verzendkosten > 0 and netto > 0 -%}
-                Je betaalt {{ netto | money }} extra, want de verzending is dan gratis.
+              {%- if verzendkosten > 0 -%}
+                Je bespaart {{ verzendkosten | money }} verzendkosten.
               {%- else -%}
-                {{ tweede_variant.price | money }}. De verzending is dan gratis.
+                Daarmee verzenden we je bestelling gratis.
               {%- endif -%}
             </p>
           </div>
