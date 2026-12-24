@@ -941,7 +941,7 @@ a:not(.button):not(.header__menu-item):not(.list-menu__item):not(.lyse-kaart__li
 /* ---------- Winkelmand: gratis proefflesje ---------- */
 .lyse-proefflesje {
   display: block;
-  background: var(--lavendel-zacht);
+  background: var(--ivoor);
   color: var(--antraciet);
   border-radius: var(--radius-m);
   padding: var(--ruimte-3);
@@ -1712,7 +1712,7 @@ html { scroll-padding-top: 8rem; }
 
 .lyse-proefflesje__optie input:checked + .lyse-proefflesje__vlak {
   border-color: var(--lavendel-diep);
-  box-shadow: 0 0 0 2px var(--lavendel-zacht), 0 0 0 3px var(--lavendel-diep);
+  box-shadow: 0 0 0 2px var(--ivoor), 0 0 0 3px var(--lavendel-diep);
 }
 
 .lyse-proefflesje__optie input:focus-visible + .lyse-proefflesje__vlak {
@@ -2414,4 +2414,31 @@ cart-remove-button .button { color: var(--inkt-zacht); }
 
 @media screen and (max-width: 349px) {
   .product__info-container > .lyse-bewijs { font-size: 1.2rem; gap: 0.6rem; }
+}
+
+/* Kolomkoppen van de winkelmandpagina: de labelstijl zet ze anders onder elkaar */
+@media screen and (min-width: 750px) {
+  .cart-items th.caption-with-letter-spacing { display: table-cell; }
+}
+
+/* ---------- Winkelmand in de lade op de telefoon: aanbod in één keer in beeld ---------- */
+@media screen and (max-width: 749px) {
+  .cart-drawer .drawer__header { padding: 0.8rem 0; }
+  .cart-drawer .drawer__heading { margin: 0; line-height: 3.6rem; }
+  .cart-drawer .drawer__close { top: 0.4rem; }
+  .cart-drawer .lyse-verzendbalk { padding: 0.8rem 1.2rem 1rem; margin-bottom: 0; }
+  .cart-drawer .lyse-verzendbalk__tekst { margin-bottom: 0.4rem; }
+
+  .cart-drawer .lyse-winkelmand-extra { padding: 0 0 var(--ruimte-3); gap: 1.2rem; }
+  .cart-drawer .lyse-aanvulling__item { gap: 1.2rem; padding: 1.2rem; }
+  .cart-drawer .lyse-aanvulling__beeld { flex-basis: 5.2rem; height: 5.2rem; }
+
+  /* Subtotaal en verzending naast elkaar, totaal eronder */
+  .cart-drawer .drawer__footer { padding: 0.8rem 0 1rem; }
+  .cart-drawer .lyse-totalen { grid-template-columns: 1fr 1fr; column-gap: var(--ruimte-4); }
+  .cart-drawer .lyse-totalen__rij { font-size: 1.3rem; }
+  .cart-drawer .lyse-totalen__rij--totaal { grid-column: 1 / -1; font-size: 1.9rem; line-height: 2.4rem; }
+  .cart-drawer .lyse-totalen__rij:not(:first-child).lyse-totalen__rij--totaal { margin-top: 0; padding-top: 0.4rem; }
+  .cart-drawer .cart__ctas { margin-top: var(--ruimte-2); }
+  .cart-drawer .cart__ctas .lyse-betalen { margin-top: var(--ruimte-2); }
 }

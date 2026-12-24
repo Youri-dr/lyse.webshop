@@ -50,9 +50,9 @@
             const { verwijder, toevoegen, aantal } = knop.dataset;
             knop.disabled = true;
             knop.setAttribute('aria-busy', 'true');
-            const stap = verwijder ? post('cart/change.js', { id: verwijder, quantity: 0 }) : Promise.resolve();
-            stap
-              .then(() => post('cart/add.js', { items: [{ id: Number(toevoegen), quantity: Number(aantal) || 1 }] }))
+            /* Eerst toevoegen, dan pas de oude maat weghalen: gaat het toevoegen mis, dan blijft de fles in de mand */
+            post('cart/add.js', { items: [{ id: Number(toevoegen), quantity: Number(aantal) || 1 }] })
+              .then(() => (verwijder ? post('cart/change.js', { id: verwijder, quantity: 0 }) : null))
               .then(verversen)
               .catch(() => {
                 knop.disabled = false;

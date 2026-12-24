@@ -1,6 +1,7 @@
 {% comment %}
   lyse studio: één aanvulling tegelijk in de winkelmand, met één klik toe te voegen.
   - de voordeligste maat in plaats van de huidige (alleen bij meerdere maten in ml)
+  - anders een tweede geur, als de bestelling daarmee gratis verzonden wordt
   - anders de proefset, als die nog niet in de mand zit
   Instellingen: Thema-instellingen > lyse studio > Winkelmand.
 {% endcomment %}
@@ -75,9 +76,78 @@
     if upgrades != blank
       assign proefset = nil
     endif
+
+    assign tweede = nil
+    if upgrades == blank and settings.winkelmand_tweede_tonen and rest > 0
+      assign fles_in_mand = false
+      assign ids_in_mand = '|'
+      for item in cart.items
+        assign ids_in_mand = ids_in_mand | append: item.product_id | append: '|'
+        unless item.product.handle contains 'proefset'
+          assign fles_in_mand = true
+        endunless
+      endfor
+      if fles_in_mand
+        for p in collections.all.products limit: 50
+          assign p_id = p.id | prepend: '|' | append: '|'
+          if p.handle contains 'proefset' or ids_in_mand contains p_id
+            continue
+          endif
+          assign p_variant = p.selected_or_first_available_variant
+          if p_variant.available and p_variant.price >= rest
+            assign tweede = p
+            assign proefset = nil
+            break
+          endif
+        endfor
+      endif
+    endif
   -%}
 
-  {%- if proefset != blank or upgrades != blank -%}
+  {%- if tweede != blank -%}
+    {%- liquid
+      assign tweede_variant = tweede.selected_or_first_available_variant
+      assign verzendkosten = settings.verzendkosten | remove: '€' | strip | replace: ',', '.' | times: 100 | round
+      assign netto = tweede_variant.price | minus: verzendkosten
+    -%}
+    <div class="lyse-aanvulling">
+      <p class="lyse-label">Tweede geur erbij</p>
+      <ul class="lyse-aanvulling__lijst" role="list">
+        <li class="lyse-aanvulling__item">
+          <div class="lyse-aanvulling__beeld" aria-hidden="true">
+            {%- if tweede.featured_media -%}
+              {{ tweede.featured_media | image_url: width: 160 | image_tag: loading: 'lazy', widths: '80, 160', sizes: '64px', alt: '' }}
+            {%- else -%}
+              {% render 'lyse-icoon', naam: 'flesje' %}
+            {%- endif -%}
+          </div>
+          <div class="lyse-aanvulling__tekst">
+            <p class="lyse-aanvulling__kop">
+              {{- tweede.title }}{% unless tweede.has_only_default_variant %} · {{ tweede_variant.title }}{% endunless -%}
+            </p>
+            <p class="lyse-klein">
+              {%- if verzendkosten > 0 and netto > 0 -%}
+                Je betaalt {{ netto | money }} extra, want de verzending is dan gratis.
+              {%- else -%}
+                {{ tweede_variant.price | money }}. De verzending is dan gratis.
+              {%- endif -%}
+            </p>
+          </div>
+          <lyse-winkelmand-actie>
+            <button
+              type="button"
+              class="button button--secondary lyse-aanvulling__knop"
+              data-toevoegen="{{ tweede_variant.id }}"
+              data-aantal="1"
+              aria-label="Voeg {{ tweede.title | escape }} toe"
+            >
+              Voeg toe
+            </button>
+          </lyse-winkelmand-actie>
+        </li>
+      </ul>
+    </div>
+  {%- elsif proefset != blank or upgrades != blank -%}
     <div class="lyse-aanvulling">
       <p class="lyse-label">{% if upgrades != blank %}Voordeliger{% else %}Ontdek meer geuren{% endif %}</p>
       <ul class="lyse-aanvulling__lijst" role="list">
