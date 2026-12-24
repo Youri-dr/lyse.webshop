@@ -1,80 +1,87 @@
 {% comment %}
-  lyse studio: de geuren van een collectie, met filterknoppen per geurfamilie.
-  Families zonder product krijgen geen knop. De proefset (tag 'proefset') staat niet tussen de geuren,
-  die heeft een eigen blok. Zonder JavaScript zijn alle geuren zichtbaar en de knoppen verborgen.
+  lyse studio: de geuren van een collectie. Bovenaan de standaardfilters en sortering van Shopify (Dawn),
+  daaronder de eigen productkaarten met veel lucht. De titel is er alleen voor schermlezers en Google.
+  De proefset (tag 'proefset') staat niet tussen de geuren, die heeft een eigen blok.
+  De id's (main-collection-filters, ProductGridContainer, product-grid) horen bij facets.js: niet hernoemen.
 {% endcomment %}
-<div class="color-{{ section.settings.color_scheme }} gradient">
-  <div class="page-width">
-    {%- paginate collection.products by 48 -%}
-      {%- capture kaarten -%}
-        {%- for product in collection.products -%}
-          {%- liquid
-            if section.settings.verberg_proefset and product.tags contains 'proefset'
-              continue
-            endif
-            capture familie_tag
-              render 'lyse-familie', product: product, veld: 'tag'
-            endcapture
-          -%}
-          <li data-familie="{{ familie_tag | strip | downcase | escape }}">
-            {% render 'lyse-productkaart',
-              product: product,
-              sizes: '(min-width: 990px) 320px, 50vw',
-              standaardmaat: true,
-              tonen_vast: true
-            %}
-          </li>
-        {%- endfor -%}
-      {%- endcapture -%}
+{{ 'template-collection.css' | asset_url | stylesheet_tag }}
+{{ 'component-facets.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'facets.js' | asset_url }}" defer="defer"></script>
 
-      <lyse-collectie class="lyse-collectie">
-        <div class="lyse-collectie__kop">
-          <h1 class="lyse-kop-1">{{ section.settings.kop | default: collection.title | escape }}</h1>
-          {%- if section.settings.toon_filters and kaarten != blank -%}
-            <div class="lyse-collectie__filters" role="group" aria-label="Filter op geurfamilie" hidden>
-              <button type="button" class="lyse-collectie__filter" data-filter="" aria-pressed="true">Alles</button>
-              {%- for i in (1..4) -%}
-                {%- liquid
-                  assign key_tag = 'familie_' | append: i | append: '_tag'
-                  assign key_naam = 'familie_' | append: i | append: '_naam'
-                  assign f_tag = settings[key_tag] | downcase | strip
-                  assign zoek = 'data-familie="' | append: f_tag | append: '"'
-                -%}
-                {%- if f_tag != blank and kaarten contains zoek -%}
-                  <button type="button" class="lyse-collectie__filter" data-filter="{{ f_tag | escape }}" aria-pressed="false">
-                    {{- settings[key_naam] | escape -}}
-                  </button>
-                {%- endif -%}
-              {%- endfor -%}
-            </div>
-          {%- endif -%}
-        </div>
+<collection-component
+  class="lyse-collectie color-{{ section.settings.color_scheme }} gradient"
+  view-event-payload="{{ collection | standard_event_data: 'view' | escape }}"
+  data-collection-id="{{ collection.id }}"
+>
+  <h1 class="visually-hidden">{{ section.settings.kop | default: collection.title | escape }}</h1>
+  {%- paginate collection.products by 48 -%}
+    {%- if section.settings.enable_filtering or section.settings.enable_sorting -%}
+      <aside
+        aria-labelledby="verticalTitle"
+        class="facets-wrapper page-width{% unless section.settings.enable_filtering %} facets-wrapper--no-filters{% endunless %}"
+        id="main-collection-filters"
+        data-id="{{ section.id }}"
+      >
+        {% render 'facets',
+          results: collection,
+          enable_filtering: section.settings.enable_filtering,
+          enable_sorting: section.settings.enable_sorting,
+          filter_type: 'horizontal'
+        %}
+      </aside>
+    {%- endif -%}
+
+    {%- capture kaarten -%}
+      {%- for product in collection.products -%}
+        {%- if section.settings.verberg_proefset and product.tags contains 'proefset' -%}{%- continue -%}{%- endif -%}
+        <li>
+          {% render 'lyse-productkaart',
+            product: product,
+            sizes: '(min-width: 990px) 320px, 50vw',
+            standaardmaat: true,
+            tonen_vast: true,
+            plusknop: true,
+            toon_familie: false
+          %}
+        </li>
+      {%- endfor -%}
+    {%- endcapture -%}
+
+    <div class="product-grid-container" id="ProductGridContainer">
+      <div class="collection page-width{% if kaarten == blank %} collection--empty{% endif %}">
+        <div class="loading-overlay gradient"></div>
         {%- if kaarten == blank -%}
-          <p>Hier staan nog geen geuren.</p>
+          <div class="title-wrapper center" id="product-grid" data-id="{{ section.id }}">
+            <h2 class="title title--primary">
+              {{ 'sections.collection_template.empty' | t -}}
+              <br>
+              {{
+                'sections.collection_template.use_fewer_filters_html'
+                | t: link: collection.url, class: 'underlined-link link'
+              }}
+            </h2>
+          </div>
         {%- else -%}
-          <ul class="lyse-geuren" role="list">{{ kaarten }}</ul>
-          <p class="visually-hidden" role="status" data-status></p>
+          <ul class="lyse-geuren" id="product-grid" data-id="{{ section.id }}" role="list">{{ kaarten }}</ul>
+          {%- if paginate.pages > 1 -%}
+            {% render 'pagination', paginate: paginate, anchor: '' %}
+          {%- endif -%}
         {%- endif -%}
-      </lyse-collectie>
-
-      {%- if paginate.pages > 1 -%}
-        {% render 'pagination', paginate: paginate, anchor: '' %}
-      {%- endif -%}
-    {%- endpaginate -%}
-  </div>
-</div>
-
-<script src="{{ 'lyse-collectie.js' | asset_url }}" defer="defer"></script>
+      </div>
+    </div>
+  {%- endpaginate -%}
+</collection-component>
 
 {% schema %}
 {
   "name": "lyse: geuren in collectie",
   "tag": "section",
-  "class": "section lyse-sectie",
+  "class": "section",
   "enabled_on": { "templates": ["collection"] },
   "settings": [
-    { "type": "text", "id": "kop", "label": "Kop", "info": "Leeg = de titel van de collectie." },
-    { "type": "checkbox", "id": "toon_filters", "label": "Filterknoppen per geurfamilie", "default": true, "info": "De namen komen uit Thema-instellingen > lyse studio." },
+    { "type": "text", "id": "kop", "label": "Titel voor Google", "info": "Niet zichtbaar op de pagina. Leeg = de titel van de collectie." },
+    { "type": "checkbox", "id": "enable_filtering", "label": "Filters tonen", "default": true },
+    { "type": "checkbox", "id": "enable_sorting", "label": "Sortering tonen", "default": true },
     { "type": "checkbox", "id": "verberg_proefset", "label": "Proefset niet tussen de geuren tonen", "default": true, "info": "Herkend aan de producttag 'proefset'." },
     { "type": "color_scheme", "id": "color_scheme", "label": "Kleurschema", "default": "scheme-1" }
   ],

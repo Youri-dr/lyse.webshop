@@ -28,7 +28,7 @@
 
     <ul class="lyse-geuren" role="list">
       {%- for product in lijst limit: aantal -%}
-        <li>{% render 'lyse-productkaart', product: product, sizes: '(min-width: 990px) 320px, 50vw', standaardmaat: true, tonen_vast: true %}</li>
+        <li>{% render 'lyse-productkaart', product: product, sizes: '(min-width: 990px) 320px, 50vw', standaardmaat: true, tonen_vast: true, plusknop: true %}</li>
       {%- else -%}
         {%- for i in (1..4) -%}
           <li>

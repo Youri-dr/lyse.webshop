@@ -12,8 +12,9 @@
     "product-grid": {
       "type": "lyse-collectie",
       "settings": {
-        "kop": "Kies je geur",
-        "toon_filters": true,
+        "kop": "Wasparfum",
+        "enable_filtering": true,
+        "enable_sorting": true,
         "verberg_proefset": true,
         "color_scheme": "scheme-1"
       }
