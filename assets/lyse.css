@@ -2474,5 +2474,8 @@ cart-remove-button .button { color: var(--inkt-zacht); }
 
 /* Balk bovenaan: ook de langste tekst op één regel op een smalle telefoon */
 @media screen and (max-width: 389px) {
-  .announcement-bar__message { letter-spacing: 0.03rem; }
+  .utility-bar .page-width { padding-inline: 0; }
+}
+@media screen and (max-width: 359px) {
+  .announcement-bar__message { font-size: 1.1rem; }
 }
