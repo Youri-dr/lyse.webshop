@@ -2471,3 +2471,8 @@ cart-remove-button .button { color: var(--inkt-zacht); }
   .cart-drawer .lyse-proefflesje .lyse-proefflesje__tekst { margin-bottom: 1rem; }
   .cart-drawer .lyse-proefflesje__vlak { width: 4rem; height: 4rem; }
 }
+
+/* Balk bovenaan: ook de langste tekst op één regel op een smalle telefoon */
+@media screen and (max-width: 389px) {
+  .announcement-bar__message { letter-spacing: 0.03rem; }
+}

@@ -35,7 +35,7 @@
         "announcement-bar-2": {
           "type": "announcement",
           "settings": {
-            "text": "Voor 20:00 besteld, morgen verstuurd",
+            "text": "Voor 20:00 besteld, volgende werkdag verstuurd",
             "text_alignment": "center",
             "color_scheme": "scheme-3",
             "link": ""
