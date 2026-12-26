@@ -33,7 +33,7 @@ Elk bestand begint met een kop met gegevens (titel, datum, handle, tags, SEO-tit
 
 ## Basis van de vraagbaak (eerst plaatsen)
 
-Vragen die mensen het hele jaar door stellen. Geen datum: gebruik de dag van plaatsen. Ze linken naar elkaar via `/blogs/vraagbaak/...`, dus de blog in Shopify moet de URL-naam `vraagbaak` hebben (nu nog `nieuws`).
+Vragen die mensen het hele jaar door stellen. Geen datum: gebruik de dag van plaatsen. Ze linken naar elkaar via `/blogs/vraagbaak/...`, de URL-naam van de blog in Shopify. Alle vier staan sinds 26 december 2026 als concept in Shopify (nog niet zichtbaar). Pas je daar iets aan, dan loopt dit bestand niet vanzelf mee.
 
 1. `wasparfum-of-wasverzachter.md`
 2. `hoeveel-dop-per-was.md`
