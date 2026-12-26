@@ -11,6 +11,7 @@ Concepten om in Shopify te plaatsen onder *Webwinkel > Blogberichten*. Toon: rus
 | 25 nov | `2026-11-25-hoeveel-wasparfum-heb-je-nodig.md` | Black Friday (27 november) |
 | 3 dec | `2026-12-03-geur-cadeau-geven.md` | Pakjesavond (5 december) en kerst |
 | 21 dec | `2026-12-21-de-kortste-dag.md` | Kortste dag van het jaar, betekenis van *lyse* |
+| 26 dec | `2026-12-26-gourmetlucht.md` | Kerst en oud en nieuw, gourmetten |
 
 Elk bestand begint met een kop met gegevens (titel, datum, handle, tags, SEO-titel, SEO-omschrijving, samenvatting en een beeldidee). In de map `html/` staat dezelfde tekst als HTML, zonder de titel, klaar om te plakken.
 
@@ -33,7 +34,7 @@ Elk bestand begint met een kop met gegevens (titel, datum, handle, tags, SEO-tit
 
 ## Basis van de vraagbaak (eerst plaatsen)
 
-Vragen die mensen het hele jaar door stellen. Geen datum: gebruik de dag van plaatsen. Ze linken naar elkaar via `/blogs/vraagbaak/...`, de URL-naam van de blog in Shopify. Alle vier staan sinds 26 december 2026 als concept in Shopify (nog niet zichtbaar). Pas je daar iets aan, dan loopt dit bestand niet vanzelf mee.
+Vragen die mensen het hele jaar door stellen. Verdeeld over 4 november, 18 november, 2 december en 14 december 2026. Ze linken naar elkaar via `/blogs/vraagbaak/...`, de URL-naam van de blog in Shopify. Alle vier staan sinds 26 december 2026 in Shopify, met foto. Pas je daar iets aan, dan loopt dit bestand niet vanzelf mee.
 
 1. `wasparfum-of-wasverzachter.md`
 2. `hoeveel-dop-per-was.md`
