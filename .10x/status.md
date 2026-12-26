@@ -13,3 +13,4 @@
 - Winkelmand: tweede geur, meer ruimte op telefoon, twee fouten hersteld. Gebouwd, wacht op merge.
 - Proefflesje als cadeau op productpagina, quizuitslag en winkelmand. Gebouwd, wacht op merge.
 - Verzendregel op productpagina: kalendericoon in plaats van een tweede doos. Balk bovenaan: "volgende werkdag verstuurd". Gebouwd, wacht op merge.
+- Geurfoto's op de productpagina schalen mee met het vak, zodat niets wordt afgesneden. Gebouwd, wacht op merge.
