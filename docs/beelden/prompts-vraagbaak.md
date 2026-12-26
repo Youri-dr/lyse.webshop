@@ -60,6 +60,15 @@ Maak foto 4, liggend 3:2. Eén grote, zuiver witte veer landt net op een hoge st
 ```
 *Alt-tekst:* Witte veer landt op een stapel zachte witte handdoeken tegen een lavendel achtergrond.
 
+## 5. Gourmetlucht uit je huis en kleding krijgen
+
+Idee: baklucht verandert in frisse was.
+
+```
+Maak foto 5, liggend 3:2. Onderin het midden staat één klein zwart gourmetpannetje met houten steel. Er kringelt dikke rook uit omhoog. Halverwege het beeld gaat de rook vloeiend over in een groot, stralend wit linnen laken dat wild opwaait en de bovenste helft vult. Je ziet niet precies waar de rook ophoudt en de stof begint. Achtergrond: egaal zand. Eén klein takje lavendel vliegt mee met het laken. Hard zonlicht van links, scherpe lange schaduw. Geen eten in beeld.
+```
+*Alt-tekst:* Rook uit een gourmetpannetje verandert in een opwaaiend wit laken.
+
 ## Bijsturen
 
 - **Nog te braaf:** "Maak het onderwerp twee keer zo groot, de kleur voller en de schaduw harder."
