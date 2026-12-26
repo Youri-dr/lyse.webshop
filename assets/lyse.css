@@ -2160,7 +2160,12 @@ cart-remove-button .button { color: var(--inkt-zacht); }
   margin-bottom: var(--ruimte-2);
 }
 
-.lyse-noot__beeld img { width: 100%; height: 100%; object-fit: cover; display: block; }
+/* De geurfoto's zijn vierkant, met het onderwerp in het midden (ruim de helft van de hoogte, 80% van de breedte).
+   Vult de foto een laag vak helemaal, dan valt de bloem buiten beeld. Daarom telt ook de hoogte van het vak mee.
+   De achtergrond is gelijk aan die van de foto's, zodat je geen rand ziet. */
+.lyse-noot__beeld { container-type: size; }
+.lyse-noot__beeld:has(img) { background: #FAF6F3; }
+.lyse-noot__beeld img { flex: none; width: 100%; width: min(100cqw, 160cqh); height: auto; aspect-ratio: 1; object-fit: cover; display: block; }
 .lyse-noot__beeld .lyse-icoon { width: 4rem; height: 4rem; }
 .lyse-noot__beeld .lyse-icoon * { vector-effect: non-scaling-stroke; }
 .lyse-noot__naam { font-size: 1.6rem; line-height: 1.3; font-weight: 400; margin: 0; }
