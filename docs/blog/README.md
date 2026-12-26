@@ -31,9 +31,13 @@ Elk bestand begint met een kop met gegevens (titel, datum, handle, tags, SEO-tit
 7. **Tags:** de `tags`. Shopify zet tags op alfabetische volgorde. De eerste daarvan verschijnt als onderwerp op de kaart en boven het artikel. Houd het bij een paar vaste onderwerpen (Seizoen, Gebruik, Actueel, Over lyse), dan blijft het filter op de blogpagina overzichtelijk.
 8. **Zichtbaarheid:** kies *Zichtbaar* en stel de datum in op de `datum` uit het bestand. Controleer na het opslaan of de juiste datum op de blogpagina staat.
 
-## Eerdere concepten (zonder datum)
+## Basis van de vraagbaak (eerst plaatsen)
+
+Vragen die mensen het hele jaar door stellen. Geen datum: gebruik de dag van plaatsen. Ze linken naar elkaar via `/blogs/vraagbaak/...`, dus de blog in Shopify moet de URL-naam `vraagbaak` hebben (nu nog `nieuws`).
 
 1. `wasparfum-of-wasverzachter.md`
-2. `hoe-lang-blijft-wasparfum-ruiken.md`
-3. `wasparfum-gevoelige-huid.md`
-4. `hoeveel-dop-per-was.md`
+2. `hoeveel-dop-per-was.md`
+3. `hoe-lang-blijft-wasparfum-ruiken.md`
+4. `wasparfum-gevoelige-huid.md` (nalezen met het etiket van het gekozen merk erbij)
+
+In `html/` staan dezelfde namen met `.html`.
